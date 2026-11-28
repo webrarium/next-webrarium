@@ -201,3 +201,78 @@
   overflow: hidden;
   clip: rect(0 0 0 0);
 }
+
+
+/* Article layout with a sticky sidebar on wide screens */
+.layout { display: block; }
+.side { display: none; }
+@media (min-width: 1100px) {
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 780px) 320px;
+    justify-content: space-between;
+    gap: 56px;
+    align-items: start;
+  }
+  .side { display: block; height: 100%; padding-top: 4.5rem; }
+  .side_sticky {
+    position: sticky;
+    top: 110px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    /* fit the viewport; leave room for the Meet Online button */
+    max-height: calc(100vh - 200px);
+  }
+  .banner { flex: none; }
+  .toc_inline { display: none; }
+}
+.banner {
+  position: relative;
+  overflow: hidden;
+  padding: 1.3rem 1.4rem 1.2rem;
+  border-radius: calc(var(--border-radius) * 1.5);
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(143, 191, 135, 0.35) 0%, rgba(143, 191, 135, 0) 60%),
+    linear-gradient(160deg, #2c4727 0%, #13210f 70%, #0b120a 100%);
+  border: 1px solid rgba(143, 191, 135, 0.35);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+.banner_kicker {
+  margin: 0.4rem 0 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #b9d4b3;
+}
+.banner_title { margin: 0; font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
+.banner_text { margin: 0 0 0.4rem; font-size: 0.95rem; line-height: 1.5; opacity: 0.85; }
+.banner_btn {
+  align-self: stretch;
+  text-align: center;
+  background: #8fbf87;
+  color: #10200d;
+  font-weight: 700;
+  padding: 0.85rem 1rem;
+  border-radius: var(--border-radius);
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+.banner_btn:hover { background: #a9d3a1; transform: translateY(-1px); }
+.banner_link {
+  align-self: stretch;
+  text-align: center;
+  color: #fff;
+  padding: 0.7rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--border-radius);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.banner_link:hover { border-color: #8fbf87; color: #cfe5ca; }
+.banner_slogan { margin: 0.6rem 0 0; font-size: 0.85rem; color: #b9d4b3; }
+.toc_side { margin: 0; padding: 1rem 1.25rem; font-size: 0.9rem; flex: 1 1 auto; min-height: 8rem; overflow-y: auto; }

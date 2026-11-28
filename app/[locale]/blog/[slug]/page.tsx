@@ -19,6 +19,7 @@ import {
 import { PUBLISHER, blogAlternates, blogUrl, crumbs } from "@/app/lib/blog-seo";
 import { ldJson } from "@/app/lib/seo";
 import ToolIcons from "@/app/components/Blog/ToolIcons";
+import PupaIcon from "@/app/components/PupaIcon/PupaIcon";
 import { articleTools } from "@/app/lib/blog-tools";
 
 export const dynamicParams = false;
@@ -102,7 +103,8 @@ export default function ArticlePage({ params }: { params: { locale: string; slug
   return (
     <main className="container">
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(ld)} />
-      <article className={`${styles.wrp} ${styles.article}`} lang={locale}>
+      <div className={`${styles.wrp} ${styles.layout}`}>
+      <article className={styles.article} lang={locale}>
         <div className="breadcrumbs">
           <Link href={blogPath(locale, "/blog")} className="bc_link">{t.blogLower}</Link>
           <span> / </span>
@@ -121,7 +123,7 @@ export default function ArticlePage({ params }: { params: { locale: string; slug
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className={styles.cover} src={cover} alt={a.title} width={1200} height={630} />
         {a.headings.length > 2 && (
-          <nav className={styles.toc} aria-label={t.toc}>
+          <nav className={`${styles.toc} ${styles.toc_inline}`} aria-label={t.toc}>
             <strong>{t.toc}</strong>
             <ol>
               {a.headings.map((h) => (
@@ -159,6 +161,36 @@ export default function ArticlePage({ params }: { params: { locale: string; slug
           </section>
         )}
       </article>
+      <aside className={styles.side}>
+        <div className={styles.side_sticky}>
+          <div className={styles.banner}>
+            <PupaIcon size={56} animated="lively" bigEyes />
+            <p className={styles.banner_kicker}>{cat.name}</p>
+            <p className={styles.banner_title}>{cat.service.name}</p>
+            <p className={styles.banner_text}>{t.sideText}</p>
+            <Link href={`${cat.service.path}#contact`} className={styles.banner_btn}>
+              {t.sideDiscuss} →
+            </Link>
+            <a href="https://wa.me/380674614067" target="_blank" rel="noopener" className={styles.banner_link}>
+              {t.sideWhatsapp}
+            </a>
+            <p className={styles.banner_slogan}>{t.slogan}</p>
+          </div>
+          {a.headings.length > 2 && (
+            <nav className={`${styles.toc} ${styles.toc_side}`} aria-label={t.toc}>
+              <strong>{t.toc}</strong>
+              <ol>
+                {a.headings.map((h) => (
+                  <li key={h.id}>
+                    <a href={`#${h.id}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+        </div>
+      </aside>
+      </div>
     </main>
   );
 }
