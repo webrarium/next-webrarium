@@ -3,49 +3,67 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import styles from "@/app/components/Blog/Blog.module.css";
 import ArticleCard from "@/app/components/Blog/ArticleCard";
-import { formatDate, getArticle, getArticles, getCategory } from "@/app/lib/blog";
+import {
+  Article,
+  BLOG_LOCALES,
+  BLOG_T,
+  articleLocales,
+  asLocale,
+  blogPath,
+  coverUrl,
+  formatDate,
+  getArticle,
+  getArticles,
+  getCategory,
+} from "@/app/lib/blog";
 import { PUBLISHER, blogAlternates, blogUrl, crumbs } from "@/app/lib/blog-seo";
 import { ldJson } from "@/app/lib/seo";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return getArticles().map((a) => ({ locale: "uk", slug: a.slug }));
+  return BLOG_LOCALES.flatMap((locale) => getArticles(locale).map((a) => ({ locale, slug: a.slug })));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const a = getArticle(params.slug);
+export function generateMetadata({ params }: { params: { locale: string; slug: string } }): Metadata {
+  const locale = asLocale(params.locale) || "uk";
+  const a = getArticle(params.slug, locale);
   if (!a) return {};
-  const path = `/blog/${a.slug}`;
+  const t = BLOG_T[locale];
+  const path = blogPath(locale, `/blog/${a.slug}`);
+  const cover = coverUrl(a.slug, locale);
   return {
     title: a.metaTitle,
     description: a.description,
     keywords: a.keywords,
-    alternates: blogAlternates(path),
+    alternates: blogAlternates(`/blog/${a.slug}`, locale, articleLocales(a.slug)),
     openGraph: {
       title: a.metaTitle,
       description: a.description,
       type: "article",
-      locale: "uk_UA",
+      locale: t.ogLocale,
       siteName: "Webrarium",
       url: path,
       publishedTime: a.date,
       modifiedTime: a.updated,
-      section: getCategory(a.category)?.name,
+      section: getCategory(a.category, locale)?.name,
       tags: a.keywords,
-      images: [{ url: `/api/blog-cover/${a.slug}`, width: 1200, height: 630, alt: a.title }],
+      images: [{ url: cover, width: 1200, height: 630, alt: a.title }],
     },
-    twitter: { card: "summary_large_image", title: a.metaTitle, description: a.description, images: [`/api/blog-cover/${a.slug}`] },
+    twitter: { card: "summary_large_image", title: a.metaTitle, description: a.description, images: [cover] },
   };
 }
 
 export default function ArticlePage({ params }: { params: { locale: string; slug: string } }) {
-  const a = getArticle(params.slug);
-  if (!a || params.locale !== "uk") notFound();
-  const cat = getCategory(a.category)!;
-  const path = `/blog/${a.slug}`;
-  const cover = `/api/blog-cover/${a.slug}`;
-  const related = a.related.map((s) => getArticle(s)).filter(Boolean).slice(0, 3) as ReturnType<typeof getArticles>;
-  const fallback = getArticles().filter((x) => x.category === a.category && x.slug !== a.slug).slice(0, 3);
+  const locale = asLocale(params.locale);
+  const a = locale ? getArticle(params.slug, locale) : undefined;
+  if (!locale || !a) notFound();
+  const t = BLOG_T[locale];
+  const cat = getCategory(a.category, locale)!;
+  const path = blogPath(locale, `/blog/${a.slug}`);
+  const catPath = blogPath(locale, `/blog/category/${cat.slug}`);
+  const cover = coverUrl(a.slug, locale);
+  const related = a.related.map((s) => getArticle(s, locale)).filter(Boolean).slice(0, 3) as Article[];
+  const fallback = getArticles(locale).filter((x) => x.category === a.category && x.slug !== a.slug).slice(0, 3);
   const more = related.length ? related : fallback;
 
   const ld: any[] = [
@@ -57,19 +75,18 @@ export default function ArticlePage({ params }: { params: { locale: string; slug
       image: [blogUrl(cover)],
       datePublished: a.date,
       dateModified: a.updated,
-      inLanguage: "uk",
+      inLanguage: locale,
       mainEntityOfPage: blogUrl(path),
       url: blogUrl(path),
       articleSection: cat.name,
       keywords: a.keywords.join(", "),
-      wordCount: undefined,
       author: { "@type": "Organization", name: "Webrarium", url: "https://webrarium.com" },
       publisher: PUBLISHER,
     },
     crumbs([
-      { name: "Головна", path: "/" },
-      { name: "Блог", path: "/blog" },
-      { name: cat.name, path: `/blog/category/${cat.slug}` },
+      { name: t.home, path: locale === "en" ? "/en" : "/" },
+      { name: t.blog, path: blogPath(locale, "/blog") },
+      { name: cat.name, path: catPath },
       { name: a.title, path },
     ]),
   ];
@@ -83,26 +100,26 @@ export default function ArticlePage({ params }: { params: { locale: string; slug
   return (
     <main className="container">
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(ld)} />
-      <article className={`${styles.wrp} ${styles.article}`}>
+      <article className={`${styles.wrp} ${styles.article}`} lang={locale}>
         <div className="breadcrumbs">
-          <Link href="/blog" className="bc_link">блог</Link>
+          <Link href={blogPath(locale, "/blog")} className="bc_link">{t.blogLower}</Link>
           <span> / </span>
-          <Link href={`/blog/category/${cat.slug}`} className="bc_link">{cat.name}</Link>
+          <Link href={catPath} className="bc_link">{cat.name}</Link>
         </div>
         <header className={styles.article_head}>
           <h1>{a.title}</h1>
           <p className={styles.lead}>{a.description}</p>
           <div className={styles.meta}>
-            <time dateTime={a.updated}>Оновлено {formatDate(a.updated)}</time>
-            <span>{a.readingMinutes} хв читання</span>
-            <Link href={`/blog/category/${cat.slug}`}>{cat.name}</Link>
+            <time dateTime={a.updated}>{t.updated} {formatDate(a.updated, locale)}</time>
+            <span>{a.readingMinutes} {t.minRead}</span>
+            <Link href={catPath}>{cat.name}</Link>
           </div>
         </header>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className={styles.cover} src={cover} alt={a.title} width={1200} height={630} />
         {a.headings.length > 2 && (
-          <nav className={styles.toc} aria-label="Зміст">
-            <strong>Зміст</strong>
+          <nav className={styles.toc} aria-label={t.toc}>
+            <strong>{t.toc}</strong>
             <ol>
               {a.headings.map((h) => (
                 <li key={h.id}>
@@ -114,12 +131,12 @@ export default function ArticlePage({ params }: { params: { locale: string; slug
         )}
         <div className={styles.body} dangerouslySetInnerHTML={{ __html: a.html }} />
         <aside className={styles.cta}>
-          <p>{"Хочете так само у своєму бізнесі? Почнемо з 30-хвилинної консультації — без зобов'язань."}</p>
+          <p>{t.cta}</p>
           <Link href={cat.service.path}>{cat.service.name} →</Link>
         </aside>
         {a.faq.length > 0 && (
           <section className={styles.faq}>
-            <h2>Часті питання</h2>
+            <h2>{t.faq}</h2>
             {a.faq.map((f) => (
               <details key={f.q}>
                 <summary>{f.q}</summary>
@@ -130,7 +147,7 @@ export default function ArticlePage({ params }: { params: { locale: string; slug
         )}
         {more.length > 0 && (
           <section className={styles.related}>
-            <h2>Читайте також</h2>
+            <h2>{t.related}</h2>
             <div className={styles.grid}>
               {more.map((r) => (
                 <ArticleCard key={r.slug} a={r} level={3} />

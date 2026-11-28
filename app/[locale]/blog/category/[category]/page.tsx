@@ -3,59 +3,63 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import styles from "@/app/components/Blog/Blog.module.css";
 import ArticleCard from "@/app/components/Blog/ArticleCard";
-import { CATEGORIES, getArticles, getCategory } from "@/app/lib/blog";
+import { BLOG_LOCALES, BLOG_T, asLocale, blogPath, getArticles, getCategories, getCategory } from "@/app/lib/blog";
 import { blogAlternates, crumbs } from "@/app/lib/blog-seo";
 import { ldJson } from "@/app/lib/seo";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return CATEGORIES.map((c) => ({ locale: "uk", category: c.slug }));
+  return BLOG_LOCALES.flatMap((locale) => getCategories(locale).map((c) => ({ locale, category: c.slug })));
 }
 
-export function generateMetadata({ params }: { params: { category: string } }): Metadata {
-  const c = getCategory(params.category);
+export function generateMetadata({ params }: { params: { locale: string; category: string } }): Metadata {
+  const locale = asLocale(params.locale) || "uk";
+  const t = BLOG_T[locale];
+  const c = getCategory(params.category, locale);
   if (!c) return {};
-  const title = `${c.name} — блог Webrarium`;
+  const title = `${c.name} — ${t.categorySuffix}`;
   return {
     title,
     description: c.description,
-    alternates: blogAlternates(`/blog/category/${c.slug}`),
-    openGraph: { title, description: c.description, type: "website", locale: "uk_UA", siteName: "Webrarium", images: "/OpenGraph_UA.jpg" },
-    twitter: { card: "summary_large_image", title, description: c.description, images: "/OpenGraph_UA.jpg" },
+    alternates: blogAlternates(`/blog/category/${c.slug}`, locale),
+    openGraph: { title, description: c.description, type: "website", locale: t.ogLocale, siteName: "Webrarium", images: t.ogImage },
+    twitter: { card: "summary_large_image", title, description: c.description, images: t.ogImage },
   };
 }
 
 export default function CategoryPage({ params }: { params: { locale: string; category: string } }) {
-  const c = getCategory(params.category);
-  if (!c || params.locale !== "uk") notFound();
-  const articles = getArticles().filter((a) => a.category === c.slug);
+  const locale = asLocale(params.locale);
+  const c = locale ? getCategory(params.category, locale) : undefined;
+  if (!locale || !c) notFound();
+  const t = BLOG_T[locale];
+  const articles = getArticles(locale).filter((a) => a.category === c.slug);
   return (
     <main className="container">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={ldJson(
           crumbs([
-            { name: "Головна", path: "/" },
-            { name: "Блог", path: "/blog" },
-            { name: c.name, path: `/blog/category/${c.slug}` },
+            { name: t.home, path: locale === "en" ? "/en" : "/" },
+            { name: t.blog, path: blogPath(locale, "/blog") },
+            { name: c.name, path: blogPath(locale, `/blog/category/${c.slug}`) },
           ])
         )}
       />
       <div className={styles.wrp}>
         <div className="breadcrumbs">
-          <Link href="/blog" className="bc_link">блог</Link>
+          <Link href={blogPath(locale, "/blog")} className="bc_link">{t.blogLower}</Link>
           <span> / </span>
           <span className="bc_current">{c.name}</span>
         </div>
         <div className={styles.head}>
           <h1>{c.name}</h1>
           <p>
-            {c.description} Послуга: <Link href={c.service.path} style={{ color: "#8fbf87" }}>{c.service.name}</Link>.
+            {c.description} {t.service} <Link href={c.service.path} style={{ color: "#8fbf87" }}>{c.service.name}</Link>.
           </p>
         </div>
-        <nav className={styles.cats} aria-label="Категорії">
-          {CATEGORIES.map((x) => (
-            <Link key={x.slug} href={`/blog/category/${x.slug}`} className={`${styles.cat} ${x.slug === c.slug ? styles.cat_active : ""}`}>
+        <nav className={styles.cats} aria-label={t.categories}>
+          {getCategories(locale).map((x) => (
+            <Link key={x.slug} href={blogPath(locale, `/blog/category/${x.slug}`)} className={`${styles.cat} ${x.slug === c.slug ? styles.cat_active : ""}`}>
               {x.name}
             </Link>
           ))}
@@ -67,7 +71,7 @@ export default function CategoryPage({ params }: { params: { locale: string; cat
             ))}
           </div>
         ) : (
-          <p>Статті готуються.</p>
+          <p>{t.soon}</p>
         )}
       </div>
     </main>
