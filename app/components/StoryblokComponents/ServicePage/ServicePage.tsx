@@ -20,8 +20,16 @@ export default function ServicePage({ blok }: { blok: any }) {
           <div className={style.hero_wrp}>
             <h1>{blok.title}</h1>
             <div className={style.subtitle}>{blok.subtitle}</div>
-            <div className="divider"></div>
+            <div className={style.hero_ctas}>
+              <a href="#contact" className={style.cta_primary}>
+                {locale === "en" ? "Discuss your project" : "Обговорити проєкт"}
+              </a>
+              <a href="https://wa.me/380674614067" target="_blank" rel="noopener" className={style.cta_secondary}>
+                {locale === "en" ? "Message on WhatsApp" : "Написати в WhatsApp"}
+              </a>
+            </div>
           </div>
+          <div className={`divider ${style.hero_divider}`}></div>
         </div>
       </section>
       {blok.body.map((nestedBlok: any) => (

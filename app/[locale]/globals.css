@@ -133,8 +133,11 @@ section {
 	);
 }
 .breadcrumbs {
-	position: absolute;
-	top: 30px;
+	position: relative;
+	padding-top: 1.5rem;
+	margin-bottom: 1.25rem;
+	font-size: 0.95rem;
+	line-height: 1.4;
 }
 .breadcrumbs .bc_link {
 	color: #71aa67;
@@ -183,4 +186,9 @@ iframe {
 	h2 {
 		margin-bottom: 2rem;
 	}
+}
+
+/* off-canvas mobile menu must not create horizontal scroll (clip keeps sticky header working) */
+body {
+	overflow-x: clip;
 }

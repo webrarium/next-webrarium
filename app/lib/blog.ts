@@ -103,9 +103,16 @@ function render(md: string) {
       },
       table(token) {
         // wrap tables so they scroll on phones
+        const labels = token.header.map((c) => this.parser.parseInline(c.tokens).replace(/<[^>]+>/g, "").replace(/"/g, "&quot;"));
         const header = token.header.map((c) => `<th>${this.parser.parseInline(c.tokens)}</th>`).join("");
+        // data-label lets phones show each row as a card ("Label: value")
         const rows = token.rows
-          .map((r) => `<tr>${r.map((c) => `<td>${this.parser.parseInline(c.tokens)}</td>`).join("")}</tr>`)
+          .map(
+            (r) =>
+              `<tr>${r
+                .map((c, i) => `<td data-label="${labels[i] || ""}">${this.parser.parseInline(c.tokens)}</td>`)
+                .join("")}</tr>`
+          )
           .join("");
         return `<div class="table_wrp"><table><thead><tr>${header}</tr></thead><tbody>${rows}</tbody></table></div>\n`;
       },

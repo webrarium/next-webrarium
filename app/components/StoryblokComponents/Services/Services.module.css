@@ -52,3 +52,8 @@
     transform: scale(0.6);
   }
 }
+
+/* keep long titles clear of the arrow icon */
+.service_card h3 {
+  padding-right: 2.25rem;
+}

@@ -22,9 +22,9 @@ export default async function Footer({ locale }: { locale: string }) {
           </Link>
           <p className={styles.f_slogan}>
             {locale === "en" ? (
-              <>Automate the boring.<br />Grow the rest.</>
+              <>Automate the boring.<br />Grow the rest!</>
             ) : (
-              <>Автоматизуйте нудне.<br />Розвивайте решту.</>
+              <>Автоматизуйте нудне.<br />Розвивайте решту!</>
             )}
           </p>
         </div>
@@ -35,6 +35,9 @@ export default async function Footer({ locale }: { locale: string }) {
                 <Link href={navlink.nav_link.url}>{navlink.nav_text}</Link>
               </li>
             ))}
+            <li>
+              <Link href="/blog">{locale === "en" ? "blog" : "блог"}</Link>
+            </li>
             <li>
               <Link href="/uikit">ui/ux kit</Link>
             </li>
