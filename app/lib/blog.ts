@@ -4,13 +4,16 @@ import matter from "gray-matter";
 import { Marked } from "marked";
 
 /**
- * Blog — articles live in /content/blog/*.md (Ukrainian), frontmatter + Markdown.
- * Not linked from the header/hero/footer yet; reachable by URL and listed in the sitemap.
+ * Blog — Ukrainian articles live in /content/blog/*.md, English translations in
+ * /content/blog/en/*.md under the same slug. Frontmatter + Markdown.
  */
+
+export type Locale = "uk" | "en";
+export const BLOG_LOCALES: Locale[] = ["uk", "en"];
 
 export type Category = { slug: string; name: string; description: string; service: { name: string; path: string } };
 
-export const CATEGORIES: Category[] = [
+const CATEGORIES_UK: Category[] = [
   {
     slug: "ai",
     name: "AI та чат-боти",
@@ -49,11 +52,67 @@ export const CATEGORIES: Category[] = [
   },
 ];
 
+const CATEGORIES_EN: Category[] = [
+  {
+    slug: "ai",
+    name: "AI & chatbots",
+    description: "AI agents, chatbots for Telegram, Instagram and websites, choosing an LLM and rolling out AI in a business.",
+    service: { name: "AI automation for business", path: "/en/services/ai-automation" },
+  },
+  {
+    slug: "automation",
+    name: "Automation & integrations",
+    description: "Business process automation with Make, Zapier and n8n; Shopify, Nova Poshta, Monobank and CRM integrations.",
+    service: { name: "Business process automation", path: "/en/services/business-automation" },
+  },
+  {
+    slug: "ecommerce",
+    name: "E-commerce & Shopify",
+    description: "Launching and migrating online stores, Shopify and WooCommerce for the Ukrainian market.",
+    service: { name: "Online store development", path: "/en/services/online-store" },
+  },
+  {
+    slug: "websites",
+    name: "Websites",
+    description: "Company websites, landing pages and event websites: cost, structure, launch.",
+    service: { name: "Website development", path: "/en/services/company-websites" },
+  },
+  {
+    slug: "ads",
+    name: "Ads & analytics",
+    description: "Google Ads, Meta Ads, GA4 and lead tracking, based on real projects.",
+    service: { name: "Digital advertising", path: "/en/services/digital-advertising" },
+  },
+  {
+    slug: "design",
+    name: "UX/UI design",
+    description: "UX audits, interface design and why a website doesn't sell.",
+    service: { name: "UX/UI design", path: "/en/services/product-design" },
+  },
+];
+
+/** Ukrainian categories (kept for existing imports). */
+export const CATEGORIES = CATEGORIES_UK;
+
+export function getCategories(locale: Locale = "uk") {
+  return locale === "en" ? CATEGORIES_EN : CATEGORIES_UK;
+}
+
+/** Prefix a blog path with the locale (/blog/x or /en/blog/x). */
+export function blogPath(locale: Locale, p: string) {
+  return locale === "en" ? `/en${p}` : p;
+}
+
+export function coverUrl(slug: string, locale: Locale = "uk") {
+  return locale === "en" ? `/api/blog-cover/en/${slug}` : `/api/blog-cover/${slug}`;
+}
+
 export type Faq = { q: string; a: string };
 export type Heading = { id: string; text: string };
 
 export type Article = {
   slug: string;
+  locale: Locale;
   title: string; // H1
   metaTitle: string;
   description: string;
@@ -122,21 +181,24 @@ function render(md: string) {
   return { html, headings };
 }
 
-let cache: Article[] | null = null;
+const cache: Partial<Record<Locale, Article[]>> = {};
 
-export function getArticles(): Article[] {
-  if (cache) return cache;
-  if (!fs.existsSync(DIR)) return (cache = []);
-  cache = fs
-    .readdirSync(DIR)
+export function getArticles(locale: Locale = "uk"): Article[] {
+  const hit = cache[locale];
+  if (hit) return hit;
+  const dir = locale === "en" ? path.join(DIR, "en") : DIR;
+  if (!fs.existsSync(dir)) return (cache[locale] = []);
+  const list = fs
+    .readdirSync(dir)
     .filter((f) => f.endsWith(".md"))
     .map((file) => {
-      const raw = fs.readFileSync(path.join(DIR, file), "utf8");
+      const raw = fs.readFileSync(path.join(dir, file), "utf8");
       const { data, content } = matter(raw);
       const { html, headings } = render(content);
       const words = content.split(/\s+/).length;
       return {
         slug: file.replace(/\.md$/, ""),
+        locale,
         title: data.title,
         metaTitle: data.metaTitle || data.title,
         description: data.description,
@@ -149,21 +211,79 @@ export function getArticles(): Article[] {
         related: data.related || [],
         html,
         headings,
-        readingMinutes: Math.max(3, Math.round(words / 180)),
+        readingMinutes: Math.max(3, Math.round(words / (locale === "en" ? 220 : 180))),
       } as Article;
     })
     .sort((a, b) => (a.date < b.date ? 1 : -1));
-  return cache;
+  cache[locale] = list;
+  return list;
 }
 
-export function getArticle(slug: string) {
-  return getArticles().find((a) => a.slug === slug);
+export function getArticle(slug: string, locale: Locale = "uk") {
+  return getArticles(locale).find((a) => a.slug === slug);
 }
 
-export function getCategory(slug: string) {
-  return CATEGORIES.find((c) => c.slug === slug);
+/** Which locales an article exists in. */
+export function articleLocales(slug: string) {
+  return { uk: !!getArticle(slug, "uk"), en: !!getArticle(slug, "en") };
 }
 
-export function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("uk-UA", { day: "numeric", month: "long", year: "numeric" });
+export function getCategory(slug: string, locale: Locale = "uk") {
+  return getCategories(locale).find((c) => c.slug === slug);
+}
+
+export function formatDate(iso: string, locale: Locale = "uk") {
+  return new Date(iso).toLocaleDateString(locale === "en" ? "en-GB" : "uk-UA", { day: "numeric", month: "long", year: "numeric" });
+}
+
+/** UI strings for blog pages. */
+export const BLOG_T = {
+  uk: {
+    home: "Головна",
+    homeLower: "головна",
+    blog: "Блог",
+    blogLower: "блог",
+    blogName: "Блог Webrarium",
+    indexTitle: "Блог Webrarium — AI-автоматизація, чат-боти, Shopify, реклама",
+    indexDesc:
+      "Практичні статті про AI-агентів і чат-боти, автоматизацію бізнес-процесів, Shopify, сайти та рекламу — з нашого досвіду впроваджень.",
+    categories: "Категорії",
+    minRead: "хв читання",
+    updated: "Оновлено",
+    toc: "Зміст",
+    faq: "Часті питання",
+    related: "Читайте також",
+    cta: "Хочете так само у своєму бізнесі? Почнемо з 30-хвилинної консультації — без зобов'язань.",
+    service: "Послуга:",
+    soon: "Статті готуються.",
+    categorySuffix: "блог Webrarium",
+    ogLocale: "uk_UA",
+    ogImage: "/OpenGraph_UA.jpg",
+  },
+  en: {
+    home: "Home",
+    homeLower: "home",
+    blog: "Blog",
+    blogLower: "blog",
+    blogName: "Webrarium Blog",
+    indexTitle: "Webrarium Blog — AI automation, chatbots, Shopify, ads",
+    indexDesc:
+      "Practical articles on AI agents and chatbots, business process automation, Shopify, websites and advertising, based on our own projects.",
+    categories: "Categories",
+    minRead: "min read",
+    updated: "Updated",
+    toc: "Contents",
+    faq: "FAQ",
+    related: "Related articles",
+    cta: "Want the same for your business? Let's start with a free 30-minute consultation, no strings attached.",
+    service: "Service:",
+    soon: "Articles coming soon.",
+    categorySuffix: "Webrarium Blog",
+    ogLocale: "en_US",
+    ogImage: "/OpenGraph_Eng.jpg",
+  },
+} as const;
+
+export function asLocale(l: string): Locale | null {
+  return l === "uk" || l === "en" ? l : null;
 }

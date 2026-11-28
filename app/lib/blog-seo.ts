@@ -1,9 +1,17 @@
 import { BASEURL } from "@/app/lib/constances";
 import { ORG_ID } from "@/app/lib/seo";
+import type { Locale } from "@/app/lib/blog";
 
-/** The blog is Ukrainian-only: canonical + uk/x-default, no English alternate. */
-export function blogAlternates(path: string) {
-  return { canonical: path, languages: { uk: path, "x-default": path } };
+/**
+ * Canonical + hreflang for a blog page. `path` is the unprefixed path (/blog/x);
+ * `has` says which language versions exist. Ukrainian is x-default.
+ */
+export function blogAlternates(path: string, locale: Locale = "uk", has: { uk: boolean; en: boolean } = { uk: true, en: true }) {
+  const languages: Record<string, string> = {};
+  if (has.uk) languages.uk = path;
+  if (has.en) languages.en = `/en${path}`;
+  languages["x-default"] = has.uk ? path : `/en${path}`;
+  return { canonical: locale === "en" ? `/en${path}` : path, languages };
 }
 
 export function blogUrl(path: string) {

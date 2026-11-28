@@ -3,62 +3,64 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import styles from "@/app/components/Blog/Blog.module.css";
 import ArticleCard from "@/app/components/Blog/ArticleCard";
-import { CATEGORIES, getArticles } from "@/app/lib/blog";
-import { blogAlternates, crumbs } from "@/app/lib/blog-seo";
+import { BLOG_LOCALES, BLOG_T, asLocale, blogPath, getArticles, getCategories } from "@/app/lib/blog";
+import { blogAlternates, blogUrl, crumbs } from "@/app/lib/blog-seo";
 import { ldJson } from "@/app/lib/seo";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return [{ locale: "uk" }];
+  return BLOG_LOCALES.map((locale) => ({ locale }));
 }
 
-const TITLE = "Блог Webrarium — AI-автоматизація, чат-боти, Shopify, реклама";
-const DESC =
-  "Практичні статті про AI-агентів і чат-боти, автоматизацію бізнес-процесів, Shopify, сайти та рекламу — з нашого досвіду впроваджень.";
+export function generateMetadata({ params }: { params: { locale: string } }): Metadata {
+  const locale = asLocale(params.locale) || "uk";
+  const t = BLOG_T[locale];
+  return {
+    title: t.indexTitle,
+    description: t.indexDesc,
+    alternates: blogAlternates("/blog", locale),
+    openGraph: { title: t.indexTitle, description: t.indexDesc, type: "website", locale: t.ogLocale, siteName: "Webrarium", images: t.ogImage },
+    twitter: { card: "summary_large_image", title: t.indexTitle, description: t.indexDesc, images: t.ogImage },
+  };
+}
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESC,
-  alternates: blogAlternates("/blog"),
-  openGraph: { title: TITLE, description: DESC, type: "website", locale: "uk_UA", siteName: "Webrarium", images: "/OpenGraph_UA.jpg" },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: "/OpenGraph_UA.jpg" },
-};
-
-export default function BlogIndex({ params: { locale } }: { params: { locale: string } }) {
-  if (locale !== "uk") notFound();
-  const articles = getArticles();
+export default function BlogIndex({ params }: { params: { locale: string } }) {
+  const locale = asLocale(params.locale);
+  if (!locale) notFound();
+  const t = BLOG_T[locale];
+  const articles = getArticles(locale);
   return (
     <main className="container">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={ldJson([
           crumbs([
-            { name: "Головна", path: "/" },
-            { name: "Блог", path: "/blog" },
+            { name: t.home, path: locale === "en" ? "/en" : "/" },
+            { name: t.blog, path: blogPath(locale, "/blog") },
           ]),
           {
             "@context": "https://schema.org",
             "@type": "Blog",
-            name: "Блог Webrarium",
-            url: "https://webrarium.com/blog",
-            inLanguage: "uk",
-            blogPost: articles.map((a) => ({ "@type": "BlogPosting", headline: a.title, url: `https://webrarium.com/blog/${a.slug}` })),
+            name: t.blogName,
+            url: blogUrl(blogPath(locale, "/blog")),
+            inLanguage: locale,
+            blogPost: articles.map((a) => ({ "@type": "BlogPosting", headline: a.title, url: blogUrl(blogPath(locale, `/blog/${a.slug}`)) })),
           },
         ])}
       />
       <div className={styles.wrp}>
         <div className="breadcrumbs">
-          <Link href="/" className="bc_link">головна</Link>
+          <Link href={locale === "en" ? "/en" : "/"} className="bc_link">{t.homeLower}</Link>
           <span> / </span>
-          <span className="bc_current">блог</span>
+          <span className="bc_current">{t.blogLower}</span>
         </div>
         <div className={styles.head}>
-          <h1>Блог</h1>
-          <p>{DESC}</p>
+          <h1>{t.blog}</h1>
+          <p>{t.indexDesc}</p>
         </div>
-        <nav className={styles.cats} aria-label="Категорії">
-          {CATEGORIES.map((c) => (
-            <Link key={c.slug} href={`/blog/category/${c.slug}`} className={styles.cat}>
+        <nav className={styles.cats} aria-label={t.categories}>
+          {getCategories(locale).map((c) => (
+            <Link key={c.slug} href={blogPath(locale, `/blog/category/${c.slug}`)} className={styles.cat}>
               {c.name}
             </Link>
           ))}
