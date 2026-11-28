@@ -3,8 +3,8 @@ const nextConfig = {
   experimental: {
     // files read with fs at request time (blog Markdown + fonts for cover images)
     outputFileTracingIncludes: {
-      "/api/blog-cover/[slug]": ["./content/blog/**/*", "./public/fonts/**/*"],
-      "/api/blog-cover/en/[slug]": ["./content/blog/**/*", "./public/fonts/**/*"],
+      "/api/blog-cover/[slug]": ["./content/blog/**/*", "./public/fonts/**/*", "./public/logos/tools/**/*"],
+      "/api/blog-cover/en/[slug]": ["./content/blog/**/*", "./public/fonts/**/*", "./public/logos/tools/**/*"],
       "/[locale]/blog/**": ["./content/blog/**/*"],
     },
   },

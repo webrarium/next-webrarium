@@ -123,6 +123,7 @@ export type Article = {
   coverTitle?: string; // shorter text for the cover image
   faq: Faq[];
   related: string[];
+  tools: string[]; // optional frontmatter override of ARTICLE_TOOLS
   html: string;
   headings: Heading[];
   readingMinutes: number;
@@ -209,6 +210,7 @@ export function getArticles(locale: Locale = "uk"): Article[] {
         coverTitle: data.coverTitle,
         faq: data.faq || [],
         related: data.related || [],
+        tools: data.tools || [],
         html,
         headings,
         readingMinutes: Math.max(3, Math.round(words / (locale === "en" ? 220 : 180))),
