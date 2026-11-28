@@ -2,8 +2,8 @@ import { i18nRouter } from "next-i18n-router";
 import { i18nConfig } from "./i18nConfig";
 import { NextRequest, NextResponse } from "next/server";
 
-// Visitors from Russia get 451 instead of the site. Vercel sets this header from the client IP.
-const BLOCKED_COUNTRIES = new Set(["RU"]);
+// Visitors from Russia and Belarus get 451 instead of the site. Vercel sets this header from the client IP.
+const BLOCKED_COUNTRIES = new Set(["RU", "BY"]);
 
 const BLOCKED_HTML = `<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Недоступно</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0b0b;color:#f2f2f2;font:18px/1.5 system-ui,sans-serif;text-align:center;padding:24px}</style></head><body><main><h1>Сайт недоступний у вашому регіоні</h1><p>This website is not available in your region.</p></main></body></html>`;
 
