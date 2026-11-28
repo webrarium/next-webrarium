@@ -79,7 +79,24 @@ function ProjectCard({
 
   return (
     <div className={styles.project_card}>
-      {blok.content?.cover?.filename && (
+      {blok.content?.cover?.filename && stripCover(blok.content.cover.filename) ? (
+        // cover is a narrow photo pasted on a flat background: show the photo centred,
+        // fade its edges into the background colour so the seams don't show
+        <div className={styles.bg} style={{ background: stripCover(blok.content.cover.filename)!.bg }}>
+          <Image
+            src={blok.content.cover.filename}
+            alt={blok.content.cover.alt || ""}
+            width={1200}
+            height={630}
+            sizes="(max-width: 768px) 200vw, 100vw"
+            className={styles.strip_img}
+            style={{
+              WebkitMaskImage: stripCover(blok.content.cover.filename)!.mask,
+              maskImage: stripCover(blok.content.cover.filename)!.mask,
+            }}
+          />
+        </div>
+      ) : blok.content?.cover?.filename ? (
         <Image
           src={blok.content.cover.filename}
           alt={blok.content.cover.alt || ""}
@@ -88,7 +105,7 @@ function ProjectCard({
           sizes="(max-width: 768px) 100vw, 50vw"
           style={{ objectFit: "cover" }}
         />
-      )}
+      ) : null}
       <div className={styles.pc_content}>
         <h3>{blok.content?.title}</h3>
         <div className={styles.divider}></div>
@@ -110,4 +127,19 @@ function ProjectCard({
       </div>
     </div>
   );
+}
+
+// Covers that are a narrow photo strip on a flat background (x-range in % of width)
+const STRIP_COVERS: Record<string, { bg: string; from: number; to: number }> = {
+  "development-of-an-online-store-for-a-jewelry-brand.webp": { bg: "rgb(195,205,209)", from: 32.4, to: 67.5 },
+};
+function stripCover(filename: string) {
+  const key = Object.keys(STRIP_COVERS).find((k) => filename.endsWith(k));
+  if (!key) return null;
+  const { bg, from, to } = STRIP_COVERS[key];
+  const f = 3; // fade width, %
+  return {
+    bg,
+    mask: `linear-gradient(to right, transparent ${from}%, #000 ${from + f}%, #000 ${to - f}%, transparent ${to}%)`,
+  };
 }

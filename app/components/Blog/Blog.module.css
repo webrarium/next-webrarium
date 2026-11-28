@@ -109,3 +109,37 @@
 
 .related { margin-top: 3.5rem; }
 .related h2 { font-size: clamp(22px, 2.4vw, 30px); margin-bottom: 1.25rem; }
+
+/* Tables become stacked cards on phones */
+@media (max-width: 700px) {
+  .body :global(.table_wrp) { overflow: visible; }
+  .body table { min-width: 0; border: 0; }
+  .body thead { display: none; }
+  .body table, .body tbody, .body tr, .body td { display: block; width: 100%; }
+  .body tr {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--border-radius);
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.9rem;
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .body td { border: 0; padding: 0.3rem 0; }
+  .body td:first-child {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #fff;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.3rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .body td:not(:first-child)::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #8fbf87;
+    margin-bottom: 0.1rem;
+  }
+  .body td:empty { display: none; }
+}

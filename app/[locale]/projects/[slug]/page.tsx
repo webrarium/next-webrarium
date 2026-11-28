@@ -1,3 +1,4 @@
+import { applyOverrides } from "@/app/content/overrides";
 import GlobalContacts from "@/app/components/GlobalContacts";
 import { LABELS, alternates, breadcrumbLd, defaultOgImage, ldJson, localized, ogLocale } from "@/app/lib/seo";
 import StoryblokStory from "@storyblok/react/story";
@@ -30,8 +31,8 @@ export async function generateMetadata({ params }: any) {
   if (projectData.status === 404) {
     return {};
   }
-  const project = await projectData.json();
-  const content = project.story.content;
+  const project = applyOverrides(await projectData.json().then((j: any) => j.story), locale);
+  const content = project.content;
   const coverImage = content.cover?.filename || defaultOgImage(locale);
   const title =
     localized(content.meta_title, locale) ||
@@ -125,6 +126,6 @@ async function fetchData(locale: string, slug: string) {
   );
   if (!res.ok) throw new Error(`Failed to fetch project: ${slug}`);
   const json = await res.json();
-  const story = mergeRels(json.story, json.rels);
+  const story = applyOverrides(mergeRels(json.story, json.rels), locale);
   return { data: { story } };
 }

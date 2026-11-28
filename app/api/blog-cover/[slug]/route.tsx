@@ -60,7 +60,7 @@ export function GET(_req: Request, { params }: { params: { slug: string } }) {
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 28, color: "#b9d4b3" }}>
           <span style={{ fontWeight: 700, color: "#fff", fontSize: 34 }}>webrarium</span>
-          <span>Автоматизуйте нудне. Розвивайте решту.</span>
+          <span>Автоматизуйте нудне. Розвивайте решту!</span>
         </div>
       </div>
     ),

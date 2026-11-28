@@ -63,3 +63,13 @@
     opacity: 1;
   }
 }
+
+.strip_img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  transform: translateX(-50%);
+}
