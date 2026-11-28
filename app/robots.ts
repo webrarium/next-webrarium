@@ -8,6 +8,11 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         disallow: ["/uikit", "/en/uikit"],
       },
+      {
+        // Do not let Russian search engines crawl the site.
+        userAgent: ["Yandex", "YandexBot", "Mail.RU_Bot", "StackRambler"],
+        disallow: "/",
+      },
     ],
     sitemap: "https://webrarium.com/sitemap.xml",
   };
