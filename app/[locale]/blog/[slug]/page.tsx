@@ -18,6 +18,8 @@ import {
 } from "@/app/lib/blog";
 import { PUBLISHER, blogAlternates, blogUrl, crumbs } from "@/app/lib/blog-seo";
 import { ldJson } from "@/app/lib/seo";
+import ToolIcons from "@/app/components/Blog/ToolIcons";
+import { articleTools } from "@/app/lib/blog-tools";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -114,6 +116,7 @@ export default function ArticlePage({ params }: { params: { locale: string; slug
             <span>{a.readingMinutes} {t.minRead}</span>
             <Link href={catPath}>{cat.name}</Link>
           </div>
+          <ToolIcons tools={articleTools(a.slug, a.tools)} />
         </header>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className={styles.cover} src={cover} alt={a.title} width={1200} height={630} />

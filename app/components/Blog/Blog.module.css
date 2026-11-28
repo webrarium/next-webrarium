@@ -143,3 +143,61 @@
   }
   .body td:empty { display: none; }
 }
+
+/* Service icons (brand green) */
+.tools {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+}
+.tool {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px 0 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(143, 191, 135, 0.35);
+  background: rgba(143, 191, 135, 0.08);
+  color: inherit;
+  font-size: 0.85rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+.tool_icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  background: #8fbf87;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+.tools_sm {
+  gap: 6px;
+  margin: 0;
+}
+.tools_sm .tool {
+  height: 28px;
+  width: 28px;
+  padding: 0;
+  justify-content: center;
+}
+.tools_sm .tool_icon {
+  width: 14px;
+  height: 14px;
+}
+.tools_sm .tool_name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}

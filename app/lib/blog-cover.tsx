@@ -2,10 +2,20 @@ import { ImageResponse } from "next/og";
 import fs from "fs";
 import path from "path";
 import { Locale, getArticle, getCategory } from "@/app/lib/blog";
+import { articleTools } from "@/app/lib/blog-tools";
 
 // Cover image for a blog article: hero image on the page, OG image and Twitter card.
 // Used by /api/blog-cover/[slug] (uk) and /api/blog-cover/en/[slug].
 const size = { width: 1200, height: 630 };
+
+// Brand-green tool icon as a data URI (Simple Icons use fill, our glyphs use currentColor)
+const GREEN = "#8fbf87";
+function toolIcon(file: string) {
+  let svg = fs.readFileSync(path.join(process.cwd(), "public", file), "utf8");
+  svg = svg.replace(/<title>[^<]*<\/title>/, "").replace(/currentColor/g, GREEN);
+  if (!/fill="/.test(svg.slice(0, svg.indexOf(">")))) svg = svg.replace("<svg ", `<svg fill="${GREEN}" `);
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+}
 
 const font = (f: string) => fs.readFileSync(path.join(process.cwd(), "public/fonts", f));
 
@@ -18,6 +28,7 @@ export function renderCover(slug: string, locale: Locale) {
   const a = getArticle(slug, locale);
   const cat = a ? getCategory(a.category, locale) : undefined;
   const title = a?.coverTitle || a?.title || "Webrarium";
+  const tools = a ? articleTools(a.slug, a.tools).slice(0, 5) : [];
   return new ImageResponse(
     (
       <div
@@ -34,17 +45,37 @@ export function renderCover(slug: string, locale: Locale) {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <div
-            style={{
-              display: "flex",
-              padding: "10px 22px",
-              borderRadius: 999,
-              border: "2px solid #8fbf87",
-              color: "#cfe5ca",
-              fontSize: 28,
-            }}
-          >
-            {cat?.name || (locale === "en" ? "Blog" : "Блог")}
+          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+            <div
+              style={{
+                display: "flex",
+                padding: "10px 22px",
+                borderRadius: 999,
+                border: "2px solid #8fbf87",
+                color: "#cfe5ca",
+                fontSize: 28,
+              }}
+            >
+              {cat?.name || (locale === "en" ? "Blog" : "Блог")}
+            </div>
+            {tools.map((tool) => (
+              <div
+                key={tool.key}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  width: 56,
+                  height: 56,
+                  borderRadius: 999,
+                  border: "2px solid rgba(143,191,135,0.45)",
+                  background: "rgba(143,191,135,0.10)",
+                }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={toolIcon(tool.file)} width={28} height={28} alt="" />
+              </div>
+            ))}
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={PUPA} width={120} height={120} alt="" />
