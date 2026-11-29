@@ -56,7 +56,7 @@ export function renderCover(slug: string, locale: Locale) {
                 fontSize: 28,
               }}
             >
-              {cat?.name || "Boring Is for Bots"}
+              {cat?.name || (locale === "en" ? "Blog" : "Блог")}
             </div>
             {tools.map((tool) => (
               <div
