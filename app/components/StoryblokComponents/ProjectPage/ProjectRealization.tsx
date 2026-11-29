@@ -13,7 +13,7 @@ function tidySteps(doc: any) {
       if (p?.type !== "paragraph" || first?.type !== "text" || !first.marks?.some((m: any) => m.type === "bold")) return p;
       const label = { ...first, text: String(first.text).replace(/\s*:\s*$/, "") };
       if (second?.type !== "text") return { ...p, content: [label, ...(second ? [second] : []), ...rest] };
-      const s = String(second.text).replace(/^\s+/, "");
+      const s = String(second.text).replace(/^\s*[:—–-]?\s*/, "");
       return { ...p, content: [label, { ...second, text: s.charAt(0).toUpperCase() + s.slice(1) }, ...rest] };
     }),
   };
