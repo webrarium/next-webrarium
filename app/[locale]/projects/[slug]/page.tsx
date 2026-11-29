@@ -1,4 +1,5 @@
 import { applyOverrides } from "@/app/content/overrides";
+import { stripEmojiDeep } from "@/app/lib/strip-emoji";
 import GlobalContacts from "@/app/components/GlobalContacts";
 import { LABELS, alternates, breadcrumbLd, defaultOgImage, ldJson, localized, ogLocale } from "@/app/lib/seo";
 import StoryblokStory from "@storyblok/react/story";
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: any) {
   if (projectData.status === 404) {
     return {};
   }
-  const project = applyOverrides(await projectData.json().then((j: any) => j.story), locale);
+  const project = stripEmojiDeep(applyOverrides(await projectData.json().then((j: any) => j.story), locale));
   const content = project.content;
   const coverImage = content.cover?.filename || defaultOgImage(locale);
   const title =
@@ -126,6 +127,6 @@ async function fetchData(locale: string, slug: string) {
   );
   if (!res.ok) throw new Error(`Failed to fetch project: ${slug}`);
   const json = await res.json();
-  const story = applyOverrides(mergeRels(json.story, json.rels), locale);
+  const story = stripEmojiDeep(applyOverrides(mergeRels(json.story, json.rels), locale));
   return { data: { story } };
 }

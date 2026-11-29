@@ -49,16 +49,26 @@ export default function NickMedicalCase({ params: { locale } }: { params: { loca
     <>
       <main className={styles.project_page}>
         <section className={styles.project_hero_section}>
-          <Image src={`${M}/calendar.jpg`} width={1600} height={1013} alt="" className={styles.project_cover} priority />
           <div className="container">
             <div className="breadcrumbs">
               <Link href="/projects" className="bc_link">проєкти</Link>
               <span> / </span>
               <span className="bc_current">Нік Медікал</span>
             </div>
-            <div className={styles.project_hero}>
-              <h1 className={styles.title}>{TITLE}</h1>
-              <p className={styles.subtitle}>{SUBTITLE}</p>
+            <div className={styles.hero_grid}>
+              <div className={styles.project_hero}>
+                <span className={styles.eyebrow}>Кейс</span>
+                <h1 className={styles.title}>{TITLE}</h1>
+                <p className={styles.subtitle}>{SUBTITLE}</p>
+                <div className={styles.hero_ctas}>
+                  <a href="#contact" className={styles.cta_primary}>Хочу так само</a>
+                  <a href="https://nic-medical.ua" target="_blank" rel="noopener" className={styles.cta_secondary}>nic-medical.ua ↗</a>
+                </div>
+              </div>
+              <figure className={styles.frame}>
+                <div className={styles.frame_bar} aria-hidden="true"><i /><i /><i /><span>nic-medical.ua/wp-admin</span></div>
+                <Image src={`${M}/calendar.jpg`} width={1600} height={1013} alt="Календар записів у CRM" className={styles.project_cover} sizes="(max-width: 1000px) 100vw, 640px" priority />
+              </figure>
             </div>
           </div>
         </section>
