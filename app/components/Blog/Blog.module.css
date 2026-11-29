@@ -318,3 +318,26 @@
 .read_pin { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px 0 10px; border-radius: 999px; background: #507a49; color: #fff; font-size: 0.9rem; }
 .share_label { font-size: 0.95rem; opacity: 0.75; margin-right: 2px; }
 .share_compact .share_label { font-size: 0.85rem; }
+
+/* share icons read as buttons: tinted fill, hover lift, a soft staggered "ping" now and then */
+.share_btn { background: rgba(143, 191, 135, 0.16); border-color: rgba(143, 191, 135, 0.55); position: relative; transition: transform 0.2s, background 0.2s, border-color 0.2s; }
+.share_btn:hover { transform: translateY(-2px); background: #507a49; border-color: #507a49; }
+.share_btn:hover .share_icon { background: #fff; }
+.share_btn:hover svg { color: #fff; }
+.share_row .share_btn::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 0 0 rgba(143, 191, 135, 0.55);
+  animation: share_ping 6s ease-out infinite;
+}
+.share_row .share_btn:nth-of-type(1)::after { animation-delay: 0s; }
+.share_row .share_btn:nth-of-type(2)::after { animation-delay: 0.15s; }
+.share_row .share_btn:nth-of-type(3)::after { animation-delay: 0.3s; }
+.share_row .share_btn:nth-of-type(4)::after { animation-delay: 0.45s; }
+.share_row .share_btn:nth-of-type(5)::after { animation-delay: 0.6s; }
+.share_row .share_btn:nth-of-type(6)::after { animation-delay: 0.75s; }
+@keyframes share_ping {
+  0%, 70% { box-shadow: 0 0 0 0 rgba(143, 191, 135, 0); }
+  74% { box-shadow: 0 0 0 0 rgba(143, 191, 135, 0.6); }
+  90%, 100% { box-shadow: 0 0 0 8px rgba(143, 191, 135, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .share_row .share_btn::after { animation: none; } }
