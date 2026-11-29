@@ -89,7 +89,8 @@ const REPLY = [150, 300, 600];
 const USER_MSG = { uk: 70, en: 40 };
 const LANG_K = { uk: 1.4, en: 1 };
 
-const usd = (v: number) => (v < 1 ? `$${v.toFixed(2)}` : `$${v.toLocaleString("en-US", { maximumFractionDigits: v < 100 ? 1 : 0 })}`);
+const usd = (v: number) =>
+  v < 0.01 ? `$${v.toFixed(4)}` : v < 1 ? `$${v.toFixed(3)}` : `$${v.toLocaleString("en-US", { maximumFractionDigits: v < 100 ? 1 : 0 })}`;
 
 function Num({ label, value, set, min = 0, max, step = 1 }: { label: string; value: number; set: (v: number) => void; min?: number; max?: number; step?: number }) {
   return (
