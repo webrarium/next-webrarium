@@ -45,10 +45,12 @@ export default function ProjectPage({ blok }: { blok: any }) {
           </div>
           <div className={styles.hero_grid}>
             <div className={styles.project_hero}>
-              <ProjectHeroPins slug={slug} locale={locale} />
+              <div className={styles.hero_pins}>
+                <ProjectHeroPins slug={slug} locale={locale} />
+                <ToolIcons tools={tools} />
+              </div>
               <h1 className={styles.title}>{stripEmoji(blok.title)}</h1>
               {blok.subtitle && <p className={styles.subtitle}>{stripEmoji(blok.subtitle)}</p>}
-              <ToolIcons tools={tools} />
               <div className={styles.hero_ctas}>
                 <a href="#contact" className={styles.cta_primary}>
                   {en ? "Discuss a project" : "Обговорити проєкт"}

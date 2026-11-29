@@ -1,5 +1,5 @@
 // Leading emoji ("🙌 Виклики", "🤭Реалізація") read as noise in headings: strip them.
-const LEADING = /^(?:[\p{Extended_Pictographic}️‍]+\s*)+/u;
+const LEADING = /^\s*(?:[\p{Extended_Pictographic}️‍]+\s*)+/u;
 
 export const stripEmoji = (s: any) => (typeof s === "string" ? s.replace(LEADING, "") : s);
 
