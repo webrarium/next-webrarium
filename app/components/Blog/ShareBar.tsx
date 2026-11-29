@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import styles from "./Blog.module.css";
+import { loadViews } from "./views";
 
 const T = {
   uk: { share: "Поширити", copy: "Копіювати посилання", copied: "Посилання скопійовано", views: "переглядів", igHint: "Посилання скопійовано — вставте його в Instagram" },
@@ -20,22 +21,7 @@ export default function ShareBar({ slug, locale, title }: { slug: string; locale
 
   useEffect(() => {
     setUrl(window.location.origin + window.location.pathname);
-    const key = `viewed:${locale}:${slug}`;
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem(key) === "1";
-    } catch {}
-    fetch(`/api/views/${slug}?locale=${locale}`, { method: seen ? "GET" : "POST" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (d && typeof d.views === "number") {
-          setViews(d.views);
-          try {
-            sessionStorage.setItem(key, "1");
-          } catch {}
-        }
-      })
-      .catch(() => {});
+    loadViews(slug, locale).then(setViews);
   }, [slug, locale]);
 
   const flash = (msg: string) => {

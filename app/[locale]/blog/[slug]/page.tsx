@@ -19,6 +19,7 @@ import { PUBLISHER, blogAlternates, blogUrl, crumbs } from "@/app/lib/blog-seo";
 import { ldJson } from "@/app/lib/seo";
 import ToolIcons from "@/app/components/Blog/ToolIcons";
 import ShareBar from "@/app/components/Blog/ShareBar";
+import ViewCount from "@/app/components/Blog/ViewCount";
 import PupaIcon from "@/app/components/PupaIcon/PupaIcon";
 import { articleTools } from "@/app/lib/blog-tools";
 
@@ -117,6 +118,7 @@ export default function ArticlePage({ params }: { params: { locale: string; slug
           <div className={styles.meta}>
             <span>{a.readingMinutes} {t.minRead}</span>
             <Link href={catPath}>{cat.name}</Link>
+            <ViewCount slug={a.slug} locale={locale} />
           </div>
         </header>
         {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -299,3 +299,4 @@
 .views { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: 0.95rem; opacity: 0.75; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .share_note { min-height: 1.2em; margin: 0.5rem 0 0; font-size: 0.85rem; color: #8fbf87; }
+.meta_views { display: inline-flex; align-items: center; gap: 5px; }
