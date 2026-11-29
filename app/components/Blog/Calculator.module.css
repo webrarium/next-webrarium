@@ -52,3 +52,40 @@
 .hint { margin: 0; font-size: 0.85rem; opacity: 0.7; }
 .note { margin: 0; font-size: 0.8rem; opacity: 0.6; line-height: 1.5; }
 @media (max-width: 560px) { .hide_sm { display: none; } }
+.row_legacy td { opacity: 0.8; }
+.legacy_tag { display: inline-block; margin: 2px 0 0 6px; font-size: 0.72rem; padding: 1px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); opacity: 0.75; }
+.legacy_btn {
+  justify-self: start; font: inherit; font-size: 0.9rem; color: #8fbf87; cursor: pointer;
+  background: transparent; border: 1px dashed rgba(143, 191, 135, 0.5); border-radius: 999px; padding: 0.5rem 1rem;
+}
+.legacy_btn:hover { background: rgba(143, 191, 135, 0.1); }
+/* promo banner for the calculator */
+.banner {
+  position: relative; overflow: hidden; margin: 2rem 0 2.5rem;
+  display: grid; gap: 1.25rem; align-items: center;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  border-radius: calc(var(--border-radius) * 1.5);
+  background:
+    radial-gradient(70% 100% at 100% 0%, rgba(143, 191, 135, 0.45) 0%, rgba(143, 191, 135, 0) 60%),
+    linear-gradient(150deg, #3b6334 0%, #1c3218 60%, #0e180c 100%);
+  border: 1px solid rgba(143, 191, 135, 0.5);
+  color: #fff; text-decoration: none !important;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.banner:hover { transform: translateY(-3px); box-shadow: 0 20px 50px -20px rgba(80, 122, 73, 0.8); }
+@media (min-width: 760px) { .banner { grid-template-columns: auto minmax(0, 1fr) auto; gap: 1.75rem; } }
+.banner_icon {
+  width: 68px; height: 68px; border-radius: 18px; display: grid; place-items: center;
+  background: #8fbf87; color: #10200d; box-shadow: 0 0 0 6px rgba(143, 191, 135, 0.18);
+}
+.banner_body { display: grid; gap: 0.45rem; }
+.banner_kicker { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: #b9d4b3; }
+.banner_title { font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; line-height: 1.15; }
+.banner_text { font-size: 0.98rem; line-height: 1.5; opacity: 0.85; }
+.banner_facts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.2rem; }
+.banner_facts span { font-size: 0.78rem; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.3); }
+.banner_btn {
+  justify-self: start; white-space: nowrap; background: #8fbf87; color: #10200d; font-weight: 700;
+  padding: 0.9rem 1.3rem; border-radius: 50px; transition: background 0.2s;
+}
+.banner:hover .banner_btn { background: #a9d3a1; }

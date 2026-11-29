@@ -22,7 +22,7 @@ faq:
 
 The honest answer to "how much does a chatbot cost?" is "anywhere from the price of lunch to the price of a car", because completely different products hide behind one word. Below is what makes up the price, how to calculate payback before you start and what we advise not to overpay for.
 
-> Want numbers for your business? Try our [chatbot cost calculator](/en/blog/kalkuliator-vartosti-chat-bota): it works out the monthly AI bill at official Claude, GPT and Gemini prices and the bot's payback period.
+<div data-widget="calc-banner"></div>
 
 ## Chatbot, AI bot or AI agent: the price depends on it
 
