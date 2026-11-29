@@ -120,7 +120,7 @@ export default function SiteCostCalculator({ locale, usdRate }: { locale: L; usd
   const profit = gross - total / 12;
   const cpl = leads > 0 ? total / 12 / leads : 0;
   const payback = dev > 0 ? (profit > 0 ? dev / profit : Infinity) : null;
-  const uah = (v: number) => `${Math.round(v).toLocaleString("uk-UA")} грн`;
+  const uah = (v: number) => (locale === "en" ? `UAH ${Math.round(v).toLocaleString("en-US")}` : `${Math.round(v).toLocaleString("uk-UA")} грн`);
 
   return (
     <div className={styles.calc}>
