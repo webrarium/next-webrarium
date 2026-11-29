@@ -53,8 +53,9 @@ export default function ProjectChallengeInstruments({ blok }: { blok: any }) {
             </ol>
           </div>
           {data.tools.length > 0 && (
-            <aside className={styles.tools_card}>
+            <div>
               <h3 className={styles.ci_title}>{toolsTitle}</h3>
+              <div className={styles.tools_card}>
               <ul className={styles.tool_pins}>
                 {data.tools.map((name) => {
                   const icon = TOOL_ICON[name] && TOOLS[TOOL_ICON[name]];
@@ -71,7 +72,8 @@ export default function ProjectChallengeInstruments({ blok }: { blok: any }) {
                 })}
               </ul>
               {data.toolsNote && <p className={styles.tools_note}>{L(data.toolsNote)}</p>}
-            </aside>
+              </div>
+            </div>
           )}
         </div>
       </div>

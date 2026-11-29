@@ -1,7 +1,8 @@
 // Leading emoji ("🙌 Виклики", "🤭Реалізація") read as noise in headings: strip them.
 const LEADING = /^\s*(?:[\p{Extended_Pictographic}️‍]+\s*)+/u;
 
-export const stripEmoji = (s: any) => (typeof s === "string" ? s.replace(LEADING, "") : s);
+const TRAILING = /(?:\s*[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u20E3\uFE0F\u200D]+)+\s*$/u;
+export const stripEmoji = (s: any) => (typeof s === "string" ? s.replace(LEADING, "").replace(TRAILING, "") : s);
 
 // Walk a Storyblok story: clean every plain string field and the text of rich-text
 // headings. Body text nodes (key "text" outside headings) are left untouched.
