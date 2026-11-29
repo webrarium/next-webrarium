@@ -20,6 +20,80 @@ const t = (text: string) => ({ type: "text", text });
 const doc = (...paras: string[]) => ({ type: "doc", content: paras.map((p) => ({ type: "paragraph", content: [t(p)] })) });
 
 export const OVERRIDES: Overrides = {
+
+  // ---------- Services: sharper section titles and "why" cards (no generic marketing copy) ----------
+  "services/company-websites": {
+    service_details: { title: { uk: "Як ми робимо сайт", en: "How we build a website" } },
+    service_need: { title: { uk: "Що сайт дає компанії", en: "What a website does for a company" } },
+    service_need_card: {
+      title: [
+        { uk: "Заявки, а не візитка", en: "Leads, not a business card" },
+        { uk: "Довіра до того, як вам подзвонять", en: "Trust before the first call" },
+        { uk: "Менше рутини для команди", en: "Less routine for the team" },
+        { uk: "Видно, що працює", en: "You see what works" },
+      ],
+      description: [
+        { uk: doc("Структура, тексти й форми проєктуються під одну дію: залишити заявку, записатися чи купити. Кожна сторінка послуги закінчується зрозумілим наступним кроком."), en: doc("Structure, copy and forms are designed around one action: leave a request, book or buy. Every service page ends with a clear next step.") },
+        { uk: doc("Кейси з цифрами, відгуки, ціни й відповіді на типові питання знімають сумніви ще до розмови з менеджером. Для B2B це часто вирішальний аргумент."), en: doc("Case studies with numbers, reviews, prices and answers to common questions remove doubts before the first conversation. In B2B that is often the deciding factor.") },
+        { uk: doc("Заявки одразу потрапляють у CRM і Telegram менеджеру, запис на консультацію йде в календар, а типові питання закриває FAQ або чат-бот."), en: doc("Leads go straight to your CRM and a manager's Telegram, consultations land in the calendar, and typical questions are covered by an FAQ or a chatbot.") },
+        { uk: doc("GA4 і відстеження заявок налаштовуємо до запуску. Ви бачите, з якої реклами чи сторінки приходять клієнти і скільки коштує одна заявка."), en: doc("GA4 and lead tracking are set up before launch. You see which ads and pages bring clients and what one lead costs.") },
+      ],
+    },
+  },
+  "services/online-store": {
+    service_details: { title: { uk: "Що входить у розробку магазину", en: "What online store development includes" } },
+    service_need: { title: { uk: "Що дає власний інтернет-магазин", en: "What your own online store gives you" } },
+    service_need_card: {
+      title: [
+        { uk: "Продажі без посередників", en: "Sales without middlemen" },
+        { uk: "Оплата й доставка без ручної роботи", en: "Payments and delivery without manual work" },
+        { uk: "Ваш бренд і ваші клієнти", en: "Your brand and your customers" },
+        { uk: "Готовність до реклами", en: "Ready for advertising" },
+      ],
+      description: [
+        { uk: doc("Каталог, кошик і оплата працюють цілодобово, а маржа не йде на комісії маркетплейсів. Instagram і реклама ведуть на ваш сайт, а не в Direct із питанням «ціна?»."), en: doc("Catalog, cart and checkout work around the clock, and your margin doesn't go to marketplace fees. Instagram and ads lead to your site, not to a DM asking for the price.") },
+        { uk: doc("Онлайн-оплата, автоматичне створення ТТН Нової пошти, статуси замовлень і листи клієнтам налаштовуються один раз і далі працюють самі."), en: doc("Online payments, automatic Nova Poshta shipments, order statuses and customer emails are set up once and then run on their own.") },
+        { uk: doc("Дизайн, тон і сервіс повністю ваші. База покупців залишається у вас: для повторних продажів, розсилок і програм лояльності."), en: doc("Design, tone and service are entirely yours. The customer base stays with you for repeat sales, newsletters and loyalty programs.") },
+        { uk: doc("Pixel, GA4, товарний фід для Google і Meta та відстеження покупок налаштовуємо до запуску, тож реклама оптимізується на продажі з першого дня."), en: doc("Pixel, GA4, product feeds for Google and Meta and purchase tracking are set up before launch, so ads optimise for sales from day one.") },
+      ],
+    },
+  },
+  "services/product-design": {
+    service_details: { title: { uk: "Що входить у дизайн продукту", en: "What product design includes" } },
+    service_need: { title: { uk: "Навіщо дизайн до розробки", en: "Why design comes before development" } },
+    service_need_card: {
+      title: [
+        { uk: "Рішення на основі даних", en: "Decisions based on data" },
+        { uk: "Дешевше виправити в макеті", en: "Cheaper to fix in a mockup" },
+        { uk: "Зрозуміле завдання для розробки", en: "A clear brief for developers" },
+        { uk: "Метрики, а не смаки", en: "Metrics, not taste" },
+      ],
+      description: [
+        { uk: doc("Інтерв'ю з користувачами, аналітика й аналіз конкурентів показують, що реально заважає купити чи залишити заявку, ще до того, як ми малюємо перший екран."), en: doc("User interviews, analytics and competitor research show what actually stops people from buying or leaving a request, before we draw the first screen.") },
+        { uk: doc("Прототип перевіряємо на реальних людях за кілька днів. Змінити макет у Figma коштує в рази менше, ніж переписувати готовий код."), en: doc("We test the prototype with real people in a few days. Changing a Figma mockup costs many times less than rewriting finished code.") },
+        { uk: doc("Дизайн-система з компонентами, станами й адаптивом для всіх екранів. Розробники не вгадують, а збирають за специфікацією."), en: doc("A design system with components, states and layouts for every screen. Developers build from a spec instead of guessing.") },
+        { uk: doc("Після запуску порівнюємо конверсію, час виконання задач і кількість звернень у підтримку з тим, що було до редизайну."), en: doc("After launch we compare conversion, task completion time and support requests with the numbers before the redesign.") },
+      ],
+    },
+  },
+  "services/digital-advertising": {
+    service_details: { title: { uk: "Як ми ведемо рекламу", en: "How we run your ads" } },
+    service_need: { title: { uk: "Що дає реклама з правильною аналітикою", en: "What ads with proper analytics give you" } },
+    service_need_card: {
+      title: [
+        { uk: "Платите за результат, а не за покази", en: "Pay for results, not impressions" },
+        { uk: "Точна аудиторія", en: "The right audience" },
+        { uk: "Рішення на цифрах", en: "Decisions based on numbers" },
+        { uk: "Google і Meta разом", en: "Google and Meta together" },
+      ],
+      description: [
+        { uk: doc("Налаштовуємо кампанії на заявки, реєстрації чи продажі й передаємо ці конверсії в рекламні системи, щоб алгоритми навчалися на тому, що приносить гроші."), en: doc("We set up campaigns for leads, registrations or sales and pass those conversions back to the ad platforms, so the algorithms learn from what brings revenue.") },
+        { uk: doc("Пошукові запити, інтереси, ремаркетинг і схожі аудиторії. Мінус-слова й регулярна чистка трафіку відсікають тих, хто не стане клієнтом."), en: doc("Search queries, interests, remarketing and lookalike audiences. Negative keywords and regular traffic cleanup filter out people who won't become clients.") },
+        { uk: doc("Вартість заявки й продажу по кожній кампанії видно у звіті. Бюджет переносимо туди, де вона нижча, а не туди, де більше кліків."), en: doc("Cost per lead and per sale for every campaign is visible in the report. We move budget to where it's lower, not where there are more clicks.") },
+        { uk: doc("Пошук ловить готовий попит, соцмережі створюють новий. Разом вони дають стабільний потік заявок, як у кампанії для бізнес-школи УКУ."), en: doc("Search captures existing demand, social creates new demand. Together they give a steady flow of leads, as in our campaign for the UCU Business School.") },
+      ],
+    },
+  },
   "projects/website-development-for-a-nonprofit-organization": {
     _root: {
       title: {

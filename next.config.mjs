@@ -6,6 +6,7 @@ const nextConfig = {
       "/api/blog-cover/[slug]": ["./content/blog/**/*", "./public/fonts/**/*", "./public/logos/tools/**/*"],
       "/api/blog-cover/en/[slug]": ["./content/blog/**/*", "./public/fonts/**/*", "./public/logos/tools/**/*"],
       "/[locale]/blog/**": ["./content/blog/**/*"],
+      "/[locale]/services/[slug]": ["./content/blog/**/*"],
     },
   },
   images: {

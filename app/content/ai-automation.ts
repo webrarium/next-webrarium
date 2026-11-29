@@ -55,7 +55,7 @@ const C = {
 } satisfies Record<string, T>;
 
 const INTRO = {
-  headline: { uk: "🤖 AI всередині ваших процесів", en: "🤖 AI inside your processes" },
+  headline: { uk: "AI всередині ваших процесів", en: "AI inside your processes" },
   text: {
     uk: "Підключаємо Claude, ChatGPT і Gemini до Shopify, CRM, Нової пошти й месенджерів. AI-агент відповідає клієнтам у Telegram, Instagram і Viber, розбирає заявки й документи, пише описи товарів, а Make, Zapier чи n8n розносять результат куди треба. Людина потрібна лише там, де без неї не обійтись.",
     en: "We connect Claude, ChatGPT and Gemini to your Shopify store, CRM, Nova Poshta and messengers. An AI agent answers customers in Telegram, Instagram and Viber, sorts requests and documents and writes product copy, while Make, Zapier or n8n send the results where they belong. People step in only where they're actually needed.",
@@ -142,21 +142,21 @@ const START: { title: T; text: T }[] = [
 
 // Who it's for — industries
 const WHO: { title: T; text: T }[] = [
-  { title: { uk: "🛍 Інтернет-магазини", en: "🛍 Online stores" }, text: { uk: "Shopify, WooCommerce, доставка Новою поштою", en: "Shopify, WooCommerce, carrier tracking" } },
-  { title: { uk: "🩺 Клініки та салони", en: "🩺 Clinics and salons" }, text: { uk: "запис, нагадування, відповіді на типові питання", en: "bookings, reminders, typical questions" } },
-  { title: { uk: "🎓 Школи та курси", en: "🎓 Schools and courses" }, text: { uk: "консультації вступників, оплата, доступи", en: "applicant questions, payments, access" } },
-  { title: { uk: "🏗 B2B і виробництво", en: "🏗 B2B and manufacturing" }, text: { uk: "заявки, прайси, документи постачальників", en: "requests, price lists, supplier documents" } },
-  { title: { uk: "🏠 Нерухомість", en: "🏠 Real estate" }, text: { uk: "підбір об'єктів, кваліфікація лідів, показ", en: "listing matches, lead qualification, viewings" } },
-  { title: { uk: "💼 Агенції та сервіси", en: "💼 Agencies and services" }, text: { uk: "брифи, звіти, комунікація з клієнтами", en: "briefs, reports, client communication" } },
+  { title: { uk: "Інтернет-магазини", en: "Online stores" }, text: { uk: "Shopify, WooCommerce, доставка Новою поштою", en: "Shopify, WooCommerce, carrier tracking" } },
+  { title: { uk: "Клініки та салони", en: "Clinics and salons" }, text: { uk: "запис, нагадування, відповіді на типові питання", en: "bookings, reminders, typical questions" } },
+  { title: { uk: "Школи та курси", en: "Schools and courses" }, text: { uk: "консультації вступників, оплата, доступи", en: "applicant questions, payments, access" } },
+  { title: { uk: "B2B і виробництво", en: "B2B and manufacturing" }, text: { uk: "заявки, прайси, документи постачальників", en: "requests, price lists, supplier documents" } },
+  { title: { uk: "Нерухомість", en: "Real estate" }, text: { uk: "підбір об'єктів, кваліфікація лідів, показ", en: "listing matches, lead qualification, viewings" } },
+  { title: { uk: "Агенції та сервіси", en: "Agencies and services" }, text: { uk: "брифи, звіти, комунікація з клієнтами", en: "briefs, reports, client communication" } },
 ];
 
 const RESULTS: { title: T; text: T }[] = [
-  { title: { uk: "🧠 Знає ваш бізнес", en: "🧠 Knows your business" }, text: { uk: "відповідає з вашої бази знань", en: "answers from your own knowledge base" } },
-  { title: { uk: "🔗 Працює з вашими сервісами", en: "🔗 Works with your tools" }, text: { uk: "CRM, Shopify, Google Sheets, Нова пошта, Monobank", en: "CRM, Shopify, Google Sheets, Nova Poshta, Monobank" } },
-  { title: { uk: "👤 Людина поруч", en: "👤 Human in the loop" }, text: { uk: "складне йде менеджеру з контекстом", en: "tricky cases go to a manager with context" } },
-  { title: { uk: "📊 Видно результат", en: "📊 Visible results" }, text: { uk: "скільки звернень і годин закрив AI", en: "requests handled and hours saved" } },
-  { title: { uk: "💸 Витрати наперед", en: "💸 Costs known up front" }, text: { uk: "вартість AI-запитів рахуємо до старту", en: "AI usage cost estimated before we start" } },
-  { title: { uk: "🔑 Усе ваше", en: "🔑 You own it" }, text: { uk: "акаунти, доступи й код залишаються у вас", en: "accounts, access and code stay with you" } },
+  { title: { uk: "Знає ваш бізнес", en: "Knows your business" }, text: { uk: "відповідає з вашої бази знань", en: "answers from your own knowledge base" } },
+  { title: { uk: "Працює з вашими сервісами", en: "Works with your tools" }, text: { uk: "CRM, Shopify, Google Sheets, Нова пошта, Monobank", en: "CRM, Shopify, Google Sheets, Nova Poshta, Monobank" } },
+  { title: { uk: "Людина поруч", en: "Human in the loop" }, text: { uk: "складне йде менеджеру з контекстом", en: "tricky cases go to a manager with context" } },
+  { title: { uk: "Видно результат", en: "Visible results" }, text: { uk: "скільки звернень і годин закрив AI", en: "requests handled and hours saved" } },
+  { title: { uk: "Витрати наперед", en: "Costs known up front" }, text: { uk: "вартість AI-запитів рахуємо до старту", en: "AI usage cost estimated before we start" } },
+  { title: { uk: "Усе ваше", en: "You own it" }, text: { uk: "акаунти, доступи й код залишаються у вас", en: "accounts, access and code stay with you" } },
 ];
 
 const TOOLS: { title: T; list: T; logos: { filename: string; alt: string }[] }[] = [
@@ -310,7 +310,7 @@ export function aiServiceStory(locale: string, projects: any[] = []) {
     {
       _uid: id("d"),
       component: "service_details",
-      title: l === "en" ? "🧩 What we automate" : "🧩 Що автоматизуємо",
+      title: l === "en" ? "What we automate" : "Що автоматизуємо",
       service_details_cards: USES.map((u) => ({
         _uid: id("dc"),
         component: "service_details_card",
@@ -321,20 +321,20 @@ export function aiServiceStory(locale: string, projects: any[] = []) {
     {
       _uid: id("w"),
       component: "project_results",
-      title: l === "en" ? "🎯 Who it's for" : "🎯 Для кого",
+      title: l === "en" ? "Who it's for" : "Для кого",
       project_results_cards: WHO.map((r) => ({ _uid: id("wc"), component: "project_results_card", title: r.title[l], text: r.text[l] })),
     },
     {
       _uid: id("n"),
       component: "service_need",
       media: "",
-      title: l === "en" ? "🚀 How to start" : "🚀 Як почати",
+      title: l === "en" ? "How to start" : "Як почати",
       cards: START.map((s) => ({ _uid: id("nc"), component: "service_need_card", title: s.title[l], description: doc(s.text[l]) })),
     },
     {
       _uid: id("r"),
       component: "project_results",
-      title: l === "en" ? "✅ What you get" : "✅ Що ви отримуєте",
+      title: l === "en" ? "What you get" : "Що ви отримуєте",
       project_results_cards: RESULTS.map((r) => ({ _uid: id("rc"), component: "project_results_card", title: r.title[l], text: r.text[l] })),
     },
     {
