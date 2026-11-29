@@ -23,11 +23,16 @@ const plain = (n: any): string => (n?.text || "") + (n?.content || []).map(plain
 
 /** Text split by headings (### Stage) → one card per stage, so the stages sit side by side. */
 function stages(doc: any): any[] | null {
-  const items: any[] = (doc?.content || []).filter((n: any) => !(n.type === "heading" && !plain(n).trim()));
-  if (!items.some((n) => n.type === "heading")) return null;
+  // a stage title is a heading, or a short one-line paragraph without punctuation (EN texts use those)
+  const isTitle = (n: any) => {
+    const s = plain(n).trim();
+    return n.type === "heading" || (n.type === "paragraph" && s.length > 0 && s.length <= 40 && !/[:.;,]/.test(s));
+  };
+  const items: any[] = (doc?.content || []).filter((n: any) => plain(n).trim());
+  if (items.filter(isTitle).length < 2) return null;
   const groups: { title: string; body: any[] }[] = [];
   for (const n of items) {
-    if (n.type === "heading") groups.push({ title: plain(n).trim(), body: [] });
+    if (isTitle(n)) groups.push({ title: plain(n).trim(), body: [] });
     else if (groups.length) groups[groups.length - 1].body.push(n);
   }
   return groups;
