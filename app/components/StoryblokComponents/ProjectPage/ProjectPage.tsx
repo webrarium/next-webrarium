@@ -4,6 +4,10 @@ import styles from "@/app/components/StoryblokComponents/ProjectPage/ProjectPage
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { stripEmoji } from "@/app/lib/strip-emoji";
+import ToolIcons from "@/app/components/Blog/ToolIcons";
+import { projectMeta } from "@/app/lib/project-meta";
+import ProjectHeroPins from "./ProjectHeroPins";
+import ProjectCta from "./ProjectCta";
 
 // Storyblok asset URLs carry their size: /f/<space>/<w>x<h>/...
 function assetSize(url: string): [number, number] {
@@ -21,8 +25,16 @@ function hostOf(url?: string) {
 }
 
 export default function ProjectPage({ blok }: { blok: any }) {
-  const { locale } = useParams();
+  const params = useParams();
+  const locale = String(params.locale || "uk");
+  const slug = String(params.slug || "");
   const en = locale === "en";
+  const { tools } = projectMeta(slug, locale);
+  // CTA goes right before the FAQ; without one, before the "other projects" grid, else at the end
+  const blocks: any[] = blok.blocks || [];
+  let ctaAt = blocks.findIndex((b) => b.component === "service_faq");
+  if (ctaAt < 0) ctaAt = blocks.findIndex((b) => b.component === "projects_grid");
+  if (ctaAt < 0) ctaAt = blocks.length;
   const cover = blok.cover?.filename;
   const [w, h] = assetSize(cover);
   const siteUrl: string | undefined = blok.project_site_link?.url || blok.project_site_link?.cached_url || undefined;
@@ -40,12 +52,13 @@ export default function ProjectPage({ blok }: { blok: any }) {
           </div>
           <div className={styles.hero_grid}>
             <div className={styles.project_hero}>
-              <span className={styles.eyebrow}>{en ? "Case study" : "Кейс"}</span>
+              <ProjectHeroPins slug={slug} locale={locale} />
               <h1 className={styles.title}>{stripEmoji(blok.title)}</h1>
               {blok.subtitle && <p className={styles.subtitle}>{stripEmoji(blok.subtitle)}</p>}
+              <ToolIcons tools={tools} />
               <div className={styles.hero_ctas}>
                 <a href="#contact" className={styles.cta_primary}>
-                  {en ? "Discuss a similar project" : "Хочу так само"}
+                  {en ? "Discuss a project" : "Обговорити проєкт"}
                 </a>
                 {siteUrl && host && (
                   <a href={siteUrl} target="_blank" rel="noopener" className={styles.cta_secondary}>
@@ -76,7 +89,11 @@ export default function ProjectPage({ blok }: { blok: any }) {
           </div>
         </div>
       </section>
-      {(blok.blocks || []).map((nestedBlok: any) => (
+      {blocks.slice(0, ctaAt).map((nestedBlok: any) => (
+        <StoryblokComponent blok={nestedBlok} key={nestedBlok._uid} projectLink={blok.project_site_link ?? null} />
+      ))}
+      <ProjectCta locale={locale} />
+      {blocks.slice(ctaAt).map((nestedBlok: any) => (
         <StoryblokComponent blok={nestedBlok} key={nestedBlok._uid} projectLink={blok.project_site_link ?? null} />
       ))}
     </main>
