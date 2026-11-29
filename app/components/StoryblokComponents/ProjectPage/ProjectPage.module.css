@@ -341,3 +341,5 @@ a.pin:hover { background: #507a49; border-color: #507a49; color: #fff; }
 	border: 1px solid rgba(255, 255, 255, 0.16);
 }
 .implementation { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+@media (min-width: 1000px) { .ci.ci_full { grid-template-columns: 1fr; } }
+.ci_full .ch_card { align-content: start; }
