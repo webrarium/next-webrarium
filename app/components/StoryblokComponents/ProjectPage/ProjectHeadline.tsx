@@ -7,7 +7,7 @@ export default function ProjectHeadline({ blok }: { blok: any }) {
     <section {...storyblokEditable(blok)}>
       <div className="container">
         <h2>{blok.headline}</h2>
-        {render(blok.text)}
+        <div className={styles.headline_txt}>{render(blok.text)}</div>
       </div>
     </section>
   );

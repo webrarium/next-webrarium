@@ -261,23 +261,27 @@ a.pin:hover { background: #507a49; border-color: #507a49; color: #fff; }
 .site_btn_block { margin-top: 2rem; }
 
 /* challenges + tools */
-.ci { display: grid; gap: 2rem; align-items: start; }
-@media (min-width: 1000px) { .ci { grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); gap: 2.5rem; } }
-.ci_title { font-size: clamp(22px, 2vw, 28px); margin: 0 0 1.25rem; }
-.ch_list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
-.ci_full .ch_list { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.ci { display: grid; gap: 2.5rem; align-items: start; }
+@media (min-width: 1000px) { .ci { grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); gap: 3rem; } }
+.ci_title { font-size: clamp(22px, 2vw, 28px); margin: 0 0 1.25rem; line-height: 1.2; }
+/* with tools: one card per row (fits any number of challenges, no gaps) */
+.ch_list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
 .ch_card {
-	display: flex; gap: 1rem; align-items: flex-start;
-	padding: 1.25rem 1.25rem 1.35rem;
+	display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.4rem 1.1rem; align-items: start;
+	padding: 1.2rem 1.4rem;
 	border-radius: calc(var(--border-radius) * 1.2);
 	border: 1px solid rgba(143, 191, 135, 0.3);
 	background: linear-gradient(160deg, rgba(80, 122, 73, 0.18) 0%, rgba(80, 122, 73, 0.03) 100%);
 }
-.ch_num { flex: none; font-size: 0.85rem; font-weight: 700; color: #8fbf87; padding: 0.25rem 0.55rem; border: 1px solid rgba(143, 191, 135, 0.45); border-radius: 999px; line-height: 1; }
-.ch_card h4 { margin: 0 0 0.4rem; font-size: 1.1rem; line-height: 1.25; }
-.ch_card p { margin: 0; font-size: 0.95rem; line-height: 1.55; opacity: 0.8; }
+.ch_num { font-size: 0.85rem; font-weight: 700; color: #8fbf87; padding: 0.3rem 0.6rem; border: 1px solid rgba(143, 191, 135, 0.45); border-radius: 999px; line-height: 1; margin-top: 0.1rem; }
+.ch_card h4 { margin: 0 0 0.35rem; font-size: 1.1rem; line-height: 1.3; }
+.ch_card p { margin: 0; font-size: 0.97rem; line-height: 1.55; opacity: 0.8; }
+/* no tools: cards side by side, number on top */
+.ci_full .ch_list { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.ci_full .ch_card { grid-template-columns: 1fr; padding: 1.4rem; }
+.ci_full .ch_num { justify-self: start; margin-bottom: 0.4rem; }
 .tools_card {
-	padding: 1.5rem;
+	padding: 1.4rem;
 	border-radius: calc(var(--border-radius) * 1.5);
 	background:
 		radial-gradient(120% 80% at 100% 0%, rgba(143, 191, 135, 0.3) 0%, rgba(143, 191, 135, 0) 60%),
@@ -325,3 +329,15 @@ a.pin:hover { background: #507a49; border-color: #507a49; color: #fff; }
 	border: 1px solid rgba(143, 191, 135, 0.45); border-radius: 999px; line-height: 1;
 }
 .realization_txt > p > :is(b, strong):first-child { display: block; font-size: 1.08rem; margin-bottom: 0.35rem; }
+
+/* intro text under the case headline: readable line length */
+.project_page .headline_txt { max-width: 72ch; }
+.project_page .headline_txt :global(p) { font-size: 1.08rem; line-height: 1.6; }
+
+/* key results: an even grid of rounded cards, same language as the other blocks */
+.project_results_grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.projects_results_card {
+	max-width: none; border-radius: calc(var(--border-radius) * 1.2);
+	border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.implementation { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
