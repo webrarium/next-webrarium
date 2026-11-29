@@ -30,16 +30,16 @@ Education programs are a tough niche for advertising: the decision is expensive,
 
 ## Google Ads campaign structure for education
 
-1. **Brand campaign**: queries with the school and program name. Cheap, and it protects you from competitors bidding on your brand.
-2. **Program campaigns**: one per program, covering "X course", "X training", "X program Lviv". Separate ad copy and landing pages for each.
-3. **Problem-based queries**: "how to become a project manager", "professional development for managers". Broader and more expensive per conversion, so they get a separate budget and closer control.
-4. **Remarketing**: for people who visited the program page but didn't register, with reminders about the deadline, graduate testimonials and open days.
+1. **Brand campaign.** Queries with the school and program name. Cheap, and it protects you from competitors bidding on your brand.
+2. **Program campaigns.** One per program, covering "X course", "X training", "X program Lviv". Separate ad copy and landing pages for each.
+3. **Problem-based queries.** "how to become a project manager", "professional development for managers". Broader and more expensive per conversion, so they get a separate budget and closer control.
+4. **Remarketing.** For people who visited the program page but didn't register, with reminders about the deadline, graduate testimonials and open days.
 
 ## Keywords and negative keywords
 
 The main source of waste in education is informational queries. So from day one:
 
-- negative keywords: "free", "essay", "what is", "download", "jobs", "salary" (unless the program is about employment);
+- **negative keywords** such as "free", "essay", "what is", "download", "jobs", "salary" (unless the program is about employment);
 - a daily review of the **search terms report** in the first weeks;
 - phrase and exact match for the main queries instead of broad match without data.
 
@@ -49,7 +49,7 @@ Ads bring people; the page converts them. For an education program, the first sc
 
 - who the program is for and what people get at the end;
 - format, duration, start date and registration deadline;
-- one clear action: "Register" or "Get the curriculum".
+- **one clear action**, for example "Register" or "Get the curriculum".
 
 Below that: the curriculum by module, faculty, graduate testimonials, price and FAQ. The form is short: name, phone, email.
 
@@ -73,10 +73,10 @@ In the UCU campaign, the ads were reinforced by community work: graduates, facul
 
 ## What to optimise in the first 21 days
 
-- **Week 1:** clean up search terms, check that conversions are counted, switch off ineffective ads.
-- **Week 2:** shift budget to the programs and queries with the lowest cost per registration, test new headlines.
-- **Week 3:** strengthen remarketing closer to the deadline and add the deadline to the ad copy.
+- **Week 1.** Clean up search terms, check that conversions are counted, switch off ineffective ads.
+- **Week 2.** Shift budget to the programs and queries with the lowest cost per registration, test new headlines.
+- **Week 3.** Strengthen remarketing closer to the deadline and add the deadline to the ad copy.
 
-## Summary
+## In short
 
 Advertising education programs works when campaigns are split by program, negative keywords cut informational traffic, the landing page matches the ad and registrations are correctly passed to Google Ads. Add community and open events to that, and the cost per registration drops noticeably.

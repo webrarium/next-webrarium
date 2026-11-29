@@ -4,7 +4,7 @@ import { render } from "storyblok-rich-text-react-renderer";
 
 export default function ProjectChallengeInstruments({ blok }: { blok: any }) {
   return (
-    <section {...storyblokEditable(blok)}>
+    <section {...storyblokEditable(blok)} className={styles.follow_section}>
       <div className="container">
         <div className={styles.challenge_instruments_wrp}>
           <div className={styles.c_i_item}>

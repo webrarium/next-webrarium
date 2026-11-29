@@ -58,7 +58,7 @@ Custom code on the Bot API: the bot runs on your server, with logic of any compl
 - **A database** for users and conversation states; otherwise, after a restart the bot "forgets" which step the customer was on.
 - **An admin panel**, or at least a spreadsheet, where a manager sees leads and can change texts without a programmer.
 - **Logging and alerts**, so you learn the bot is down before customers do.
-- **Telegram's broadcast limits**: mass messages are sent with a rate limit, so a broadcast to tens of thousands of subscribers takes minutes, not seconds. That's normal, but the logic has to account for it.
+- **Telegram's broadcast limits.** Mass messages are sent with a rate limit, so a broadcast to tens of thousands of subscribers takes minutes, not seconds. That's normal, but the logic has to account for it.
 
 **Timeline:** from a week for a simple bot to several weeks for a bot with a catalog and payment.
 
@@ -93,8 +93,8 @@ A bot on a language model (Claude, GPT, Gemini) that answers in its own words fr
 - **Taking leads** with qualification: 3–4 questions, and the CRM gets a lead with budget and timing.
 - **Order status and Nova Poshta tracking**, the most popular question in any store.
 - **Booking a service** with a choice of free slots from Google Calendar or a CRM.
-- **After-sales support**: instructions, warranty, returns.
-- **An internal bot**: new leads and payments arrive in the managers' work chat with "Take it" buttons.
+- **After-sales support.** Instructions, warranty, returns.
+- **An internal bot.** New leads and payments arrive in the managers' work chat with "Take it" buttons.
 
 ## Mistakes that make bots fail
 
@@ -103,6 +103,6 @@ A bot on a language model (Claude, GPT, Gemini) that answers in its own words fr
 3. **Nobody looks at the analytics.** Where customers abandon a scenario and which questions the bot doesn't understand: without this, the bot doesn't improve.
 4. **Nowhere to get subscribers from.** A bot can't message first, so put links to it on your website, on Instagram, on packaging and in the post-purchase email.
 
-## Summary
+## In short
 
 A builder is enough for a simple menu and broadcasts. For logic, payments and integrations, go with custom development. If customers write in free form and there are lots of questions, build an AI bot. Start with the one task that takes the most time, connect the bot to your CRM or store from day one and always leave a way to reach a human.

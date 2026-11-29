@@ -69,11 +69,11 @@ Compare proposals against a checklist, not by the total:
 1. **How many unique templates** for design and front-end?
 2. **Are there prototypes** before design?
 3. **Which CMS**, and can you edit content yourselves?
-4. **What about mobile**: a separate mobile design, or will it "adapt"?
+4. **What about mobile.** A separate mobile design, or will it "adapt"?
 5. **Which integrations** are included?
-6. **What about SEO**: metadata, speed, redirects from the old site?
+6. **What about SEO.** Metadata, speed, redirects from the old site?
 7. **Who prepares the copy** and translations?
-8. **What happens after launch**: warranty, support, training?
+8. **What happens after launch.** Warranty, support, training?
 9. **Who owns** the design, the code and the accounts?
 
 If one proposal spells all this out and another only says "turnkey website", comparing them by price makes no sense.
@@ -87,15 +87,15 @@ If one proposal spells all this out and another only says "turnkey website", com
 
 ## Where you can save at the start
 
-- **Animations and "wow effects"**: they can be added later.
+- **Animations and "wow effects".** They can be added later.
 - **Multiple languages**, if you only work in Ukraine for now.
-- **A blog**: launch it when you have a publishing plan, not as an empty section.
-- **A complex customer account**: a form and a CRM are often enough.
+- **A blog.** Launch it when you have a publishing plan, not as an empty section.
+- **A complex customer account.** A form and a CRM are often enough.
 
 ## A real example
 
 For the 100% LIFE clinic network, we built a Webflow website with a clinic directory, filters by city and service, a map and online booking, and then connected SEO and advertising. Together with promotion, the site brought in more than 4,700 patient contacts. The price of that project was driven by the directory, filters and integrations, not by the number of pages.
 
-## Summary
+## In short
 
 A website's price is made up of its type, platform, design, number of templates, integrations and content. Don't compare totals; compare the scope of work against the checklist above. And treat the website as an investment: how many leads it should bring and what one lead costs, not how much it costs "per page".

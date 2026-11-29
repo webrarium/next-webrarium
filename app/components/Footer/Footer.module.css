@@ -65,3 +65,15 @@
   text-align: center;
   margin-bottom: 2rem;
 }
+
+@media (max-width: 600px) {
+  .f_nav ul {
+    justify-content: flex-start;
+    margin: 2.5rem 0;
+  }
+  .copyright {
+    text-align: left;
+    font-size: 0.8rem;
+    opacity: 0.7;
+  }
+}

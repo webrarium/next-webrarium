@@ -49,6 +49,7 @@ export const ARTICLE_TOOLS: Record<string, string[]> = {
   "ai-agent-vs-chatbot": ["claude", "chatgpt", "googlegemini", "telegram", "shopify", "novaposhta"],
   "avtomatyzatsiia-biznes-protsesiv-za-dopomohoiu-shi": ["make", "zapier", "n8n", "claude", "googlesheets", "telegram"],
   "chat-bot-dlia-instagram": ["instagram", "meta", "telegram"],
+  "chomu-vidmovytysia-vid-bitrix24": ["n8n", "make", "googlesheets", "telegram"],
   "chomu-vidmovytysia-vid-tilda": ["webflow", "framer", "wordpress", "shopify", "nextdotjs"],
   "claude-chatgpt-gemini-dlia-biznesu": ["claude", "chatgpt", "googlegemini", "mistralai", "meta"],
   "dyzain-internet-mahazynu-konversiia": ["shopify", "woocommerce", "figma"],

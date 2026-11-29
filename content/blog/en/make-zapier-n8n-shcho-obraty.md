@@ -91,6 +91,6 @@ We move a scenario from Make or n8n into a custom service when:
 
 That's how our Shopify → Nova Poshta → Monobank integration works, for example: a separate service that receives order webhooks, creates the shipment and sends the customer a payment link.
 
-## Summary
+## In short
 
 Zapier is for simple and fast, Make for medium complexity with good visualisation, n8n for high volumes, AI agents and data on your own server. Choose not by the first month's price but by what your scenarios and volumes will look like a year from now. And once the logic no longer fits on a canvas, it's time to move to code.

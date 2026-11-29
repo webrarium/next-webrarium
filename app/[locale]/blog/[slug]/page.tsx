@@ -11,7 +11,6 @@ import {
   asLocale,
   blogPath,
   coverUrl,
-  formatDate,
   getArticle,
   getArticles,
   getCategory,
@@ -19,6 +18,7 @@ import {
 import { PUBLISHER, blogAlternates, blogUrl, crumbs } from "@/app/lib/blog-seo";
 import { ldJson } from "@/app/lib/seo";
 import ToolIcons from "@/app/components/Blog/ToolIcons";
+import ShareBar from "@/app/components/Blog/ShareBar";
 import PupaIcon from "@/app/components/PupaIcon/PupaIcon";
 import { articleTools } from "@/app/lib/blog-tools";
 
@@ -111,14 +111,13 @@ export default function ArticlePage({ params }: { params: { locale: string; slug
           <Link href={catPath} className="bc_link">{cat.name}</Link>
         </div>
         <header className={styles.article_head}>
+          <ToolIcons tools={articleTools(a.slug, a.tools)} />
           <h1>{a.title}</h1>
           <p className={styles.lead}>{a.description}</p>
           <div className={styles.meta}>
-            <time dateTime={a.updated}>{t.updated} {formatDate(a.updated, locale)}</time>
             <span>{a.readingMinutes} {t.minRead}</span>
             <Link href={catPath}>{cat.name}</Link>
           </div>
-          <ToolIcons tools={articleTools(a.slug, a.tools)} />
         </header>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className={styles.cover} src={cover} alt={a.title} width={1200} height={630} />
@@ -135,9 +134,16 @@ export default function ArticlePage({ params }: { params: { locale: string; slug
           </nav>
         )}
         <div className={styles.body} dangerouslySetInnerHTML={{ __html: a.html }} />
+        <ShareBar slug={a.slug} locale={locale} title={a.title} />
         <aside className={styles.cta}>
-          <p>{t.cta}</p>
-          <Link href={cat.service.path}>{cat.service.name} →</Link>
+          <div className={styles.cta_text}>
+            <p className={styles.cta_title}>{t.ctaTitle}</p>
+            <p>{t.cta}</p>
+          </div>
+          <div className={styles.cta_actions}>
+            <Link href={`${cat.service.path}#contact`} className={styles.cta_btn}>{t.sideDiscuss} →</Link>
+            <Link href={cat.service.path} className={styles.cta_more}>{t.service} {cat.service.name}</Link>
+          </div>
         </aside>
         {a.faq.length > 0 && (
           <section className={styles.faq}>

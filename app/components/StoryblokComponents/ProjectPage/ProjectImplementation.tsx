@@ -1,6 +1,6 @@
 import { StoryblokComponent, storyblokEditable } from "@storyblok/react/rsc";
 import styles from "./ProjectPage.module.css";
-import Link from "next/link";
+import SiteButton from "./SiteButton";
 import { render } from "storyblok-rich-text-react-renderer";
 
 
@@ -14,9 +14,7 @@ export default function ProjectImplementation({ blok, projectLink }: { blok: any
                         <ProjectImplementationCard blok={card} key={card._uid} />
                     ))}
                 </div>
-                {projectLink?.url &&
-                    <Link className={`${styles.btn} ${styles.btnWild}`} href={projectLink.url} target="_blank">{blok.button_text}</Link>
-                }
+                <SiteButton link={projectLink} className={styles.site_btn_block} />
             </div>
         </section>
     );

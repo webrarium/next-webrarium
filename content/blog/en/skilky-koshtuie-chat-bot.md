@@ -87,9 +87,9 @@ Also count what's hard to measure directly: replies at night and on weekends whe
 ## Where you can't cut corners
 
 - **The handover to a human** and properly passing context to the manager.
-- **The CRM integration**: without it, a bot is just another inbox someone reads by hand.
+- **The CRM integration.** Without it, a bot is just another inbox someone reads by hand.
 - **The first weeks after launch**, when conversations are read and knowledge is added. That's when a bot goes from "okay" to useful.
 
-## Summary
+## In short
 
 A chatbot's price is driven not by the channel or by how "smart" it is, but by the number of integrations and scenarios. First count the volume of similar requests and the time they take. If it's dozens of hours a month, a bot will pay off. We name the exact cost after a short audit, together with a forecast of monthly AI costs.

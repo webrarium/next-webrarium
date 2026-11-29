@@ -29,7 +29,7 @@ The flow in its simplest form:
 1. The customer sends the bot a tracking number, an order number or a phone number.
 2. The bot finds the tracking number, either directly or through the order in the store (Shopify, WooCommerce, CRM).
 3. The bot requests the status from the Nova Poshta API.
-4. The bot replies in plain language: where the parcel is, when it will arrive and how many days of free storage are left.
+4. The bot **replies in plain language**, telling the customer where the parcel is, when it will arrive and how many days of free storage are left.
 
 Step 2 is the most important. Customers almost never remember their tracking number, but they always know their phone number.
 
@@ -61,9 +61,9 @@ What's worth knowing from practice:
 
 For the bot to find a parcel by phone number, it needs access to orders:
 
-- **Shopify**: search orders by the customer's phone through the Admin API and take the tracking number from the fulfilment's tracking field.
-- **WooCommerce**: through the REST API and the meta field where the delivery plugin stores the tracking number.
-- **CRM** (KeyCRM, SalesDrive, Bitrix24 and others): through their APIs.
+- **Shopify.** Search orders by the customer's phone through the Admin API and take the tracking number from the fulfilment's tracking field.
+- **WooCommerce.** Through the REST API and the meta field where the delivery plugin stores the tracking number.
+- Your **CRM**, for example KeyCRM or SalesDrive, through its API. We don't integrate Bitrix24 ([a Russian service](/en/blog/chomu-vidmovytysia-vid-bitrix24)).
 
 If your shipments are created automatically on payment, as in our Shopify → Nova Poshta integrations, the number is written to the order immediately and the bot always has fresh data.
 
@@ -81,8 +81,8 @@ Technically, the bot checks all active shipments on a schedule and compares the 
 
 ## AI or buttons: how the bot understands the customer
 
-- **The button version**: "Track parcel" → "Enter your phone" → status. Reliable and cheap.
-- **The AI version**: the customer writes however they like (*"I ordered a dress on Monday, where is it?"*), and the bot extracts the phone number, finds the order and replies. It also answers related questions: exchanges, returns, storage terms.
+- **The button version.** "Track parcel" → "Enter your phone" → status. Reliable and cheap.
+- **The AI version.** The customer writes however they like (*"I ordered a dress on Monday, where is it?"*), and the bot extracts the phone number, finds the order and replies. It also answers related questions: exchanges, returns, storage terms.
 
 For a store with dozens of requests a day, we usually recommend the AI version with suggestion buttons, so the customer can either tap or type.
 
@@ -94,6 +94,6 @@ For a store with dozens of requests a day, we usually recommend the AI version w
 4. **No outage handling.** The API sometimes doesn't respond; the bot should show the last known status and retry later.
 5. **The bot doesn't know about returns and redirects.** These are separate statuses and need their own replies.
 
-## Summary
+## In short
 
 A Telegram bot for Nova Poshta is one of the fastest-paying bots for an online store: it closes the most frequent question, reduces uncollected parcels and works around the clock. The keys to success are finding orders by phone through the store integration and proactive notifications. If your shipments are still created by hand, start by automating them; the bot is added on top in a matter of days.

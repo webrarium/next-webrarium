@@ -822,9 +822,9 @@
             "_uid": "f1252dd7-592f-49c0-a061-e1fe269b43dd",
             "component": "faq_item",
             "question": "Чи можна підключити бота до CRM?",
-            "answer": "Так. Інтегруємо з amoCRM, Bitrix24, HubSpot та іншими системами. Усі ліди автоматично потрапляють у вашу базу клієнтів.",
+            "answer": "Так. Інтегруємо з KeyCRM, HubSpot, Pipedrive та іншими системами. Усі ліди автоматично потрапляють у вашу базу клієнтів.",
             "question__i18n__en": "Can the bot be connected to a CRM?",
-            "answer__i18n__en": "Yes. We integrate with amoCRM, Bitrix24, HubSpot, and other systems. All leads are automatically added to your customer database."
+            "answer__i18n__en": "Yes. We integrate with KeyCRM, HubSpot, Pipedrive, and other systems. All leads are automatically added to your customer database."
           }
         ]
       }

@@ -7,6 +7,7 @@ import c from "./case.module.css";
 import ToolIcons from "@/app/components/Blog/ToolIcons";
 import { projectMeta } from "@/app/lib/project-meta";
 import ProjectHeroPins from "@/app/components/StoryblokComponents/ProjectPage/ProjectHeroPins";
+import SiteButton from "@/app/components/StoryblokComponents/ProjectPage/SiteButton";
 import ProjectCta from "@/app/components/StoryblokComponents/ProjectPage/ProjectCta";
 
 /**
@@ -67,7 +68,7 @@ export default function NickMedicalCase({ params: { locale } }: { params: { loca
                 <ToolIcons tools={projectMeta("nick-medical", "uk").tools} />
                 <div className={styles.hero_ctas}>
                   <a href="#contact" className={styles.cta_primary}>Обговорити проєкт</a>
-                  <a href="https://nic-medical.ua" target="_blank" rel="noopener" className={styles.cta_secondary}>nic-medical.ua ↗</a>
+                  <SiteButton link={{ url: "https://nic-medical.ua" }} />
                 </div>
               </div>
               <figure className={styles.frame}>

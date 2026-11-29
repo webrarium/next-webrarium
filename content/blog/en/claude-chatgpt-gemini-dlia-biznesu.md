@@ -39,33 +39,33 @@ This is a generalisation from our projects, not an absolute truth: on your data 
 
 ## How we choose a model for a task
 
-1. **Collect 30–50 real examples**: customer questions, emails, documents, whatever the model will work with.
-2. **Define what "good" means**: correctness, tone, format, and declining when there's no answer.
+1. **Collect 30–50 real examples.** Customer questions, emails, documents, whatever the model will work with.
+2. **Define what "good" means.** Correctness, tone, format, and declining when there's no answer.
 3. **Run the examples through 2–3 models** with identical instructions.
 4. **Compare quality, speed and cost** per thousand requests.
 5. **Pick the cheapest model that clears the quality bar**, not the one that tops the rankings.
 
 ## Typical tasks and what usually works
 
-- **Classifying requests, extracting data from emails and forms**: fast, inexpensive models from any provider. A flagship here is overpaying.
-- **A support chatbot with a knowledge base**: a mid-tier model, with a flagship only for complex conversations.
-- **Analysing contracts and long documents**: flagship models with a large context window, often Claude.
-- **Product descriptions and translations**: any modern model with good examples in the instructions. Tone examples matter more than the choice of provider.
-- **Working in Google Docs, Sheets and Gmail**: Gemini has the advantage of native integration.
+- **Classifying requests, extracting data from emails and forms.** Fast, inexpensive models from any provider. A flagship here is overpaying.
+- **A support chatbot with a knowledge base.** A mid-tier model, with a flagship only for complex conversations.
+- **Analysing contracts and long documents.** Flagship models with a large context window, often Claude.
+- **Product descriptions and translations.** Any modern model with good examples in the instructions. Tone examples matter more than the choice of provider.
+- **Working in Google Docs, Sheets and Gmail.** Gemini has the advantage of native integration.
 
 ## Cost: how not to overpay for AI
 
-- **Model cascade**: a simple model handles most requests, complex ones go to the flagship.
-- **Short context**: send the model only the relevant parts of the knowledge base, not the whole base every time.
-- **Caching**: providers let you cache identical instructions and reference data, which noticeably lowers the cost of repeat requests.
-- **Limits and monitoring**: a daily spending cap and alerts, so a bug in a loop doesn't eat a month's budget overnight.
+- **Model cascade.** A simple model handles most requests, complex ones go to the flagship.
+- **Short context.** Send the model only the relevant parts of the knowledge base, not the whole base every time.
+- **Caching.** Providers let you cache identical instructions and reference data, which noticeably lowers the cost of repeat requests.
+- **Limits and monitoring.** A daily spending cap and alerts, so a bug in a loop doesn't eat a month's budget overnight.
 
 ## Data security
 
 - For automations, use **only the business API**, not personal subscriptions.
-- **Minimal data**: the model gets only what the task needs; personal data can be masked.
+- **Minimal data.** The model gets only what the task needs; personal data can be masked.
 - If data can't leave your perimeter, use **open models** (Llama, Mistral) on your own server.
 
-## Summary
+## In short
 
 There's no "best" model, only the cheapest model that does your task well. Test on real examples, combine fast and flagship models, don't tie your system to one provider and work through the business API. Then choosing between Claude, ChatGPT and Gemini becomes a setting you can change in hours, not a decision for years.
