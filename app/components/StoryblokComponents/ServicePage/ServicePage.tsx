@@ -2,17 +2,32 @@ import { storyblokEditable, StoryblokComponent } from "@storyblok/react/rsc";
 import style from "@/app/components/StoryblokComponents/ServicePage/ServicePage.module.css";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import PupaIcon from "@/app/components/PupaIcon/PupaIcon";
+
+const EMOJI = /^[\p{Extended_Pictographic}️‍\s]+/u;
+const clean = (s: any) => (typeof s === "string" ? s.replace(EMOJI, "") : s);
+
+/** Section title of a body block (for the contents list). */
+function blockTitle(b: any): string {
+  return clean(b?.title || b?.headline || "") || "";
+}
 
 export default function ServicePage({ blok }: { blok: any }) {
-  // get locale
   const { locale } = useParams();
+  const en = locale === "en";
+  const body: any[] = blok.body || [];
+  // project cards stay full width below the article column
+  const main = body.filter((b) => b.component !== "projects_grid");
+  const wide = body.filter((b) => b.component === "projects_grid");
+  const toc = main.map((b, i) => ({ id: `s-${i + 1}`, title: blockTitle(b) })).filter((x) => x.title);
+
   return (
-    <main {...storyblokEditable(blok)}>
+    <main {...storyblokEditable(blok)} className={style.service_page}>
       <section className={style.hero_section}>
         <div className="container">
           <div className="breadcrumbs">
-            <Link href="/services" className="bc_link">
-              {locale === "en" ? "services" : "послуги"}
+            <Link href={en ? "/en/services" : "/services"} className="bc_link">
+              {en ? "services" : "послуги"}
             </Link>
             <span> / </span>
             <span className="bc_current">{blok.title}</span>
@@ -22,18 +37,63 @@ export default function ServicePage({ blok }: { blok: any }) {
             <div className={style.subtitle}>{blok.subtitle}</div>
             <div className={style.hero_ctas}>
               <a href="#contact" className={style.cta_primary}>
-                {locale === "en" ? "Discuss your project" : "Обговорити проєкт"}
+                {en ? "Discuss your project" : "Обговорити проєкт"}
               </a>
               <a href="https://wa.me/380674614067" target="_blank" rel="noopener" className={style.cta_secondary}>
-                {locale === "en" ? "Message on WhatsApp" : "Написати в WhatsApp"}
+                {en ? "Message on WhatsApp" : "Написати в WhatsApp"}
               </a>
             </div>
           </div>
-          <div className={`divider ${style.hero_divider}`}></div>
         </div>
       </section>
-      {blok.body.map((nestedBlok: any) => (
-        <StoryblokComponent blok={nestedBlok} key={nestedBlok._uid} />
+
+      <div className="container">
+        <div className={style.layout}>
+          <div className={style.content}>
+            {main.map((b, i) => (
+              <div id={`s-${i + 1}`} key={b._uid} className={style.block}>
+                <StoryblokComponent blok={{ ...b, title: clean(b.title), headline: clean(b.headline) }} />
+              </div>
+            ))}
+          </div>
+          <aside className={style.side}>
+            <div className={style.side_sticky}>
+              <div className={style.banner}>
+                <PupaIcon size={56} animated="lively" bigEyes />
+                <p className={style.banner_kicker}>{en ? "Free consultation" : "Безкоштовна консультація"}</p>
+                <p className={style.banner_title}>{en ? "Let's look at your task" : "Розберемо вашу задачу"}</p>
+                <p className={style.banner_text}>
+                  {en
+                    ? "30 minutes: we'll go through your process, suggest a solution and give an honest estimate of time and budget."
+                    : "30 хвилин: розберемо ваш процес, запропонуємо рішення й чесно оцінимо терміни та бюджет."}
+                </p>
+                <a href="#contact" className={style.banner_btn}>
+                  {en ? "Discuss your project →" : "Обговорити проєкт →"}
+                </a>
+                <a href="https://wa.me/380674614067" target="_blank" rel="noopener" className={style.banner_link}>
+                  {en ? "Message on WhatsApp" : "Написати в WhatsApp"}
+                </a>
+                <p className={style.banner_slogan}>{en ? "Automate the boring. Grow the rest!" : "Автоматизуйте нудне. Розвивайте решту!"}</p>
+              </div>
+              {toc.length > 2 && (
+                <nav className={style.toc} aria-label={en ? "Contents" : "Зміст"}>
+                  <strong>{en ? "Contents" : "Зміст"}</strong>
+                  <ol>
+                    {toc.map((t) => (
+                      <li key={t.id}>
+                        <a href={`#${t.id}`}>{t.title}</a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              )}
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      {wide.map((b) => (
+        <StoryblokComponent blok={{ ...b, title: clean(b.title) }} key={b._uid} />
       ))}
     </main>
   );

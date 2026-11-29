@@ -2,6 +2,11 @@ import StoryblokStory from "@storyblok/react/story";
 import { AI_FAQ, AI_SLUG, aiRelatedProjectSlugs, aiServiceMeta, aiServiceStory } from "@/app/content/ai-automation";
 import { notFound } from "next/navigation";
 import GlobalContacts from "@/app/components/GlobalContacts";
+import { applyOverrides } from "@/app/content/overrides";
+import ArticleCard from "@/app/components/Blog/ArticleCard";
+import blogStyles from "@/app/components/Blog/Blog.module.css";
+import { asLocale, blogPath, getArticles, getCategories } from "@/app/lib/blog";
+import Link from "next/link";
 import { Metadata } from "next";
 import {
   LABELS,
@@ -154,6 +159,7 @@ export default async function ServicePage({ params: { locale, slug } }: any) {
           ])}
         />
         <StoryblokStory story={data.story} />
+        <RelatedArticles locale={locale} slug={slug} />
         <GlobalContacts locale={locale} />
       </>
     );
@@ -180,6 +186,32 @@ async function fetchData(locale: string, slug: string) {
   );
   if (!res.ok) throw new Error(`Failed to fetch service: ${slug}`);
   const json = await res.json();
-  const story = mergeRels(json.story, json.rels);
+  const story = applyOverrides(mergeRels(json.story, json.rels), locale);
   return { data: { story } };
+}
+
+/** Blog articles of the category that leads to this service. */
+function RelatedArticles({ locale, slug }: { locale: string; slug: string }) {
+  const l = asLocale(locale) || "uk";
+  const cat = getCategories(l).find((c) => c.service.path.endsWith(`/services/${slug}`));
+  if (!cat) return null;
+  const articles = getArticles(l).filter((a) => a.category === cat.slug).slice(0, 3);
+  if (!articles.length) return null;
+  return (
+    <section>
+      <div className="container">
+        <h2>{l === "en" ? "From our blog" : "Статті в блозі"}</h2>
+        <div className={blogStyles.grid}>
+          {articles.map((a) => (
+            <ArticleCard key={a.slug} a={a} level={3} />
+          ))}
+        </div>
+        <p style={{ marginTop: "1.5rem" }}>
+          <Link href={blogPath(l, `/blog/category/${cat.slug}`)} style={{ color: "#8fbf87" }}>
+            {l === "en" ? `All articles: ${cat.name} →` : `Усі статті: ${cat.name} →`}
+          </Link>
+        </p>
+      </div>
+    </section>
+  );
 }
