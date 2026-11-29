@@ -20,6 +20,7 @@ import { ldJson } from "@/app/lib/seo";
 import ToolIcons from "@/app/components/Blog/ToolIcons";
 import ShareBar from "@/app/components/Blog/ShareBar";
 import ChatbotCalculator from "@/app/components/Blog/ChatbotCalculator";
+import SiteCostCalculator from "@/app/components/Blog/SiteCostCalculator";
 
 import CalcBanner from "@/app/components/Blog/CalcBanner";
 
@@ -82,10 +83,15 @@ export default async function ArticlePage({ params }: { params: { locale: string
   const path = blogPath(locale, `/blog/${a.slug}`);
   const catPath = blogPath(locale, `/blog/category/${cat.slug}`);
   const cover = coverUrl(a.slug, locale);
-  const related = a.related.map((s) => getArticle(s, locale)).filter(Boolean).slice(0, 3) as Article[];
-  const fallback = getArticles(locale).filter((x) => x.category === a.category && x.slug !== a.slug).slice(0, 3);
-  const more = related.length ? related : fallback;
-  const usdRate = a.html.includes('data-widget="chatbot-calculator"') ? await nbuUsd() : null;
+  // "read also": 4 cards — hand-picked first, then the same category, then the newest
+  const more: Article[] = [];
+  const add = (x?: Article) => {
+    if (x && x.slug !== a.slug && !more.some((m) => m.slug === x.slug) && more.length < 4) more.push(x);
+  };
+  a.related.forEach((s) => add(getArticle(s, locale)));
+  getArticles(locale).filter((x) => x.category === a.category).forEach(add);
+  getArticles(locale).forEach(add);
+  const usdRate = /data-widget="(chatbot|site)-calculator"/.test(a.html) ? await nbuUsd() : null;
 
   const ld: any[] = [
     {
@@ -162,8 +168,12 @@ export default async function ArticlePage({ params }: { params: { locale: string
             <div key={i} className={styles.body} dangerouslySetInnerHTML={{ __html: part }} />
           ) : part === "chatbot-calculator" ? (
             <ChatbotCalculator key={i} locale={locale} usdRate={usdRate} />
+          ) : part === "site-calculator" ? (
+            <SiteCostCalculator key={i} locale={locale} usdRate={usdRate} />
           ) : part === "calc-banner" ? (
             <CalcBanner key={i} locale={locale} />
+          ) : part === "site-calc-banner" ? (
+            <CalcBanner key={i} locale={locale} kind="site" />
           ) : null
         )}
         <ShareBar slug={a.slug} locale={locale} title={a.title} />

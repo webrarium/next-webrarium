@@ -26,10 +26,14 @@ faq:
 
 It's not "let's see if it looks nice". It combines four sources:
 
-1. **Heuristic evaluation.** An expert walks through key scenarios against proven usability principles (clarity, feedback, errors, consistency).
-2. **Analytics.** Where people enter and leave, at which funnel step they drop off, how mobile differs from desktop.
-3. **Session recordings and heatmaps.** Microsoft Clarity or Hotjar show where people click, where they hesitate and what they don't notice.
-4. **User testing.** 5–7 people from your audience complete tasks while thinking aloud, and we watch where they get stuck.
+1. **Heuristic evaluation**  
+   An expert walks through key scenarios against proven usability principles (clarity, feedback, errors, consistency).
+2. **Analytics**  
+   Where people enter and leave, at which funnel step they drop off, how mobile differs from desktop.
+3. **Session recordings and heatmaps**  
+   Microsoft Clarity or Hotjar show where people click, where they hesitate and what they don't notice.
+4. **User testing**  
+   5–7 people from your audience complete tasks while thinking aloud, and we watch where they get stuck.
 
 Every problem found is confirmed by at least two sources. That's what separates an audit from a designer's opinion.
 
@@ -37,36 +41,51 @@ Every problem found is confirmed by at least two sources. That's what separates 
 
 ### First screen and message
 
-1. **It's unclear what you do.** The slogan is nice, but in 5 seconds people don't understand what problem you solve and for whom.
-2. **There's no next step.** Either there's no button, or there are five with different actions.
-3. **Generic photos and copy.** Stock people in headsets and "an individual approach" lower trust.
+1. **It's unclear what you do**  
+   The slogan is nice, but in 5 seconds people don't understand what problem you solve and for whom.
+2. **There's no next step**  
+   Either there's no button, or there are five with different actions.
+3. **Generic photos and copy**  
+   Stock people in headsets and "an individual approach" lower trust.
 
 ### Trust
 
-4. **No proof.** Case studies without numbers, reviews without names or photos, no client logos.
-5. **Hidden prices.** "Price on request" without any reference point scares part of the audience away. At least give a "from" price or packages.
+4. **No proof**  
+   Case studies without numbers, reviews without names or photos, no client logos.
+5. **Hidden prices**  
+   "Price on request" without any reference point scares part of the audience away. At least give a "from" price or packages.
 
 ### Forms and contacts
 
-6. **A long form.** Every extra field lowers conversion. A name and phone number are often enough for the first contact.
-7. **It's unclear what happens after submitting.** "We'll call you back within an hour during business hours" works better than just "Sent".
-8. **No alternative channels.** Some people don't fill in forms; they message on Telegram or call. Give them that option.
+6. **A long form**  
+   Every extra field lowers conversion. A name and phone number are often enough for the first contact.
+7. **It's unclear what happens after submitting**  
+   "We'll call you back within an hour during business hours" works better than just "Sent".
+8. **No alternative channels**  
+   Some people don't fill in forms; they message on Telegram or call. Give them that option.
 
 ### Mobile version
 
-9. **A desktop design squeezed onto a phone.** Tiny buttons, horizontal scrolling, popups covering half the screen.
-10. **Slow loading.** On mobile data, heavy images and scripts cost you visitors before the first screen even appears.
+9. **A desktop design squeezed onto a phone**  
+   Tiny buttons, horizontal scrolling, popups covering half the screen.
+10. **Slow loading**  
+    On mobile data, heavy images and scripts cost you visitors before the first screen even appears.
 
 ### Navigation and structure
 
-11. **A menu in the company's language, not the customer's.** "Solutions", "Products", "Expertise" instead of "Websites", "Online stores", "Pricing".
-12. **Dead ends.** Service and case study pages end with nothing: no button, no contact, no link to the next step.
+11. **A menu in the company's language, not the customer's**  
+    "Solutions", "Products", "Expertise" instead of "Websites", "Online stores", "Pricing".
+12. **Dead ends**  
+    Service and case study pages end with nothing: no button, no contact, no link to the next step.
 
 ## What the UX audit process looks like
 
-1. **Briefing.** The site's goals, audience, key actions and what's been tried already.
-2. **Data analysis.** GA4 funnels, entry and exit pages, mobile vs desktop.
-3. **Session recordings.** Reviewing a few dozen recordings on key pages.
+1. **Briefing**  
+   The site's goals, audience, key actions and what's been tried already.
+2. **Data analysis**  
+   GA4 funnels, entry and exit pages, mobile vs desktop.
+3. **Session recordings**  
+   Reviewing a few dozen recordings on key pages.
 4. **Heuristic review** of the main scenarios: from ad to lead, from search to purchase.
 5. **User testing**, if needed.
 6. **Report and priorities**.

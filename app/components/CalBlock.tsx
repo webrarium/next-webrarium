@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { useParams } from "next/navigation";
 import styles from "./CalBlock.module.css";
 
 const CAL_LINK = "webrarium/30min";
@@ -8,6 +9,9 @@ const CAL_LINK = "webrarium/30min";
  *  button so it doesn't cover content on phones: icon-only on small screens. */
 export default function CalBlock() {
   const api = useRef<any>(null);
+  const params = useParams();
+  const en = params?.locale === "en";
+  const label = en ? "Meet Online" : "Онлайн-зустріч";
 
   async function getApi() {
     if (api.current) return api.current;
@@ -43,12 +47,12 @@ export default function CalBlock() {
   }
 
   return (
-    <button type="button" className={styles.btn} onClick={open} aria-label="Meet Online — book a 30-minute call">
+    <button type="button" className={styles.btn} onClick={open} aria-label={en ? "Meet Online — book a 30-minute call" : "Онлайн-зустріч — записатися на 30-хвилинну розмову"}>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <rect x="3" y="4" width="18" height="18" rx="2" />
         <path d="M16 2v4M8 2v4M3 10h18" />
       </svg>
-      <span className={styles.label}>Meet Online</span>
+      <span className={styles.label}>{label}</span>
     </button>
   );
 }

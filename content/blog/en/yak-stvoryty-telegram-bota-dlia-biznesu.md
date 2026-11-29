@@ -26,10 +26,14 @@ Technically, creating a Telegram bot is easy: @BotFather gives you a token in tw
 
 Before choosing a tool, write down on one page:
 
-- **Why you need the bot.** One main job: taking leads, support, sales, bookings or broadcasts. A bot "for everything" usually does nothing well.
-- **Your customers' top 10 questions.** Open last month's conversations on Instagram, Viber and email and write down what people ask most often. Those are the bot's scenarios.
-- **Where the data goes.** CRM, Google Sheets, a manager's inbox, the store. A bot without integrations is just another chat someone has to read by hand.
-- **Who answers when the bot doesn't know.** Always include a "Contact a manager" button and a person who actually responds.
+- **Why you need the bot**  
+  One main job: taking leads, support, sales, bookings or broadcasts. A bot "for everything" usually does nothing well.
+- **Your customers' top 10 questions**  
+  Open last month's conversations on Instagram, Viber and email and write down what people ask most often. Those are the bot's scenarios.
+- **Where the data goes**  
+  CRM, Google Sheets, a manager's inbox, the store. A bot without integrations is just another chat someone has to read by hand.
+- **Who answers when the bot doesn't know**  
+  Always include a "Contact a manager" button and a person who actually responds.
 
 ## Option 1. A Telegram bot builder
 
@@ -44,7 +48,8 @@ Builders (SendPulse, ManyChat, BotHelp, Puzzlebot and similar) let you assemble 
 - the subscription grows with the number of subscribers;
 - moving from a builder to your own code means rewriting the bot from scratch.
 
-**Timeline:** from one day to a week.
+**Timeline**  
+From one day to a week.
 
 ## Option 2. Telegram bot development in Python or Node.js
 
@@ -58,9 +63,11 @@ Custom code on the Bot API: the bot runs on your server, with logic of any compl
 - **A database** for users and conversation states; otherwise, after a restart the bot "forgets" which step the customer was on.
 - **An admin panel**, or at least a spreadsheet, where a manager sees leads and can change texts without a programmer.
 - **Logging and alerts**, so you learn the bot is down before customers do.
-- **Telegram's broadcast limits.** Mass messages are sent with a rate limit, so a broadcast to tens of thousands of subscribers takes minutes, not seconds. That's normal, but the logic has to account for it.
+- **Telegram's broadcast limits**  
+  Mass messages are sent with a rate limit, so a broadcast to tens of thousands of subscribers takes minutes, not seconds. That's normal, but the logic has to account for it.
 
-**Timeline:** from a week for a simple bot to several weeks for a bot with a catalog and payment.
+**Timeline**  
+From a week for a simple bot to several weeks for a bot with a catalog and payment.
 
 ## Option 3. An AI bot in Telegram with a knowledge base
 
@@ -75,7 +82,8 @@ A bot on a language model (Claude, GPT, Gemini) that answers in its own words fr
 - buttons stay where they're faster than typing: "Place an order", "Manager";
 - every answer is logged, and in the first weeks we read the conversations to fill gaps in knowledge.
 
-**Timeline:** usually 3–6 weeks, including integrations.
+**Timeline**  
+Usually 3–6 weeks, including integrations.
 
 ## Comparing the ways to create a Telegram bot
 
@@ -93,15 +101,21 @@ A bot on a language model (Claude, GPT, Gemini) that answers in its own words fr
 - **Taking leads** with qualification: 3–4 questions, and the CRM gets a lead with budget and timing.
 - **Order status and Nova Poshta tracking**, the most popular question in any store.
 - **Booking a service** with a choice of free slots from Google Calendar or a CRM.
-- **After-sales support.** Instructions, warranty, returns.
-- **An internal bot.** New leads and payments arrive in the managers' work chat with "Take it" buttons.
+- **After-sales support**  
+  Instructions, warranty, returns.
+- **An internal bot**  
+  New leads and payments arrive in the managers' work chat with "Take it" buttons.
 
 ## Mistakes that make bots fail
 
-1. **No way to reach a human.** The most common complaint about bots is that you can't get through to a real person. A "Manager" button must always be there.
-2. **A bot without integrations.** If a manager copies leads from the bot into the CRM by hand, there's no automation.
-3. **Nobody looks at the analytics.** Where customers abandon a scenario and which questions the bot doesn't understand: without this, the bot doesn't improve.
-4. **Nowhere to get subscribers from.** A bot can't message first, so put links to it on your website, on Instagram, on packaging and in the post-purchase email.
+1. **No way to reach a human**  
+   The most common complaint about bots is that you can't get through to a real person. A "Manager" button must always be there.
+2. **A bot without integrations**  
+   If a manager copies leads from the bot into the CRM by hand, there's no automation.
+3. **Nobody looks at the analytics**  
+   Where customers abandon a scenario and which questions the bot doesn't understand: without this, the bot doesn't improve.
+4. **Nowhere to get subscribers from**  
+   A bot can't message first, so put links to it on your website, on Instagram, on packaging and in the post-purchase email.
 
 ## In short
 

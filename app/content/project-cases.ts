@@ -1,7 +1,15 @@
 // Structured "challenges & tools" for each case. Shown instead of the free-text Storyblok block.
 type Pair = { uk: string; en: string };
 export type CaseChallenge = { title: Pair; text: Pair };
-export type CaseExtras = { challenges: CaseChallenge[]; tools: string[]; toolsNote?: Pair };
+export type CaseExtras = {
+  challenges: CaseChallenge[];
+  tools: string[];
+  toolsNote?: Pair;
+  /** hero picture that replaces the Storyblok cover */
+  cover?: { src: string; w: number; h: number; alt: Pair };
+  /** Storyblok blocks (by component name) to hide on this case */
+  hide?: string[];
+}
 
 const c = (ukT: string, ukD: string, enT: string, enD: string): CaseChallenge => ({
   title: { uk: ukT, en: enT },
@@ -94,6 +102,14 @@ export const CASES: Record<string, CaseExtras> = {
         "Parallel processing", "Many searches are processed at once, without delays."),
     ],
     tools: ["Python", "asyncio", "PostgreSQL", "eBay Browse API", "Telegram Bot API", "Fly.io", "Next.js", "TypeScript", "Supabase Realtime"],
+    cover: {
+      src: "/cases/ebay/cover.svg",
+      w: 1600,
+      h: 1000,
+      alt: { uk: "Схема системи: eBay API, Python-сервіс, сповіщення в Telegram і live-дашборд", en: "System diagram: eBay API, Python service, Telegram alerts and a live dashboard" },
+    },
+    // the client's testimonial isn't in yet
+    hide: ["testimonials"],
   },
 };
 

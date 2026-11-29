@@ -156,7 +156,7 @@ export default function ChatbotCalculator({ locale, usdRate }: { locale: L; usdR
   const aiUah = chosen.cost * rate;
   const netUah = savedUah - aiUah;
   const payback = dev > 0 ? (netUah > 0 ? dev / netUah : Infinity) : null;
-  const uah = (v: number) => `${Math.round(v).toLocaleString("uk-UA")} грн`;
+  const uah = (v: number) => (locale === "en" ? `UAH ${Math.round(v).toLocaleString("en-US")}` : `${Math.round(v).toLocaleString("uk-UA")} грн`);
   const inTotal = tok.fixedIn + tok.historyIn;
 
   return (
