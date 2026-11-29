@@ -78,9 +78,12 @@ Also account for what doesn't show up in hours: faster replies to customers, few
 
 ## When AI is unnecessary in automation
 
-- **The data is already structured.** Forms, payments, statuses: use rules. AI only adds cost and unpredictability here.
-- **The cost of error is high and no human checks.** Financial decisions, legal answers: AI prepares a draft, a person confirms.
-- **The process isn't settled yet.** If every manager does it differently, agree on the process first, then automate it.
+- **The data is already structured**  
+  Forms, payments, statuses: use rules. AI only adds cost and unpredictability here.
+- **The cost of error is high and no human checks**  
+  Financial decisions, legal answers: AI prepares a draft, a person confirms.
+- **The process isn't settled yet**  
+  If every manager does it differently, agree on the process first, then automate it.
 
 ## In short
 

@@ -343,3 +343,29 @@ a.pin:hover { background: #507a49; border-color: #507a49; color: #fff; }
 .implementation { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
 @media (min-width: 1000px) { .ci.ci_full { grid-template-columns: 1fr; } }
 .ci_full .ch_card { align-content: start; }
+
+/* realization split into stages (### headings in the text) */
+.stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+.stage {
+	display: flex; flex-direction: column; gap: 0.6rem; align-items: flex-start;
+	padding: 1.4rem; border-radius: calc(var(--border-radius) * 1.2);
+	border: 1px solid rgba(143, 191, 135, 0.3);
+	background: linear-gradient(160deg, rgba(80, 122, 73, 0.18) 0%, rgba(80, 122, 73, 0.03) 100%);
+}
+.stage h3 { margin: 0.2rem 0 0; font-size: 1.2rem; }
+.stage_body :global(p) { margin: 0 0 0.7rem; font-size: 0.95rem; line-height: 1.55; opacity: 0.85; }
+.stage_body :global(p:last-child) { margin-bottom: 0; }
+.stage_body :global(b), .stage_body :global(strong) { display: block; font-size: 1rem; opacity: 1; margin-bottom: 0.15rem; color: #fff; }
+
+/* a case video in "why…" blocks: full-width hero of the section, cards below */
+.project_page :global([class*="service_need_wrp"]) { grid-template-columns: 1fr; place-items: stretch; gap: 1.5rem; }
+.project_page :global([class*="service_need_wrp"]) > :global(video) {
+	width: 100%; height: auto; display: block;
+	border-radius: calc(var(--border-radius) * 1.5);
+	border: 1px solid rgba(143, 191, 135, 0.3);
+}
+.project_page :global([class*="service_need_cards_wrp"]) { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.project_page :global([class*="service_need_card__"]) {
+	padding: 1.25rem; border-radius: calc(var(--border-radius) * 1.2); border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.project_page :global([class*="service_need_card__"]) :global([class*="divider"]) { display: none; }

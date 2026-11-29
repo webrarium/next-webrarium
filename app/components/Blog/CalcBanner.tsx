@@ -3,9 +3,31 @@ import styles from "./Calculator.module.css";
 import { MODELS } from "@/app/lib/ai-prices";
 
 /** Big promo banner leading to the chatbot cost calculator. */
-export default function CalcBanner({ locale }: { locale: "uk" | "en" }) {
+const COPY = {
+  chatbot: {
+    slug: "kalkuliator-vartosti-chat-bota",
+    title: { uk: "Калькулятор вартості чат-бота", en: "Chatbot cost calculator" },
+    text: {
+      uk: "Введіть кількість діалогів і побачите щомісячну оплату AI для кожної моделі, звільнені години менеджерів і термін окупності.",
+      en: "Enter your number of conversations and see the monthly AI bill for every model, the manager hours saved and the payback period.",
+    },
+    facts: (en: boolean) => [en ? `${MODELS.length} Claude, GPT and Gemini models` : "Claude, GPT і Gemini", en ? "official list prices" : "офіційні прайси", en ? "NBU exchange rate" : "курс НБУ"],
+  },
+  site: {
+    slug: "kalkuliator-vartosti-saitu",
+    title: { uk: "Калькулятор вартості сайту", en: "Website cost calculator" },
+    text: {
+      uk: "Порахуйте, скільки коштує володіння сайтом за рік на Webflow, Framer, Shopify чи власному хостингу, і за скільки місяців окупиться розробка.",
+      en: "Work out what owning a website costs per year on Webflow, Framer, Shopify or your own hosting, and how many months development takes to pay off.",
+    },
+    facts: (en: boolean) => [en ? "Webflow, Framer, Shopify plans" : "тарифи Webflow, Framer, Shopify", en ? "cost per lead" : "вартість заявки", en ? "payback" : "окупність"],
+  },
+};
+
+export default function CalcBanner({ locale, kind = "chatbot" }: { locale: "uk" | "en"; kind?: "chatbot" | "site" }) {
   const en = locale === "en";
-  const href = en ? "/en/blog/kalkuliator-vartosti-chat-bota" : "/blog/kalkuliator-vartosti-chat-bota";
+  const c = COPY[kind];
+  const href = `${en ? "/en" : ""}/blog/${c.slug}`;
   return (
     <Link href={href} className={styles.banner}>
       <span className={styles.banner_icon} aria-hidden>
@@ -17,16 +39,12 @@ export default function CalcBanner({ locale }: { locale: "uk" | "en" }) {
       </span>
       <span className={styles.banner_body}>
         <span className={styles.banner_kicker}>{en ? "Exact calculation" : "Точний прорахунок"}</span>
-        <span className={styles.banner_title}>{en ? "Chatbot cost calculator" : "Калькулятор вартості чат-бота"}</span>
-        <span className={styles.banner_text}>
-          {en
-            ? "Enter your number of conversations and see the monthly AI bill for every model, the manager hours saved and the payback period."
-            : "Введіть кількість діалогів і побачите щомісячну оплату AI для кожної моделі, звільнені години менеджерів і термін окупності."}
-        </span>
+        <span className={styles.banner_title}>{en ? c.title.en : c.title.uk}</span>
+        <span className={styles.banner_text}>{en ? c.text.en : c.text.uk}</span>
         <span className={styles.banner_facts}>
-          <span>{MODELS.length} {en ? "Claude, GPT and Gemini models" : "моделей Claude, GPT і Gemini"}</span>
-          <span>{en ? "official list prices" : "офіційні прайси"}</span>
-          <span>{en ? "NBU exchange rate" : "курс НБУ"}</span>
+          {c.facts(en).map((f) => (
+            <span key={f}>{f}</span>
+          ))}
         </span>
       </span>
       <span className={styles.banner_btn}>{en ? "Calculate the cost →" : "Порахувати вартість →"}</span>

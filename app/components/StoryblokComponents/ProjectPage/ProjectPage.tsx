@@ -9,6 +9,7 @@ import { projectMeta } from "@/app/lib/project-meta";
 import ProjectHeroPins from "./ProjectHeroPins";
 import ProjectCta from "./ProjectCta";
 import SiteButton, { hostOf, siteUrlOf } from "./SiteButton";
+import { CASES } from "@/app/content/project-cases";
 
 // Storyblok asset URLs carry their size: /f/<space>/<w>x<h>/...
 function assetSize(url: string): [number, number] {
@@ -21,15 +22,16 @@ export default function ProjectPage({ blok }: { blok: any }) {
   const params = useParams();
   const locale = String(params.locale || "uk");
   const slug = String(params.slug || "");
+  const extra = CASES[slug];
   const en = locale === "en";
   const { tools } = projectMeta(slug, locale);
   // CTA goes right before the FAQ; without one, before the "other projects" grid, else at the end
-  const blocks: any[] = blok.blocks || [];
+  const blocks: any[] = (blok.blocks || []).filter((b: any) => !extra?.hide?.includes(b.component));
   let ctaAt = blocks.findIndex((b) => b.component === "service_faq");
   if (ctaAt < 0) ctaAt = blocks.findIndex((b) => b.component === "projects_grid");
   if (ctaAt < 0) ctaAt = blocks.length;
-  const cover = blok.cover?.filename;
-  const [w, h] = assetSize(cover);
+  const cover = extra?.cover?.src || blok.cover?.filename;
+  const [w, h] = extra?.cover ? [extra.cover.w, extra.cover.h] : assetSize(cover);
   const siteUrl = siteUrlOf(blok.project_site_link);
   const host = hostOf(siteUrl);
   return (
@@ -71,8 +73,9 @@ export default function ProjectPage({ blok }: { blok: any }) {
                   width={w}
                   height={h}
                   sizes="(max-width: 1000px) 100vw, 640px"
-                  alt={blok.cover?.alt || blok.cover?.meta_data?.alt || stripEmoji(blok.title) || ""}
+                  alt={(extra?.cover ? (en ? extra.cover.alt.en : extra.cover.alt.uk) : blok.cover?.alt || blok.cover?.meta_data?.alt) || stripEmoji(blok.title) || ""}
                   className={styles.project_cover}
+                  unoptimized={String(cover).endsWith(".svg")}
                   priority
                 />
               </figure>

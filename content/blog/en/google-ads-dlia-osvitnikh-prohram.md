@@ -24,16 +24,23 @@ Education programs are a tough niche for advertising: the decision is expensive,
 
 ## Why education advertising differs from e-commerce
 
-- **A long decision cycle.** People rarely enrol in a program after the first click. They compare, read the curriculum and ask people they know.
-- **Expensive clicks, expensive mistakes.** Irrelevant queries eat the budget quickly.
-- **A conversion isn't a payment.** Registering for a webinar, an open day or a consultation is an intermediate step, and that's what ads should optimise for.
+- **A long decision cycle**  
+  People rarely enrol in a program after the first click. They compare, read the curriculum and ask people they know.
+- **Expensive clicks, expensive mistakes**  
+  Irrelevant queries eat the budget quickly.
+- **A conversion isn't a payment**  
+  Registering for a webinar, an open day or a consultation is an intermediate step, and that's what ads should optimise for.
 
 ## Google Ads campaign structure for education
 
-1. **Brand campaign.** Queries with the school and program name. Cheap, and it protects you from competitors bidding on your brand.
-2. **Program campaigns.** One per program, covering "X course", "X training", "X program Lviv". Separate ad copy and landing pages for each.
-3. **Problem-based queries.** "how to become a project manager", "professional development for managers". Broader and more expensive per conversion, so they get a separate budget and closer control.
-4. **Remarketing.** For people who visited the program page but didn't register, with reminders about the deadline, graduate testimonials and open days.
+1. **Brand campaign**  
+   Queries with the school and program name. Cheap, and it protects you from competitors bidding on your brand.
+2. **Program campaigns**  
+   One per program, covering "X course", "X training", "X program Lviv". Separate ad copy and landing pages for each.
+3. **Problem-based queries**  
+   "how to become a project manager", "professional development for managers". Broader and more expensive per conversion, so they get a separate budget and closer control.
+4. **Remarketing**  
+   For people who visited the program page but didn't register, with reminders about the deadline, graduate testimonials and open days.
 
 ## Keywords and negative keywords
 
@@ -73,9 +80,12 @@ In the UCU campaign, the ads were reinforced by community work: graduates, facul
 
 ## What to optimise in the first 21 days
 
-- **Week 1.** Clean up search terms, check that conversions are counted, switch off ineffective ads.
-- **Week 2.** Shift budget to the programs and queries with the lowest cost per registration, test new headlines.
-- **Week 3.** Strengthen remarketing closer to the deadline and add the deadline to the ad copy.
+- **Week 1**  
+  Clean up search terms, check that conversions are counted, switch off ineffective ads.
+- **Week 2**  
+  Shift budget to the programs and queries with the lowest cost per registration, test new headlines.
+- **Week 3**  
+  Strengthen remarketing closer to the deadline and add the deadline to the ad copy.
 
 ## In short
 

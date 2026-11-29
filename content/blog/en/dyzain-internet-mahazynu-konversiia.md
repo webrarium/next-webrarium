@@ -26,28 +26,35 @@ An online store's design gets judged by its first screen, but sales happen on th
 
 Most buyers land straight on a product page, from ads, search or social media. What it needs:
 
-- **Photos that answer questions.** Overall view, details, scale, on a person. Zoom on mobile.
+- **Photos that answer questions**  
+  Overall view, details, scale, on a person. Zoom on mobile.
 - **Price and availability** next to the button, without scrolling.
 - **Variant selection** (size, colour) with large buttons rather than a dropdown. Unavailable variants are marked, not hidden.
 - **A "Buy" button** that's always visible; on mobile it's pinned to the bottom of the screen.
 - **Delivery and returns** in a line next to the button: "Delivery in 1–2 days, 14-day returns".
 - **A size chart** in a popup next to the size picker, not on a separate page.
-- **Reviews with photos.** A stronger argument than any description.
+- **Reviews with photos**  
+  A stronger argument than any description.
 
 ## Catalog and filters
 
-- **Filters in the buyer's language.** Size, colour, price, material, occasion. Not the company's internal categories.
+- **Filters in the buyer's language**  
+  Size, colour, price, material, occasion. Not the company's internal categories.
 - **On mobile**, filters go in a drawer with a "Show N products" button.
 - **Sort** by popularity by default, not by date added.
 - **Listing cards** with a second photo on hover and quick size selection.
 
 ## Cart and checkout: where money is lost
 
-1. **Delivery cost before checkout.** An unpleasant surprise at the last step is the most common reason for an abandoned cart.
+1. **Delivery cost before checkout**  
+   An unpleasant surprise at the last step is the most common reason for an abandoned cart.
 2. **Checkout without registration.**
-3. **Minimal fields.** For delivery to a pickup branch, that's name, phone, city and branch with search. Don't ask for a postcode and street address if the parcel goes to a branch.
-4. **Convenient payments.** Card, Apple Pay / Google Pay, and cash on delivery where it makes sense.
-5. **The order summary is visible at all times.** What I'm buying, how much it costs, when I'll get it.
+3. **Minimal fields**  
+   For delivery to a pickup branch, that's name, phone, city and branch with search. Don't ask for a postcode and street address if the parcel goes to a branch.
+4. **Convenient payments**  
+   Card, Apple Pay / Google Pay, and cash on delivery where it makes sense.
+5. **The order summary is visible at all times**  
+   What I'm buying, how much it costs, when I'll get it.
 
 ## The mobile version is the main version
 
@@ -56,14 +63,17 @@ Most buyers in fashion, beauty and gifts come from a smartphone, often from Inst
 - we design **mobile first**;
 - buttons are sized for a thumb, no smaller than 44 px;
 - no popups that cover the screen in the first second;
-- **Speed.** Optimised photos and a minimum of apps and scripts.
+- **Speed**  
+  Optimised photos and a minimum of apps and scripts.
 
 ## Trust: why people buy from an unfamiliar brand
 
 - **Real photos and videos** of the product, not just studio shots.
 - **Reviews with photos** and a way to ask a question.
-- **Clear terms.** Delivery, payment and returns on a separate page and briefly on the product page.
-- **Contacts and a live channel.** Telegram, Instagram, phone. A chatbot that answers typical questions removes some doubts right at the moment of purchase.
+- **Clear terms**  
+  Delivery, payment and returns on a separate page and briefly on the product page.
+- **Contacts and a live channel**  
+  Telegram, Instagram, phone. A chatbot that answers typical questions removes some doubts right at the moment of purchase.
 
 ## Brand aesthetics vs usability
 
@@ -71,7 +81,8 @@ For premium brands, design is part of the product: typography, white space and p
 
 ## How to check that the design works
 
-- **The analytics funnel.** Product view → add to cart → begin checkout → purchase. The biggest drop is where your first fix goes.
+- **The analytics funnel**  
+  Product view → add to cart → begin checkout → purchase. The biggest drop is where your first fix goes.
 - **Session recordings** on the product page and checkout.
 - **Comparing mobile and desktop** conversion: a big gap almost always means problems with the mobile version.
 

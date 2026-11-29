@@ -58,23 +58,32 @@ Essentially, it's a choice between **"renting a ready-made store"** and **"build
 
 ## Shopify specifics in Ukraine that nobody mentions
 
-1. **Payments.** Built-in Shopify Payments isn't available for Ukraine. Payments are connected through third-party gateways or a custom integration; for example, we create an invoice through Monobank acquiring with a payment link. Keep in mind that Shopify may charge an extra fee for third-party gateways, depending on the plan.
-2. **Nova Poshta.** Branch selection at checkout and shipment creation go through apps or a [custom integration](/en/blog/shopify-nova-poshta-monobank-avtomatyzatsiia).
-3. **Fiscal receipts.** If you need fiscal receipts (for example, through Checkbox), that's a separate integration.
-4. **Admin and email language.** Customer email templates have to be translated and adapted by hand; out of the box they're not ideal in Ukrainian.
+1. **Payments**  
+   Built-in Shopify Payments isn't available for Ukraine. Payments are connected through third-party gateways or a custom integration; for example, we create an invoice through Monobank acquiring with a payment link. Keep in mind that Shopify may charge an extra fee for third-party gateways, depending on the plan.
+2. **Nova Poshta**  
+   Branch selection at checkout and shipment creation go through apps or a [custom integration](/en/blog/shopify-nova-poshta-monobank-avtomatyzatsiia).
+3. **Fiscal receipts**  
+   If you need fiscal receipts (for example, through Checkbox), that's a separate integration.
+4. **Admin and email language**  
+   Customer email templates have to be translated and adapted by hand; out of the box they're not ideal in Ukrainian.
 
 ## WooCommerce specifics in Ukraine
 
-1. **Plugins are both a strength and a weakness.** There's a plugin for everything, but 30 plugins are 30 sources of conflicts, vulnerabilities and slowdowns.
-2. **Speed.** WooCommerce on cheap hosting with a heavy theme easily produces slow pages. Optimisation is a separate, ongoing job.
-3. **Security.** WordPress sites are the most common target of automated attacks. Updates and backups are mandatory.
+1. **Plugins are both a strength and a weakness**  
+   There's a plugin for everything, but 30 plugins are 30 sources of conflicts, vulnerabilities and slowdowns.
+2. **Speed**  
+   WooCommerce on cheap hosting with a heavy theme easily produces slow pages. Optimisation is a separate, ongoing job.
+3. **Security**  
+   WordPress sites are the most common target of automated attacks. Updates and backups are mandatory.
 
 ## Cost of ownership: count a year, not the launch
 
 The most common mistake is comparing only the launch cost. Count a year of expenses:
 
-- **Shopify.** Plan × 12 + paid apps + third-party gateway fees + theme and integration development.
-- **WooCommerce.** Hosting × 12 + paid plugins and licences + developer hours for updates, fixes and optimisation + development.
+- **Shopify**  
+  Plan × 12 + paid apps + third-party gateway fees + theme and integration development.
+- **WooCommerce**  
+  Hosting × 12 + paid plugins and licences + developer hours for updates, fixes and optimisation + development.
 
 For small and medium stores without complex logic, Shopify often turns out cheaper over time precisely because maintenance costs less.
 

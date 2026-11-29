@@ -94,14 +94,19 @@ The cheapest time to move is when you're planning a redesign or a structure upda
 
 ## How to move a site off Tilda without losing SEO
 
-1. **Take inventory.** List every page with its address, title and description, plus forms, integrations, analytics codes and pixels.
-2. **Save the content.** Copy, images, files. Tilda's HTML export on higher plans is useful as a backup, not as a ready-made site.
+1. **Take inventory**  
+   List every page with its address, title and description, plus forms, integrations, analytics codes and pixels.
+2. **Save the content**  
+   Copy, images, files. Tilda's HTML export on higher plans is useful as a backup, not as a ready-made site.
 3. **Choose a platform** from the table above, based on your task rather than habit.
 4. **Keep page addresses** or build a 301 redirect map, "old address → new address". This is the most important step for SEO.
-5. **Move metadata and markup.** Title, description, H1, image alt texts, Open Graph.
-6. **Reconnect forms and analytics.** GA4, Meta Pixel, Google Ads, CRM. Check that leads arrive. We've covered [lead tracking in GA4](/en/blog/vidstezhennia-zaiavok-ga4) separately.
+5. **Move metadata and markup**  
+   Title, description, H1, image alt texts, Open Graph.
+6. **Reconnect forms and analytics**  
+   GA4, Meta Pixel, Google Ads, CRM. Check that leads arrive. We've covered [lead tracking in GA4](/en/blog/vidstezhennia-zaiavok-ga4) separately.
 7. **Switch the domain** and immediately check redirects, the sitemap and robots.txt.
-8. **Tell Google.** Submit the new sitemap in Search Console and watch the indexing reports for two or three weeks.
+8. **Tell Google**  
+   Submit the new sitemap in Search Console and watch the indexing reports for two or three weeks.
 
 More on keeping your rankings when changing platforms is in our article on [migrating to Shopify without losing SEO](/en/blog/mihratsiia-na-shopify-bez-vtraty-seo); the principles are the same for any move.
 

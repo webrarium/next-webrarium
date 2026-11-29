@@ -32,7 +32,8 @@ We wrote an article on [how much a business chatbot costs](/en/blog/skilky-kosht
 Providers charge for **tokens**: separately for what the bot sends to the model (input) and for what the model replies (output). Output costs 4–6 times more. For every reply the bot sends the model three things:
 
 1. **Instructions and the knowledge base**: who the bot is, how to answer, your prices, delivery and return terms. It's the same chunk in every request, so it pays to **cache** it. The repeated part costs 10–20 times less.
-2. **The conversation history.** The model doesn't remember the conversation by itself, so with every reply it receives everything said before. That's why **the fifth message costs more than the first**, and the cost grows faster than the conversation length.
+2. **The conversation history**  
+   The model doesn't remember the conversation by itself, so with every reply it receives everything said before. That's why **the fifth message costs more than the first**, and the cost grows faster than the conversation length.
 3. **The customer's new message.**
 
 The formula for one conversation of *n* customer messages:
@@ -59,7 +60,8 @@ In the second block the calculator multiplies the number of requests the bot clo
 
 A few tips to avoid fooling yourself:
 
-- **Be careful with the share of requests the bot closes.** For an online store with typical questions 50–70% is realistic; for complex services, 20–40%.
+- **Be careful with the share of requests the bot closes**  
+  For an online store with typical questions 50–70% is realistic; for complex services, 20–40%.
 - **Count the time per request** including searching the CRM or the delivery service account. It's usually 2–5 minutes, not 30 seconds.
 - **The cost of an hour** is salary with taxes divided by working hours, not just the rate.
 

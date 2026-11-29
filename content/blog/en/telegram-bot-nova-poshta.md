@@ -54,15 +54,18 @@ What's worth knowing from practice:
 
 - **A phone number in the request** unlocks extended data. Without it, only the basic status comes back.
 - **You can check several tracking numbers in one request**, which saves limits when the bot checks all active shipments.
-- **The response has a numeric status code and text.** Build the bot's logic on the code, not the text, because the text can change.
+- **The response has a numeric status code and text**  
+  Build the bot's logic on the code, not the text, because the text can change.
 - **Dates and branches** come back in separate fields; the bot uses them to compose a human reply instead of showing the raw status.
 
 ## Finding an order by phone: integrating with the store
 
 For the bot to find a parcel by phone number, it needs access to orders:
 
-- **Shopify.** Search orders by the customer's phone through the Admin API and take the tracking number from the fulfilment's tracking field.
-- **WooCommerce.** Through the REST API and the meta field where the delivery plugin stores the tracking number.
+- **Shopify**  
+  Search orders by the customer's phone through the Admin API and take the tracking number from the fulfilment's tracking field.
+- **WooCommerce**  
+  Through the REST API and the meta field where the delivery plugin stores the tracking number.
 - Your **CRM**, for example KeyCRM or SalesDrive, through its API. We don't integrate Bitrix24 ([a Russian service](/en/blog/chomu-vidmovytysia-vid-bitrix24)).
 
 If your shipments are created automatically on payment, as in our Shopify → Nova Poshta integrations, the number is written to the order immediately and the bot always has fresh data.
@@ -81,18 +84,25 @@ Technically, the bot checks all active shipments on a schedule and compares the 
 
 ## AI or buttons: how the bot understands the customer
 
-- **The button version.** "Track parcel" → "Enter your phone" → status. Reliable and cheap.
-- **The AI version.** The customer writes however they like (*"I ordered a dress on Monday, where is it?"*), and the bot extracts the phone number, finds the order and replies. It also answers related questions: exchanges, returns, storage terms.
+- **The button version**  
+  "Track parcel" → "Enter your phone" → status. Reliable and cheap.
+- **The AI version**  
+  The customer writes however they like (*"I ordered a dress on Monday, where is it?"*), and the bot extracts the phone number, finds the order and replies. It also answers related questions: exchanges, returns, storage terms.
 
 For a store with dozens of requests a day, we usually recommend the AI version with suggestion buttons, so the customer can either tap or type.
 
 ## Common Nova Poshta integration mistakes
 
-1. **The API key in the frontend.** The key must live only on the server.
-2. **Polling every tracking number with a separate request every 5 minutes.** Use batch requests and a sensible interval, or you'll hit the limits.
-3. **Logic built on the status text.** The text changes; use the codes.
-4. **No outage handling.** The API sometimes doesn't respond; the bot should show the last known status and retry later.
-5. **The bot doesn't know about returns and redirects.** These are separate statuses and need their own replies.
+1. **The API key in the frontend**  
+   The key must live only on the server.
+2. **Polling every tracking number with a separate request every 5 minutes**  
+   Use batch requests and a sensible interval, or you'll hit the limits.
+3. **Logic built on the status text**  
+   The text changes; use the codes.
+4. **No outage handling**  
+   The API sometimes doesn't respond; the bot should show the last known status and retry later.
+5. **The bot doesn't know about returns and redirects**  
+   These are separate statuses and need their own replies.
 
 ## In short
 

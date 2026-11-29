@@ -27,9 +27,12 @@ Moving a store to Shopify isn't just a new theme and a convenient admin. It repl
 Google rankings are tied to specific URLs. When addresses change without redirects, Google sees hundreds of 404 pages in place of products that used to rank. Typical reasons for a drop:
 
 - **No 301 redirects** from old addresses to new ones.
-- **Lost metadata.** Titles and descriptions replaced by auto-generated ones.
-- **Deleted content.** Category descriptions, blog articles, page copy.
-- **A changed structure.** Categories merged or split, and internal links lead nowhere.
+- **Lost metadata**  
+  Titles and descriptions replaced by auto-generated ones.
+- **Deleted content**  
+  Category descriptions, blog articles, page copy.
+- **A changed structure**  
+  Categories merged or split, and internal links lead nowhere.
 - **A slow new theme** weighed down by apps.
 
 ## Step 1. Audit and URL map before any work starts
@@ -59,7 +62,8 @@ Keep handles as close to the old ones as possible; that makes redirects and anal
 - **Each old URL goes to the closest new page by content**, not to the home page. Google treats redirecting everything to the home page as a soft 404.
 - **Deleted products** go to their category or a similar product.
 - **Old parameters and filters** (for example ?page=2, ?filter=): check which of them had traffic and redirect only those.
-- **No chains.** Old URL straight to the final one, not through intermediate addresses.
+- **No chains**  
+  Old URL straight to the final one, not through intermediate addresses.
 
 ## Step 4. Metadata and content
 
@@ -71,11 +75,13 @@ Keep handles as close to the old ones as possible; that makes redirects and anal
 
 ## Step 5. Data migration
 
-- **Products and variants.** Names, descriptions, prices, SKUs, stock, weight (weight matters for calculating shipping and creating shipments).
+- **Products and variants**  
+  Names, descriptions, prices, SKUs, stock, weight (weight matters for calculating shipping and creating shipments).
 - **Customers**, so they can regain access and see their history.
 - **Orders**, for reporting and customer history.
 - **Reviews**, imported into a review app.
-- **Multiple languages.** If the store is bilingual, check that translations and hreflang carried over.
+- **Multiple languages**  
+  If the store is bilingual, check that translations and hreflang carried over.
 
 ## Step 6. Testing before launch
 

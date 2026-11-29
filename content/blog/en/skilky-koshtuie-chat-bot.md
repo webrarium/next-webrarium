@@ -82,14 +82,18 @@ Also count what's hard to measure directly: replies at night and on weekends whe
 
 ## What not to overpay for
 
-- **A "custom neural network".** Business bots almost never need a model trained from scratch; they use existing models with your knowledge base.
-- **Dozens of scenarios at launch.** Start with 3–5 that cover most requests and add more based on data.
-- **A builder plan "to grow into".** If the bot is simple, don't pay for an expensive plan for features you won't use.
+- **A "custom neural network"**  
+  Business bots almost never need a model trained from scratch; they use existing models with your knowledge base.
+- **Dozens of scenarios at launch**  
+  Start with 3–5 that cover most requests and add more based on data.
+- **A builder plan "to grow into"**  
+  If the bot is simple, don't pay for an expensive plan for features you won't use.
 
 ## Where you can't cut corners
 
 - **The handover to a human** and properly passing context to the manager.
-- **The CRM integration.** Without it, a bot is just another inbox someone reads by hand.
+- **The CRM integration**  
+  Without it, a bot is just another inbox someone reads by hand.
 - **The first weeks after launch**, when conversations are read and knowledge is added. That's when a bot goes from "okay" to useful.
 
 ## In short

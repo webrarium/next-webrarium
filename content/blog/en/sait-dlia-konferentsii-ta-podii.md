@@ -35,19 +35,28 @@ A countdown timer and the number of tickets left do work, but only if they're ho
 
 ## Conference website structure
 
-1. **About the event.** Who it's for, what attendees get, the format.
-2. **Agenda.** By day and room, with times and filters if there are several tracks. Editable without a developer.
-3. **Speakers.** Photo, job title, talk topic, social links. Speakers share the page with their own profile, which is free reach.
-4. **Tickets.** Tiers with a clear list of what's included, early-bird prices and deadlines.
-5. **Venue.** A map, how to get there, where to stay.
-6. **Partners.** Logos with links, plus partnership packages for new sponsors.
-7. **FAQ.** Ticket refunds, language of the talks, recordings, certificates.
+1. **About the event**  
+   Who it's for, what attendees get, the format.
+2. **Agenda**  
+   By day and room, with times and filters if there are several tracks. Editable without a developer.
+3. **Speakers**  
+   Photo, job title, talk topic, social links. Speakers share the page with their own profile, which is free reach.
+4. **Tickets**  
+   Tiers with a clear list of what's included, early-bird prices and deadlines.
+5. **Venue**  
+   A map, how to get there, where to stay.
+6. **Partners**  
+   Logos with links, plus partnership packages for new sponsors.
+7. **FAQ**  
+   Ticket refunds, language of the talks, recordings, certificates.
 8. **Contacts** for attendees, speakers, press and partners.
 
 ## Event registration and tickets
 
-- **Minimal fields.** Name, email, phone, company. Ask for the rest by email after registration.
-- **Instant confirmation.** An email with the details, an add-to-calendar link and a ticket or QR code.
+- **Minimal fields**  
+  Name, email, phone, company. Ask for the rest by email after registration.
+- **Instant confirmation**  
+  An email with the details, an add-to-calendar link and a ticket or QR code.
 - **Reminders** a week, a day and an hour before the start significantly reduce no-shows.
 - **Data goes into a CRM or spreadsheet** from the first minute, for mailings and partner reports.
 - **Promo codes and group tickets** for partners and corporate orders.

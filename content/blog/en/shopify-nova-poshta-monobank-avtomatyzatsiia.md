@@ -28,14 +28,16 @@ For a Ukrainian online store on Shopify, the two biggest manual processes are cr
 - **Automatic shipment creation** when the order is ready to ship (for example, after payment).
 - **The tracking number and link** are written to the Shopify order, and the customer gets them by email.
 - **A Monobank payment link** for orders paid after confirmation.
-- **Statuses.** Payment and delivery are visible right in the Shopify admin, without opening the Nova Poshta account.
+- **Statuses**  
+  Payment and delivery are visible right in the Shopify admin, without opening the Nova Poshta account.
 
 ## Architecture: how it works under the hood
 
 The integration is a small service between three APIs:
 
 1. **Shopify sends a webhook** about a new or updated order.
-2. **The service checks the conditions.** Delivery method is Nova Poshta, payment received (or cash on delivery chosen), no shipment created yet.
+2. **The service checks the conditions**  
+   Delivery method is Nova Poshta, payment received (or cash on delivery chosen), no shipment created yet.
 3. **It creates the shipment** through the Nova Poshta API: sender, recipient, branch, weight, declared value and, if needed, payment control.
 4. **It writes the tracking number to the order** as a fulfilment with tracking, and Shopify emails the customer itself.
 5. **For Monobank payment**, it creates an invoice in acquiring and sends the customer a link. Monobank's payment webhook is verified and marks the order as paid.
@@ -53,17 +55,25 @@ Ready-made Shopify apps for Nova Poshta cover the typical scenario well. We buil
 
 ## Pitfalls of the Nova Poshta API
 
-1. **Directories.** Cities, branches and parcel lockers have their own identifiers. You need to store them and update them regularly, because branches open and close.
-2. **Weight and dimensions.** If product weight isn't filled in on Shopify, the shipment is created with default parameters and the delivery cost may differ. Fill in weights at least for your main products.
-3. **Recipient phone.** Nova Poshta requires a valid Ukrainian number. Normalise the format at checkout, or some shipments won't be created.
-4. **Repeat webhooks.** Shopify can send the same order update several times, so the service has to check whether a shipment already exists to avoid duplicates.
-5. **API outages.** Sometimes the Nova Poshta API doesn't respond. You need retries with a pause and a notification if a shipment still isn't created after several attempts.
+1. **Directories**  
+   Cities, branches and parcel lockers have their own identifiers. You need to store them and update them regularly, because branches open and close.
+2. **Weight and dimensions**  
+   If product weight isn't filled in on Shopify, the shipment is created with default parameters and the delivery cost may differ. Fill in weights at least for your main products.
+3. **Recipient phone**  
+   Nova Poshta requires a valid Ukrainian number. Normalise the format at checkout, or some shipments won't be created.
+4. **Repeat webhooks**  
+   Shopify can send the same order update several times, so the service has to check whether a shipment already exists to avoid duplicates.
+5. **API outages**  
+   Sometimes the Nova Poshta API doesn't respond. You need retries with a pause and a notification if a shipment still isn't created after several attempts.
 
 ## Pitfalls of Monobank payments
 
-- **Webhook verification.** Don't trust a webhook without checking its signature, or someone could "pay" for an order with a forged request.
-- **Amounts and currency.** The invoice amount is passed in kopiykas (hundredths of a hryvnia), so it's easy to be off by a factor of 100.
-- **Unpaid invoices.** Set an expiry for the link and an automatic reminder to the customer if the payment doesn't arrive.
+- **Webhook verification**  
+  Don't trust a webhook without checking its signature, or someone could "pay" for an order with a forged request.
+- **Amounts and currency**  
+  The invoice amount is passed in kopiykas (hundredths of a hryvnia), so it's easy to be off by a factor of 100.
+- **Unpaid invoices**  
+  Set an expiry for the link and an automatic reminder to the customer if the payment doesn't arrive.
 
 ## What changes for the manager
 

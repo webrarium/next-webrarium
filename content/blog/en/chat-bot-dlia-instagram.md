@@ -27,9 +27,11 @@ Instagram is the main sales channel for many brands, and Direct is the first to 
 Through Meta's official API, a bot can:
 
 - **Reply to Direct messages**, with buttons or, with AI, in its own words.
-- **React to comments.** Someone writes "price" under a Reel and the bot sends them the price, a link and an order button in Direct. This is the most popular scenario for launches and giveaways.
+- **React to comments**  
+  Someone writes "price" under a Reel and the bot sends them the price, a link and an order button in Direct. This is the most popular scenario for launches and giveaways.
 - **Respond to story replies and mentions.**
-- **Collect an order request.** Name, phone, size, delivery city, and pass it to the CRM.
+- **Collect an order request**  
+  Name, phone, size, delivery city, and pass it to the CRM.
 - **Hand the conversation to a manager** in the same inbox, flagged as needing a human.
 
 ## Instagram's 24-hour rule: the main limitation
@@ -37,8 +39,10 @@ Through Meta's official API, a bot can:
 After a customer's last message you have a **24-hour window** for automated replies. Outside it, the bot can't message first. In practice this means:
 
 - **"Follow-ups in a few days" don't work** the way they do in email. The bot has to give all the important information right away.
-- **The first message has to open the conversation.** A button in the first reply to a comment ("Get the catalog") works well: the customer taps it and the window opens.
-- **Mass messaging is restricted.** Don't plan Instagram as a channel for regular broadcasts; move customers to a Telegram bot or email for that.
+- **The first message has to open the conversation**  
+  A button in the first reply to a comment ("Get the catalog") works well: the customer taps it and the window opens.
+- **Mass messaging is restricted**  
+  Don't plan Instagram as a channel for regular broadcasts; move customers to a Telegram bot or email for that.
 
 > Tip: in the very first automated message, offer your Telegram bot or a newsletter subscription ("Want to be the first to hear about new arrivals?"). That way you build an audience you can still message a week later.
 
@@ -56,9 +60,12 @@ We only work through Meta's official API: either through certified partners (Man
 
 1. **Switch the account to professional** (business or creator) and make sure it's connected to Meta Business Manager.
 2. **Write down the 10 most frequent Direct questions** from the last month. They are the basis for the scenarios.
-3. **Choose the triggers.** A Direct message, a comment with a keyword, a story reply.
-4. **Decide where leads go.** CRM, Google Sheets, a managers' Telegram chat.
-5. **Set up the handover to a human.** The bot should understand "I want a manager", "complaint", "I got the wrong item".
+3. **Choose the triggers**  
+   A Direct message, a comment with a keyword, a story reply.
+4. **Decide where leads go**  
+   CRM, Google Sheets, a managers' Telegram chat.
+5. **Set up the handover to a human**  
+   The bot should understand "I want a manager", "complaint", "I got the wrong item".
 6. **Test it on a second account of your own**, then launch it on one post or Reel before turning it on for the whole account.
 
 ## AI bot for Instagram: when buttons are no longer enough
@@ -73,9 +80,11 @@ A button bot works well for comment-to-DM flows and simple menus. But customers 
 ## How to tell whether your Instagram bot is working
 
 - **Time to first reply** should drop to seconds.
-- **Share of conversations without a manager.** How many questions the bot closed on its own.
+- **Share of conversations without a manager**  
+  How many questions the bot closed on its own.
 - **Comment-to-lead conversion** for posts with comment-to-DM flows.
-- **Unfollows and complaints.** If they grow, the bot is too pushy.
+- **Unfollows and complaints**  
+  If they grow, the bot is too pushy.
 
 ## In short
 
