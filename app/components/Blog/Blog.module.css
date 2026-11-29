@@ -300,3 +300,14 @@
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .share_note { min-height: 1.2em; margin: 0.5rem 0 0; font-size: 0.85rem; color: #8fbf87; }
 .meta_views { display: inline-flex; align-items: center; gap: 5px; }
+
+/* meta line in the article header: reading time, category, share, views */
+.head_meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+.head_meta .meta { align-items: center; }
+.share_compact .share_row { gap: 6px; }
+.share_compact .share_toggle, .share_compact .share_btn { height: 32px; font-size: 0.85rem; }
+.share_compact .share_toggle { padding: 0 12px 0 10px; }
+.share_compact .share_btn { width: 32px; }
+.share_compact .share_note { position: absolute; margin: 0.25rem 0 0; }
+.share_compact { position: relative; }
+.views_inline { display: inline-flex; align-items: center; gap: 6px; margin-left: 4px; font-size: 0.85rem; opacity: 0.6; }

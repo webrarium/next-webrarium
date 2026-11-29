@@ -19,7 +19,6 @@ import { PUBLISHER, blogAlternates, blogUrl, crumbs } from "@/app/lib/blog-seo";
 import { ldJson } from "@/app/lib/seo";
 import ToolIcons from "@/app/components/Blog/ToolIcons";
 import ShareBar from "@/app/components/Blog/ShareBar";
-import ViewCount from "@/app/components/Blog/ViewCount";
 import PupaIcon from "@/app/components/PupaIcon/PupaIcon";
 import { articleTools } from "@/app/lib/blog-tools";
 
@@ -115,10 +114,12 @@ export default function ArticlePage({ params }: { params: { locale: string; slug
           <ToolIcons tools={articleTools(a.slug, a.tools)} />
           <h1>{a.title}</h1>
           <p className={styles.lead}>{a.description}</p>
-          <div className={styles.meta}>
-            <span>{a.readingMinutes} {t.minRead}</span>
-            <Link href={catPath}>{cat.name}</Link>
-            <ViewCount slug={a.slug} locale={locale} />
+          <div className={styles.head_meta}>
+            <div className={styles.meta}>
+              <span>{a.readingMinutes} {t.minRead}</span>
+              <Link href={catPath}>{cat.name}</Link>
+            </div>
+            <ShareBar slug={a.slug} locale={locale} title={a.title} compact />
           </div>
         </header>
         {/* eslint-disable-next-line @next/next/no-img-element */}

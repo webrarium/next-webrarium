@@ -12,7 +12,7 @@ function Icon({ name }: { name: string }) {
   return <span className={styles.share_icon} style={{ WebkitMaskImage: `url(/logos/tools/${name}.svg)`, maskImage: `url(/logos/tools/${name}.svg)` }} aria-hidden />;
 }
 
-export default function ShareBar({ slug, locale, title }: { slug: string; locale: "uk" | "en"; title: string }) {
+export default function ShareBar({ slug, locale, title, compact = false }: { slug: string; locale: "uk" | "en"; title: string; compact?: boolean }) {
   const t = T[locale];
   const [open, setOpen] = useState(false);
   const [note, setNote] = useState("");
@@ -48,7 +48,7 @@ export default function ShareBar({ slug, locale, title }: { slug: string; locale
   const enc = encodeURIComponent;
 
   return (
-    <div className={styles.share}>
+    <div className={compact ? styles.share_compact : styles.share}>
       <div className={styles.share_row}>
         <button type="button" className={styles.share_toggle} aria-expanded={open} onClick={() => setOpen((v) => !v)}>
           <span className={styles.share_dots} aria-hidden>
@@ -78,7 +78,7 @@ export default function ShareBar({ slug, locale, title }: { slug: string; locale
           </svg>
         </button>
         {views !== null && (
-          <span className={styles.views} title={`${views} ${t.views}`}>
+          <span className={compact ? styles.views_inline : styles.views} title={`${views} ${t.views}`}>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
               <circle cx="12" cy="12" r="3" />
