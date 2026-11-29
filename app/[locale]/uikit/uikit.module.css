@@ -294,3 +294,12 @@
   .typeLabel { display: none; }
   .cl_grid { grid-template-columns: 1fr 1fr; }
 }
+
+/* animated Pupa */
+.pupa_grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1.25rem; }
+.pupa_card { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; padding: 1.25rem 1rem; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 20px; }
+.pupa_card img { width: 128px; height: 128px; }
+.pupa_card figcaption { font-size: 0.9rem; }
+.pupa_links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
+.pupa_links a { font-size: 0.75rem; padding: 0.3rem 0.6rem; border: 1px solid rgba(143, 191, 135, 0.4); border-radius: 50px; color: #8fbf87; }
+.pupa_links a:hover { background: #507a49; color: #fff; border-color: #507a49; }

@@ -111,16 +111,19 @@ export default function ArticlePage({ params }: { params: { locale: string; slug
           <Link href={catPath} className="bc_link">{cat.name}</Link>
         </div>
         <header className={styles.article_head}>
-          <ToolIcons tools={articleTools(a.slug, a.tools)} />
+          <div className={styles.head_pins}>
+            <span className={styles.read_pin}>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+              {a.readingMinutes} {t.minRead}
+            </span>
+            <ToolIcons tools={articleTools(a.slug, a.tools)} />
+          </div>
           <h1>{a.title}</h1>
           <p className={styles.lead}>{a.description}</p>
-          <div className={styles.head_meta}>
-            <div className={styles.meta}>
-              <span>{a.readingMinutes} {t.minRead}</span>
-              <Link href={catPath}>{cat.name}</Link>
-            </div>
-            <ShareBar slug={a.slug} locale={locale} title={a.title} compact />
-          </div>
+          <ShareBar slug={a.slug} locale={locale} title={a.title} compact />
         </header>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className={styles.cover} src={cover} alt={a.title} width={1200} height={630} />
