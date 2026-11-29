@@ -6,7 +6,7 @@ coverTitle: "How much does a chatbot for business cost"
 category: ai
 date: 2026-11-28
 keywords: ["chatbot cost", "how much does a chatbot cost", "telegram bot cost", "chatbot development price", "business chatbot price", "website chatbot"]
-related: ["yak-stvoryty-telegram-bota-dlia-biznesu", "ai-agent-vs-chatbot", "chat-bot-dlia-instagram"]
+related: ["kalkuliator-vartosti-chat-bota", "yak-stvoryty-telegram-bota-dlia-biznesu", "ai-agent-vs-chatbot"]
 faq:
   - q: "Why do chatbot prices differ by a factor of ten or more?"
     a: "Because very different things are sold as a \"chatbot\": from a button menu in a no-code builder to an AI agent with access to your CRM and store. Compare not the price but the list of scenarios, integrations and who supports the bot after launch."
@@ -21,6 +21,8 @@ faq:
 ---
 
 The honest answer to "how much does a chatbot cost?" is "anywhere from the price of lunch to the price of a car", because completely different products hide behind one word. Below is what makes up the price, how to calculate payback before you start and what we advise not to overpay for.
+
+> Want numbers for your business? Try our [chatbot cost calculator](/en/blog/kalkuliator-vartosti-chat-bota): it works out the monthly AI bill at official Claude, GPT and Gemini prices and the bot's payback period.
 
 ## Chatbot, AI bot or AI agent: the price depends on it
 
@@ -68,7 +70,7 @@ A simple formula we use in audits:
 3. **What share will the bot close?** Realistically, most typical questions; complex ones will still go to a human.
 4. **The cost of a manager's hour.**
 
-Example: 1,200 requests × 3 minutes = 60 hours a month. If the bot closes two-thirds, that's 40 hours of a manager's time every month. Compare that with the development cost and monthly expenses, and you get the payback period.
+Example: 1,200 requests × 3 minutes = 60 hours a month. If the bot closes two-thirds, that's 40 hours of a manager's time every month. Compare that with the development cost and monthly expenses, and you get the payback period. Our [chatbot cost calculator](/en/blog/kalkuliator-vartosti-chat-bota) does the same with your numbers.
 
 Also count what's hard to measure directly: replies at night and on weekends when no manager is around, and customers who don't wait until morning and go to a competitor instead.
 

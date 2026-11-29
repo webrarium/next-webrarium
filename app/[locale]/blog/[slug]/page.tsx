@@ -19,6 +19,20 @@ import { PUBLISHER, blogAlternates, blogUrl, crumbs } from "@/app/lib/blog-seo";
 import { ldJson } from "@/app/lib/seo";
 import ToolIcons from "@/app/components/Blog/ToolIcons";
 import ShareBar from "@/app/components/Blog/ShareBar";
+import ChatbotCalculator from "@/app/components/Blog/ChatbotCalculator";
+
+const CALC_MARK = '<div data-widget="chatbot-calculator"></div>';
+
+/** Official NBU USD rate, refreshed daily; null if the API is unavailable. */
+async function nbuUsd(): Promise<number | null> {
+  try {
+    const r = await fetch("https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=USD&json", { next: { revalidate: 86400 } });
+    const j = await r.json();
+    return typeof j?.[0]?.rate === "number" ? j[0].rate : null;
+  } catch {
+    return null;
+  }
+}
 import PupaIcon from "@/app/components/PupaIcon/PupaIcon";
 import { articleTools } from "@/app/lib/blog-tools";
 
@@ -56,7 +70,7 @@ export function generateMetadata({ params }: { params: { locale: string; slug: s
   };
 }
 
-export default function ArticlePage({ params }: { params: { locale: string; slug: string } }) {
+export default async function ArticlePage({ params }: { params: { locale: string; slug: string } }) {
   const locale = asLocale(params.locale);
   const a = locale ? getArticle(params.slug, locale) : undefined;
   if (!locale || !a) notFound();
@@ -139,7 +153,15 @@ export default function ArticlePage({ params }: { params: { locale: string; slug
             </ol>
           </nav>
         )}
-        <div className={styles.body} dangerouslySetInnerHTML={{ __html: a.html }} />
+        {a.html.includes(CALC_MARK) ? (
+          <>
+            <div className={styles.body} dangerouslySetInnerHTML={{ __html: a.html.split(CALC_MARK)[0] }} />
+            <ChatbotCalculator locale={locale} usdRate={await nbuUsd()} />
+            <div className={styles.body} dangerouslySetInnerHTML={{ __html: a.html.split(CALC_MARK)[1] }} />
+          </>
+        ) : (
+          <div className={styles.body} dangerouslySetInnerHTML={{ __html: a.html }} />
+        )}
         <ShareBar slug={a.slug} locale={locale} title={a.title} />
         <aside className={styles.cta}>
           <div className={styles.cta_text}>
