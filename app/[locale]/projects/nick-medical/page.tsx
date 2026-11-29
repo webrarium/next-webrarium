@@ -4,6 +4,10 @@ import Link from "next/link";
 import GlobalContacts from "@/app/components/GlobalContacts";
 import styles from "@/app/components/StoryblokComponents/ProjectPage/ProjectPage.module.css";
 import c from "./case.module.css";
+import ToolIcons from "@/app/components/Blog/ToolIcons";
+import { projectMeta } from "@/app/lib/project-meta";
+import ProjectHeroPins from "@/app/components/StoryblokComponents/ProjectPage/ProjectHeroPins";
+import ProjectCta from "@/app/components/StoryblokComponents/ProjectPage/ProjectCta";
 
 /**
  * Nick Medical case study. Draft for internal review: noindex, not linked anywhere,
@@ -57,11 +61,12 @@ export default function NickMedicalCase({ params: { locale } }: { params: { loca
             </div>
             <div className={styles.hero_grid}>
               <div className={styles.project_hero}>
-                <span className={styles.eyebrow}>Кейс</span>
+                <ProjectHeroPins slug="nick-medical" locale="uk" />
                 <h1 className={styles.title}>{TITLE}</h1>
                 <p className={styles.subtitle}>{SUBTITLE}</p>
+                <ToolIcons tools={projectMeta("nick-medical", "uk").tools} />
                 <div className={styles.hero_ctas}>
-                  <a href="#contact" className={styles.cta_primary}>Хочу так само</a>
+                  <a href="#contact" className={styles.cta_primary}>Обговорити проєкт</a>
                   <a href="https://nic-medical.ua" target="_blank" rel="noopener" className={styles.cta_secondary}>nic-medical.ua ↗</a>
                 </div>
               </div>
@@ -226,6 +231,7 @@ export default function NickMedicalCase({ params: { locale } }: { params: { loca
             </div>
           </div>
         </section>
+        <ProjectCta locale="uk" />
       </main>
       <GlobalContacts locale={locale} />
     </>
