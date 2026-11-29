@@ -153,7 +153,13 @@ function render(md: string) {
     renderer: {
       heading({ tokens, depth }) {
         const text = this.parser.parseInline(tokens);
-        const plain = text.replace(/<[^>]+>/g, "");
+        const plain = text
+          .replace(/<[^>]+>/g, "")
+          .replace(/&#39;/g, "'")
+          .replace(/&quot;/g, '"')
+          .replace(/&lt;/g, "<")
+          .replace(/&gt;/g, ">")
+          .replace(/&amp;/g, "&");
         if (depth === 2) {
           const id = slugify(plain);
           headings.push({ id, text: plain });
