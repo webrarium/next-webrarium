@@ -26,10 +26,10 @@ faq:
 
 It's not "let's see if it looks nice". It combines four sources:
 
-1. **Heuristic evaluation**: an expert walks through key scenarios against proven usability principles (clarity, feedback, errors, consistency).
-2. **Analytics**: where people enter and leave, at which funnel step they drop off, how mobile differs from desktop.
-3. **Session recordings and heatmaps**: Microsoft Clarity or Hotjar show where people click, where they hesitate and what they don't notice.
-4. **User testing**: 5–7 people from your audience complete tasks while thinking aloud, and we watch where they get stuck.
+1. **Heuristic evaluation.** An expert walks through key scenarios against proven usability principles (clarity, feedback, errors, consistency).
+2. **Analytics.** Where people enter and leave, at which funnel step they drop off, how mobile differs from desktop.
+3. **Session recordings and heatmaps.** Microsoft Clarity or Hotjar show where people click, where they hesitate and what they don't notice.
+4. **User testing.** 5–7 people from your audience complete tasks while thinking aloud, and we watch where they get stuck.
 
 Every problem found is confirmed by at least two sources. That's what separates an audit from a designer's opinion.
 
@@ -64,9 +64,9 @@ Every problem found is confirmed by at least two sources. That's what separates 
 
 ## What the UX audit process looks like
 
-1. **Briefing**: the site's goals, audience, key actions and what's been tried already.
-2. **Data analysis**: GA4 funnels, entry and exit pages, mobile vs desktop.
-3. **Session recordings**: reviewing a few dozen recordings on key pages.
+1. **Briefing.** The site's goals, audience, key actions and what's been tried already.
+2. **Data analysis.** GA4 funnels, entry and exit pages, mobile vs desktop.
+3. **Session recordings.** Reviewing a few dozen recordings on key pages.
 4. **Heuristic review** of the main scenarios: from ad to lead, from search to purchase.
 5. **User testing**, if needed.
 6. **Report and priorities**.
@@ -89,6 +89,6 @@ Start with problems that have **high impact and low difficulty**. Often that's c
 - **PageSpeed Insights** for speed on real devices.
 - **Figma** for prototypes of the recommended changes.
 
-## Summary
+## In short
 
 A website doesn't fail to sell because of "bad design" in general, but because of specific places where people get confused, hesitate or can't find the next step. A UX audit finds those places based on data and real user behaviour and gives you a prioritised list of changes. Most often the first improvements come without a redesign, through changes to copy, forms and the mobile version.

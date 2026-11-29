@@ -3,8 +3,16 @@
 	margin-bottom: 0.7rem;
 }
 .project_page section {
-	padding: 80px 0;
+	padding: 56px 0;
 }
+.project_page section h2 {
+	margin-bottom: 1.25rem;
+}
+/* a block that continues the section above it (challenges / tools after the intro) */
+.project_page section.follow_section {
+	padding-top: 0;
+}
+.c_i_item :global(p:last-child) { margin-bottom: 0; }
 .project_hero_section {
 	position: relative;
 	overflow: hidden;
@@ -181,7 +189,7 @@ a.pin:hover { background: #507a49; border-color: #507a49; color: #fff; }
 
 @media (width<800px) {
 	.project_page section {
-		padding: 40px 0;
+		padding: 36px 0;
 	}
 	.title {
 		font-size: 2rem;
@@ -223,3 +231,20 @@ a.pin:hover { background: #507a49; border-color: #507a49; color: #fff; }
 	border: 1px solid rgba(255, 255, 255, 0.35); border-radius: var(--border-radius); text-decoration: none;
 }
 .cta_link:hover { border-color: #8fbf87; color: #cfe5ca; }
+
+/* "open the live site" button: same look everywhere in a case */
+.site_btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+	padding: 0.85rem 1.2rem;
+	border: 1px solid rgb(var(--foreground-rgb));
+	border-radius: var(--border-radius);
+	font-weight: 700;
+	color: inherit;
+	text-decoration: none;
+	transition: transform 0.2s, border-color 0.2s, color 0.2s;
+}
+.site_btn:hover { transform: translateY(-2px); border-color: #8fbf87; color: #8fbf87; }
+.site_dot { width: 8px; height: 8px; border-radius: 50%; background: #8fbf87; box-shadow: 0 0 0 4px rgba(143, 191, 135, 0.2); }
+.site_btn_block { margin-top: 2rem; }

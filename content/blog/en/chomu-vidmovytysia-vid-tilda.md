@@ -6,7 +6,7 @@ coverTitle: "Why you should drop Tilda"
 category: websites
 date: 2026-11-28
 keywords: ["tilda alternative", "tilda alternatives", "replace tilda", "is tilda russian", "migrate from tilda", "tilda ukraine", "website builder instead of tilda"]
-related: ["skilky-koshtuie-sait-dlia-biznesu", "mihratsiia-na-shopify-bez-vtraty-seo", "ux-audyt-saitu"]
+related: ["chomu-vidmovytysia-vid-bitrix24", "skilky-koshtuie-sait-dlia-biznesu", "mihratsiia-na-shopify-bez-vtraty-seo"]
 faq:
   - q: "Is Tilda a Russian company?"
     a: "The builder was created and is developed by a Russian team. Its founder, Nikita Obukhov, is registered in Russia as an entrepreneur and owns the Tilda trademark there. Since 2022, contracts with international users have been signed by Tilda Platform Cloud Services Co. LLC from Dubai, but users from Russia, Kazakhstan and Belarus have separate sites at tilda.ru, tilda.kz and tilda.by. The product, the team and its origin haven't changed."
@@ -98,14 +98,14 @@ The cheapest time to move is when you're planning a redesign or a structure upda
 2. **Save the content.** Copy, images, files. Tilda's HTML export on higher plans is useful as a backup, not as a ready-made site.
 3. **Choose a platform** from the table above, based on your task rather than habit.
 4. **Keep page addresses** or build a 301 redirect map, "old address → new address". This is the most important step for SEO.
-5. **Move metadata and markup**: title, description, H1, image alt texts, Open Graph.
-6. **Reconnect forms and analytics**: GA4, Meta Pixel, Google Ads, CRM. Check that leads arrive. We've covered [lead tracking in GA4](/en/blog/vidstezhennia-zaiavok-ga4) separately.
+5. **Move metadata and markup.** Title, description, H1, image alt texts, Open Graph.
+6. **Reconnect forms and analytics.** GA4, Meta Pixel, Google Ads, CRM. Check that leads arrive. We've covered [lead tracking in GA4](/en/blog/vidstezhennia-zaiavok-ga4) separately.
 7. **Switch the domain** and immediately check redirects, the sitemap and robots.txt.
-8. **Tell Google**: submit the new sitemap in Search Console and watch the indexing reports for two or three weeks.
+8. **Tell Google.** Submit the new sitemap in Search Console and watch the indexing reports for two or three weeks.
 
 More on keeping your rankings when changing platforms is in our article on [migrating to Shopify without losing SEO](/en/blog/mihratsiia-na-shopify-bez-vtraty-seo); the principles are the same for any move.
 
-## Conclusion
+## In short
 
 Tilda is a convenient tool, but convenience doesn't make up for funding a Russian product and depending on a service you have no influence over. The alternatives are just as capable and just as affordable. A move takes from a few days for a landing page to a few weeks for a company site, and it's a good reason to make the site better than it was.
 

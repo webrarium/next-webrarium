@@ -27,8 +27,8 @@ In short: **a chatbot answers, an AI agent acts**. A bot takes text and returns 
 Every AI agent has three parts:
 
 1. **A language model** (LLM): Claude, GPT or Gemini. It understands text and decides what to do next.
-2. **Tools**: functions the agent is allowed to call, such as "find an order by phone number", "create a deal in the CRM", "check a shipment status" or "book a call".
-3. **Rules and limits**: what the agent does on its own and what it only suggests to a human, where it gets its knowledge, and when it hands the conversation to a manager.
+2. **Tools.** Functions the agent is allowed to call, such as "find an order by phone number", "create a deal in the CRM", "check a shipment status" or "book a call".
+3. **Rules and limits.** What the agent does on its own and what it only suggests to a human, where it gets its knowledge, and when it hands the conversation to a manager.
 
 Without tools, a model only generates text. With tools, it becomes a colleague with access to your systems, limited to exactly the actions you allowed.
 
@@ -62,11 +62,11 @@ A human only appears at step 5. The data comes from the same APIs we already con
 
 In our experience, agents pay off fastest where there are many similar requests and a system to pull data from:
 
-- **Online store support**: order status, tracking, returns, size exchanges.
-- **Lead qualification**: the agent clarifies budget, timing and needs, then books a call in the manager's calendar. The CRM gets a warm deal with a summary of the conversation.
-- **Inbox processing**: it sorts emails from suppliers and customers, extracts data (order numbers, amounts, dates) and files it into spreadsheets or the CRM.
-- **Internal assistant**: a Telegram bot that knows your procedures, price lists and instructions, so new employees ask it instead of senior colleagues.
-- **Documents**: invoices, delivery notes and price lists in PDF. The agent reads them, reconciles them and records them in your accounting.
+- **Online store support.** Order status, tracking, returns, size exchanges.
+- **Lead qualification.** The agent clarifies budget, timing and needs, then books a call in the manager's calendar. The CRM gets a warm deal with a summary of the conversation.
+- **Inbox processing.** It sorts emails from suppliers and customers, extracts data (order numbers, amounts, dates) and files it into spreadsheets or the CRM.
+- **Internal assistant.** A Telegram bot that knows your procedures, price lists and instructions, so new employees ask it instead of senior colleagues.
+- **Documents.** Invoices, delivery notes and price lists in PDF. The agent reads them, reconciles them and records them in your accounting.
 
 ## When you don't need an AI agent
 
@@ -80,13 +80,13 @@ Honestly, here's when we advise against an agent:
 ## How to implement an AI agent: where to start
 
 1. **Pick one process** with the most repetitions. Usually that's support or lead handling.
-2. **Collect the knowledge**: FAQ, customer conversations from recent months, price sheets, return policies. Raw material is fine; we structure it.
-3. **Define the limits**: what the agent does on its own, what needs approval, and when it calls a human.
+2. **Collect the knowledge.** FAQ, customer conversations from recent months, price sheets, return policies. Raw material is fine; we structure it.
+3. **Define the limits.** What the agent does on its own, what needs approval, and when it calls a human.
 4. **Run a pilot** on part of the traffic or in one channel (for example, Telegram only) and compare metrics: the share of requests closed without a human, response time, customer ratings.
 5. **Scale** to other channels and processes once the pilot shows results.
 
 > A tip from practice: for the first two weeks, read every conversation the agent has. That's where you see what knowledge is missing and which rules are ambiguous. After that, quality improves noticeably.
 
-## Summary
+## In short
 
 An AI agent isn't a trendy name for a chatbot. It's a different class of tool: it has access to your systems and takes actions. You need one when there are repetitive tasks with data in a CRM, store or inbox. If a rule solves the task or there are few requests, start with something simpler. And if you're not sure what fits your case, we'll go through your process in a consultation and tell you honestly.

@@ -134,16 +134,23 @@ section {
 }
 .breadcrumbs {
 	position: relative;
-	padding-top: 1.5rem;
+	padding-top: 0.5rem;
 	margin-bottom: 1.25rem;
 	font-size: 0.95rem;
 	line-height: 1.4;
+	text-transform: lowercase;
 }
 .breadcrumbs .bc_link {
 	color: #71aa67;
 }
-.breadcrumbs .bc_current {
-	color: lightgray;
+.breadcrumbs .bc_link:hover {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.breadcrumbs .bc_current,
+.breadcrumbs > span,
+.breadcrumbs > :last-child {
+	color: rgb(var(--foreground-rgb));
 }
 h1 {
 	font-size: 3rem;

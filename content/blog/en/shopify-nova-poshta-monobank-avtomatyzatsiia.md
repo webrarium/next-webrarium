@@ -28,14 +28,14 @@ For a Ukrainian online store on Shopify, the two biggest manual processes are cr
 - **Automatic shipment creation** when the order is ready to ship (for example, after payment).
 - **The tracking number and link** are written to the Shopify order, and the customer gets them by email.
 - **A Monobank payment link** for orders paid after confirmation.
-- **Statuses**: payment and delivery are visible right in the Shopify admin, without opening the Nova Poshta account.
+- **Statuses.** Payment and delivery are visible right in the Shopify admin, without opening the Nova Poshta account.
 
 ## Architecture: how it works under the hood
 
 The integration is a small service between three APIs:
 
 1. **Shopify sends a webhook** about a new or updated order.
-2. **The service checks the conditions**: delivery method is Nova Poshta, payment received (or cash on delivery chosen), no shipment created yet.
+2. **The service checks the conditions.** Delivery method is Nova Poshta, payment received (or cash on delivery chosen), no shipment created yet.
 3. **It creates the shipment** through the Nova Poshta API: sender, recipient, branch, weight, declared value and, if needed, payment control.
 4. **It writes the tracking number to the order** as a fulfilment with tracking, and Shopify emails the customer itself.
 5. **For Monobank payment**, it creates an invoice in acquiring and sends the customer a link. Monobank's payment webhook is verified and marks the order as paid.
@@ -73,8 +73,8 @@ Before the integration, the manager works in three windows: Shopify, the Nova Po
 
 - A [Telegram bot for parcel tracking](/en/blog/telegram-bot-nova-poshta): the customer sends a phone number and the bot replies with the status.
 - Reminders about a parcel waiting at the branch, to reduce returns.
-- A daily report for the owner: how many shipments, how many payments, which shipments are stuck.
+- **A daily report for the owner** with the number of shipments and payments and the shipments that got stuck.
 
-## Summary
+## In short
 
 A Shopify integration with Nova Poshta and Monobank removes the most routine and error-prone part of the process: copying addresses and reconciling payments. For a typical store, a ready-made app may be enough. But if you take payments through Monobank, create shipments conditionally or send unusual parcels, a small custom service pays off quickly and doesn't depend on third-party subscriptions.

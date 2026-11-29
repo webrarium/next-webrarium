@@ -1,4 +1,4 @@
-.wrp { padding: 2rem 0 4rem; }
+.wrp { padding: 0.25rem 0 4rem; }
 .head { max-width: 860px; margin: 2rem 0 3rem; }
 .head h1 { font-size: clamp(32px, 4.2vw, 56px); line-height: 1.1; margin-bottom: 1rem; }
 .head p { font-size: 1.1rem; opacity: 0.8; max-width: 60ch; }
@@ -36,7 +36,8 @@
 
 /* article */
 .article { max-width: 780px; }
-.article_head { margin: 2rem 0 1.5rem; }
+.article_head { margin: 1rem 0 1.5rem; }
+.article_head > ul:first-child { margin: 0 0 0.5rem; }
 .article_head h1 { font-size: clamp(30px, 4vw, 52px); line-height: 1.12; margin: 0.75rem 0 1rem; }
 .lead { font-size: 1.15rem; opacity: 0.85; }
 .cover { width: 100%; height: auto; border-radius: var(--border-radius); margin: 1.5rem 0 2rem; display: block; }
@@ -77,26 +78,27 @@
 
 .cta {
   margin: 3rem 0;
-  padding: 1.75rem;
-  border-radius: var(--border-radius);
-  background: #507a49;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: calc(var(--border-radius) * 1.5);
+  background:
+    radial-gradient(70% 90% at 100% 0%, rgba(143, 191, 135, 0.35) 0%, rgba(143, 191, 135, 0) 60%),
+    linear-gradient(160deg, #2c4727 0%, #13210f 70%, #0b120a 100%);
+  border: 1px solid rgba(143, 191, 135, 0.35);
   color: #fff;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
+  display: grid;
+  gap: 1.25rem;
   align-items: center;
-  justify-content: space-between;
 }
-.cta p { margin: 0; font-size: 1.1rem; max-width: 46ch; }
-.cta a {
-  background: #fff;
-  color: #1d3019;
-  padding: 0.8rem 1.2rem;
-  border-radius: var(--border-radius);
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
+@media (min-width: 760px) { .cta { grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; } }
+.cta_text p { margin: 0; font-size: 1rem; line-height: 1.5; opacity: 0.85; }
+.cta_text .cta_title { font-size: 1.4rem; font-weight: 700; opacity: 1; margin-bottom: 0.4rem; }
+.cta_actions { display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
+.cta_btn {
+  text-align: center; background: #8fbf87; color: #10200d; font-weight: 700;
+  padding: 0.85rem 1.2rem; border-radius: var(--border-radius); text-decoration: none; transition: background 0.2s;
 }
+.cta_btn:hover { background: #a9d3a1; }
+.cta_more { text-align: center; font-size: 0.9rem; color: #cfe5ca; text-decoration: underline; text-underline-offset: 3px; }
 
 .faq { margin: 3rem 0; }
 .faq h2 { font-size: clamp(24px, 2.6vw, 34px); margin-bottom: 1rem; }
@@ -276,3 +278,24 @@
 .banner_link:hover { border-color: #8fbf87; color: #cfe5ca; }
 .banner_slogan { margin: 0.6rem 0 0; font-size: 0.85rem; color: #b9d4b3; }
 .toc_side { margin: 0; padding: 1rem 1.25rem; font-size: 0.9rem; flex: 1 1 auto; min-height: 8rem; overflow-y: auto; }
+
+/* share bar + views under an article */
+.share { margin: 2.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid rgba(var(--foreground-rgb), 0.15); }
+.share_row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.share_list { display: inline-flex; gap: 8px; }
+.share_toggle,
+.share_btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 40px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 0.95rem;
+  border: 1px solid rgba(143, 191, 135, 0.35); background: rgba(143, 191, 135, 0.08); color: inherit;
+  text-decoration: none; transition: background 0.2s, border-color 0.2s;
+}
+.share_toggle { padding: 0 16px 0 12px; }
+.share_btn { width: 40px; padding: 0; color: #8fbf87; }
+.share_toggle:hover, .share_btn:hover, .share_toggle[aria-expanded="true"] { background: rgba(143, 191, 135, 0.2); border-color: #8fbf87; }
+.share_dots { display: inline-flex; gap: 3px; }
+.share_dots i { width: 4px; height: 4px; border-radius: 50%; background: #8fbf87; }
+.share_icon { width: 18px; height: 18px; background: #8fbf87; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; }
+.views { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: 0.95rem; opacity: 0.75; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.share_note { min-height: 1.2em; margin: 0.5rem 0 0; font-size: 0.85rem; color: #8fbf87; }

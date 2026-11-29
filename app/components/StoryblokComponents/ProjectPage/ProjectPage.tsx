@@ -8,6 +8,7 @@ import ToolIcons from "@/app/components/Blog/ToolIcons";
 import { projectMeta } from "@/app/lib/project-meta";
 import ProjectHeroPins from "./ProjectHeroPins";
 import ProjectCta from "./ProjectCta";
+import SiteButton, { hostOf, siteUrlOf } from "./SiteButton";
 
 // Storyblok asset URLs carry their size: /f/<space>/<w>x<h>/...
 function assetSize(url: string): [number, number] {
@@ -15,14 +16,6 @@ function assetSize(url: string): [number, number] {
   return m ? [Number(m[1]), Number(m[2])] : [1600, 1000];
 }
 
-function hostOf(url?: string) {
-  if (!url) return null;
-  try {
-    return new URL(url).hostname.replace(/^www\./, "");
-  } catch {
-    return null;
-  }
-}
 
 export default function ProjectPage({ blok }: { blok: any }) {
   const params = useParams();
@@ -37,7 +30,7 @@ export default function ProjectPage({ blok }: { blok: any }) {
   if (ctaAt < 0) ctaAt = blocks.length;
   const cover = blok.cover?.filename;
   const [w, h] = assetSize(cover);
-  const siteUrl: string | undefined = blok.project_site_link?.url || blok.project_site_link?.cached_url || undefined;
+  const siteUrl = siteUrlOf(blok.project_site_link);
   const host = hostOf(siteUrl);
   return (
     <main {...storyblokEditable(blok)} className={styles.project_page}>
@@ -60,11 +53,7 @@ export default function ProjectPage({ blok }: { blok: any }) {
                 <a href="#contact" className={styles.cta_primary}>
                   {en ? "Discuss a project" : "Обговорити проєкт"}
                 </a>
-                {siteUrl && host && (
-                  <a href={siteUrl} target="_blank" rel="noopener" className={styles.cta_secondary}>
-                    {host} ↗
-                  </a>
-                )}
+                <SiteButton link={blok.project_site_link} />
               </div>
             </div>
             {cover && (

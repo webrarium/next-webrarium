@@ -89,6 +89,6 @@ Build one simple report (in GA4 or Looker Studio): leads by channel and campaign
 4. All events marked as equally valuable, so ads optimise for email clicks.
 5. Nobody checked that the form sends the event on mobile.
 
-## Summary
+## In short
 
 Lead tracking in GA4 means listing every way to get in touch, firing events only on successful actions, key events with different values, careful handoff to Google Ads and regular reconciliation with the CRM. A one-time setup of a few hours pays for itself with the first ad optimisation.

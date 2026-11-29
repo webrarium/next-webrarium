@@ -73,8 +73,8 @@ Essentially, it's a choice between **"renting a ready-made store"** and **"build
 
 The most common mistake is comparing only the launch cost. Count a year of expenses:
 
-- **Shopify:** plan × 12 + paid apps + third-party gateway fees + theme and integration development.
-- **WooCommerce:** hosting × 12 + paid plugins and licences + developer hours for updates, fixes and optimisation + development.
+- **Shopify.** Plan × 12 + paid apps + third-party gateway fees + theme and integration development.
+- **WooCommerce.** Hosting × 12 + paid plugins and licences + developer hours for updates, fixes and optimisation + development.
 
 For small and medium stores without complex logic, Shopify often turns out cheaper over time precisely because maintenance costs less.
 
@@ -82,6 +82,6 @@ For small and medium stores without complex logic, Shopify often turns out cheap
 
 Most stores that come to us move from WooCommerce to Shopify for the same reasons: the site is slow, updates break features, and maintenance takes more time than growth. The key in a move is not losing SEO and history, which we cover separately in our article [on migrating to Shopify](/en/blog/mihratsiia-na-shopify-bez-vtraty-seo).
 
-## Summary
+## In short
 
 Shopify, when you want fast, stable and server-free, especially if you sell abroad. WooCommerce, when you need non-standard logic and full control and have a developer for maintenance. For the Ukrainian market, plan for payments and Nova Poshta from day one: on Shopify they're solved with integrations, and it's better to budget for them right away.

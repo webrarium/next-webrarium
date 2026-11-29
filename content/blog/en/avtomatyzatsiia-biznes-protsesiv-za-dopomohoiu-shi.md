@@ -82,6 +82,6 @@ Also account for what doesn't show up in hours: faster replies to customers, few
 - **The cost of error is high and no human checks.** Financial decisions, legal answers: AI prepares a draft, a person confirms.
 - **The process isn't settled yet.** If every manager does it differently, agree on the process first, then automate it.
 
-## Summary
+## In short
 
 Start with one process that takes the most time and has a clear input and output. Automate it with rules, and add AI only at the step where text needs to be understood. After a month, count the hours freed up and move on to the next one. That way business process automation pays off from the first scenario, not "sometime after rollout".
