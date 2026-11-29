@@ -59,6 +59,12 @@ export default function ShareBar({ slug, locale, title, compact = false }: { slu
         <a className={styles.share_btn} href={`https://t.me/share/url?url=${enc(url)}&text=${enc(title)}`} target="_blank" rel="noopener" aria-label="Telegram" title="Telegram">
           <Icon name="telegram" />
         </a>
+        <a className={styles.share_btn} href={`https://www.threads.net/intent/post?text=${enc(title + " " + url)}`} target="_blank" rel="noopener" aria-label="Threads" title="Threads">
+          <Icon name="threads" />
+        </a>
+        <a className={styles.share_btn} href={`https://x.com/intent/post?url=${enc(url)}&text=${enc(title)}`} target="_blank" rel="noopener" aria-label="X" title="X">
+          <Icon name="x" />
+        </a>
         <button type="button" className={styles.share_btn} onClick={() => copy()} aria-label={t.copy} title={t.copy}>
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" />
