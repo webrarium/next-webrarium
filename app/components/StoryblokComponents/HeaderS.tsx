@@ -4,8 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import LanguageChanger from "../LanguageSwitcher/LangChanger";
 import PupaIcon from "../PupaIcon/PupaIcon";
+import { useParams } from "next/navigation";
 
 export default function HeaderS({ blok }: { blok: any }) {
+  const { locale } = useParams();
+  const en = locale === "en";
   function openMenu() {
     const menu = document.querySelector("#menu");
     const burger = document.querySelector("#brg");
@@ -34,6 +37,7 @@ export default function HeaderS({ blok }: { blok: any }) {
               {blok.nav.map((navlink: any) => (
                 <StoryblokComponent blok={navlink} key={navlink._uid} />
               ))}
+              <Link href={en ? "/en/blog" : "/blog"}>{en ? "blog" : "блог"}</Link>
             </nav>
             <Link href="/game" className={styles.gameLink} aria-label="Грати в гру">
               {/* Pac-Man: circle with mouth open ~40° top/bottom, facing right */}
