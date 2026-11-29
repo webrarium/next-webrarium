@@ -21,7 +21,10 @@ import ToolIcons from "@/app/components/Blog/ToolIcons";
 import ShareBar from "@/app/components/Blog/ShareBar";
 import ChatbotCalculator from "@/app/components/Blog/ChatbotCalculator";
 
-const CALC_MARK = '<div data-widget="chatbot-calculator"></div>';
+import CalcBanner from "@/app/components/Blog/CalcBanner";
+
+// Markdown can embed widgets as <div data-widget="name"></div>
+const WIDGET = /<div data-widget="([a-z-]+)"><\/div>/;
 
 /** Official NBU USD rate, refreshed daily; null if the API is unavailable. */
 async function nbuUsd(): Promise<number | null> {
@@ -82,6 +85,7 @@ export default async function ArticlePage({ params }: { params: { locale: string
   const related = a.related.map((s) => getArticle(s, locale)).filter(Boolean).slice(0, 3) as Article[];
   const fallback = getArticles(locale).filter((x) => x.category === a.category && x.slug !== a.slug).slice(0, 3);
   const more = related.length ? related : fallback;
+  const usdRate = a.html.includes('data-widget="chatbot-calculator"') ? await nbuUsd() : null;
 
   const ld: any[] = [
     {
@@ -153,14 +157,14 @@ export default async function ArticlePage({ params }: { params: { locale: string
             </ol>
           </nav>
         )}
-        {a.html.includes(CALC_MARK) ? (
-          <>
-            <div className={styles.body} dangerouslySetInnerHTML={{ __html: a.html.split(CALC_MARK)[0] }} />
-            <ChatbotCalculator locale={locale} usdRate={await nbuUsd()} />
-            <div className={styles.body} dangerouslySetInnerHTML={{ __html: a.html.split(CALC_MARK)[1] }} />
-          </>
-        ) : (
-          <div className={styles.body} dangerouslySetInnerHTML={{ __html: a.html }} />
+        {a.html.split(new RegExp(WIDGET.source)).map((part, i) =>
+          i % 2 === 0 ? (
+            <div key={i} className={styles.body} dangerouslySetInnerHTML={{ __html: part }} />
+          ) : part === "chatbot-calculator" ? (
+            <ChatbotCalculator key={i} locale={locale} usdRate={usdRate} />
+          ) : part === "calc-banner" ? (
+            <CalcBanner key={i} locale={locale} />
+          ) : null
         )}
         <ShareBar slug={a.slug} locale={locale} title={a.title} />
         <aside className={styles.cta}>

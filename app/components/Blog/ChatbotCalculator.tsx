@@ -41,6 +41,9 @@ const T = {
     payback: "Окупність",
     months: "міс.",
     never: "не окупиться: економія менша за оплату AI",
+    showLegacy: "Показати попередні покоління моделей",
+    hideLegacy: "Сховати попередні покоління",
+    legacy: "попереднє покоління",
     note: `Ціни моделей — офіційні прайси Anthropic, OpenAI і Google станом на ${PRICES_CHECKED.split("-").reverse().join(".")}, стандартний тариф, без пакетної обробки. Хостинг бота (зазвичай від 0 до 20 $ на місяць) і ПДВ сюди не входять.`,
   },
   en: {
@@ -79,6 +82,9 @@ const T = {
     payback: "Payback",
     months: "mo.",
     never: "won't pay off: savings are lower than the AI bill",
+    showLegacy: "Show previous model generations",
+    hideLegacy: "Hide previous generations",
+    legacy: "previous generation",
     note: `Model prices are the official Anthropic, OpenAI and Google list prices as of ${PRICES_CHECKED}, standard tier, no batch processing. Bot hosting (usually $0–20 a month) and VAT are not included.`,
   },
 };
@@ -130,6 +136,7 @@ export default function ChatbotCalculator({ locale, usdRate }: { locale: L; usdR
   const [rate, setRate] = useState(usdRate ? Math.round(usdRate * 100) / 100 : 42);
   const [modelId, setModelId] = useState("haiku-5.5");
   const [dev, setDev] = useState(0);
+  const [legacy, setLegacy] = useState(false);
 
   const k = lang === 0 ? LANG_K.uk : LANG_K.en;
   const tok = useMemo(
@@ -141,7 +148,8 @@ export default function ChatbotCalculator({ locale, usdRate }: { locale: L; usdR
     [dialogs, tok, caching]
   );
   const chosen = rows.find((r) => r.m.id === modelId) || rows[0];
-  const maxCost = Math.max(...rows.map((r) => r.cost), 0.0001);
+  const shown = rows.filter((r) => legacy || !r.m.legacy);
+  const maxCost = Math.max(...shown.map((r) => r.cost), 0.0001);
 
   const hoursSaved = (dialogs * (share / 100) * minutes) / 60;
   const savedUah = hoursSaved * hour;
@@ -183,11 +191,12 @@ export default function ChatbotCalculator({ locale, usdRate }: { locale: L; usdR
             </tr>
           </thead>
           <tbody>
-            {rows.map(({ m, cost }) => (
-              <tr key={m.id} className={m.id === modelId ? styles.row_on : ""} onClick={() => setModelId(m.id)}>
+            {shown.map(({ m, cost }) => (
+              <tr key={m.id} className={`${m.id === modelId ? styles.row_on : ""} ${m.legacy ? styles.row_legacy : ""}`} onClick={() => setModelId(m.id)}>
                 <td>
                   <span className={styles.model}>{m.name}</span>
                   <span className={`${styles.tier} ${styles["tier_" + m.tier]}`}>{t.tier[m.tier]}</span>
+                  {m.legacy && <span className={styles.legacy_tag}>{t.legacy}</span>}
                 </td>
                 <td>
                   <div className={styles.bar_wrp}>
@@ -201,6 +210,9 @@ export default function ChatbotCalculator({ locale, usdRate }: { locale: L; usdR
             ))}
           </tbody>
         </table>
+        <button type="button" className={styles.legacy_btn} onClick={() => setLegacy((v) => !v)} aria-expanded={legacy}>
+          {legacy ? t.hideLegacy : t.showLegacy}
+        </button>
       </section>
 
       <section className={styles.block}>
@@ -222,6 +234,7 @@ export default function ChatbotCalculator({ locale, usdRate }: { locale: L; usdR
             {MODELS.map((m) => (
               <option key={m.id} value={m.id}>
                 {m.name}
+                {m.legacy ? ` (${t.legacy})` : ""}
               </option>
             ))}
           </select>
