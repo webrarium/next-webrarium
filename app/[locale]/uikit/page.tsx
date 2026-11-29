@@ -12,6 +12,14 @@ const DownloadIcon = () => (
   </svg>
 );
 
+const PUPA_GIFS = [
+  { id: "green", en: "Brand green", uk: "Основний зелений" },
+  { id: "light-green", en: "Light green", uk: "Світлий зелений" },
+  { id: "dark-green", en: "Dark green", uk: "Темний зелений" },
+  { id: "black", en: "Black", uk: "Чорний" },
+  { id: "white", en: "White", uk: "Білий" },
+];
+
 const COLORS = [
   { name: "Brand Green",    nameUk: "Основний зелений", hex: "#507a49", rgb: "80, 122, 73",  var: "--main-color",   dark: false },
   { name: "Light Green",    nameUk: "Світлий зелений",  hex: "#71aa67", rgb: "113, 170, 103", var: "--color-green-lt", dark: false },
@@ -91,6 +99,34 @@ export default function UiKit({ params: { locale } }: any) {
           <div className={styles.btn_wrp}>
             <a href="/uikit/webrarium-logos.zip" download className={styles.button}>
               <DownloadIcon /> {t("Download All", "Завантажити все")}
+            </a>
+          </div>
+        </section>
+
+        {/* ── Animated Pupa ── */}
+        <section>
+          <h2>{t("Animated Pupa", "Анімована Пупа")}</h2>
+          <p className={styles.sectionDesc}>{t(
+            "Our cat blinks and looks around. Use it as an avatar, in email signatures, presentations and messengers. GIF in 512 and 256 px, plus an animated WebP.",
+            "Наша кішка кліпає й роззирається. Для аватарок, підписів у пошті, презентацій і месенджерів. GIF у 512 і 256 px та анімований WebP."
+          )}</p>
+          <div className={styles.pupa_grid}>
+            {PUPA_GIFS.map((g) => (
+              <figure key={g.id} className={styles.pupa_card}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/uikit/pupa/pupa-blink-${g.id}-256.gif`} width={160} height={160} alt={`Pupa — ${g.en}`} loading="lazy" />
+                <figcaption>{t(g.en, g.uk)}</figcaption>
+                <div className={styles.pupa_links}>
+                  <a href={`/uikit/pupa/pupa-blink-${g.id}-512.gif`} download>GIF 512</a>
+                  <a href={`/uikit/pupa/pupa-blink-${g.id}-256.gif`} download>GIF 256</a>
+                  <a href={`/uikit/pupa/pupa-blink-${g.id}-512.webp`} download>WebP</a>
+                </div>
+              </figure>
+            ))}
+          </div>
+          <div className={styles.btn_wrp}>
+            <a href="/uikit/pupa/pupa-blink.zip" download className={styles.button}>
+              <DownloadIcon /> {t("Download all animations", "Завантажити всі анімації")}
             </a>
           </div>
         </section>

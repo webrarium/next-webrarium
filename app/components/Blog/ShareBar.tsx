@@ -4,8 +4,8 @@ import styles from "./Blog.module.css";
 import { loadViews } from "./views";
 
 const T = {
-  uk: { share: "Поширити", copy: "Копіювати посилання", copied: "Посилання скопійовано", views: "переглядів", igHint: "Посилання скопійовано — вставте його в Instagram" },
-  en: { share: "Share", copy: "Copy link", copied: "Link copied", views: "views", igHint: "Link copied — paste it in Instagram" },
+  uk: { share: "поширити", copy: "Копіювати посилання", copied: "Посилання скопійовано", views: "переглядів", igHint: "Посилання скопійовано — вставте його в Instagram" },
+  en: { share: "share", copy: "Copy link", copied: "Link copied", views: "views", igHint: "Link copied — paste it in Instagram" },
 };
 
 function Icon({ name }: { name: string }) {
@@ -14,7 +14,6 @@ function Icon({ name }: { name: string }) {
 
 export default function ShareBar({ slug, locale, title, compact = false }: { slug: string; locale: "uk" | "en"; title: string; compact?: boolean }) {
   const t = T[locale];
-  const [open, setOpen] = useState(false);
   const [note, setNote] = useState("");
   const [views, setViews] = useState<number | null>(null);
   const [url, setUrl] = useState("");
@@ -50,27 +49,16 @@ export default function ShareBar({ slug, locale, title, compact = false }: { slu
   return (
     <div className={compact ? styles.share_compact : styles.share}>
       <div className={styles.share_row}>
-        <button type="button" className={styles.share_toggle} aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-          <span className={styles.share_dots} aria-hidden>
-            <i />
-            <i />
-            <i />
-          </span>
-          {t.share}
+        <span className={styles.share_label}>{t.share}:</span>
+        <button type="button" className={styles.share_btn} onClick={instagram} aria-label="Instagram" title="Instagram">
+          <Icon name="instagram" />
         </button>
-        {open && (
-          <div className={styles.share_list}>
-            <button type="button" className={styles.share_btn} onClick={instagram} aria-label="Instagram" title="Instagram">
-              <Icon name="instagram" />
-            </button>
-            <a className={styles.share_btn} href={`https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`} target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
-              <Icon name="facebook" />
-            </a>
-            <a className={styles.share_btn} href={`https://t.me/share/url?url=${enc(url)}&text=${enc(title)}`} target="_blank" rel="noopener" aria-label="Telegram" title="Telegram">
-              <Icon name="telegram" />
-            </a>
-          </div>
-        )}
+        <a className={styles.share_btn} href={`https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`} target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
+          <Icon name="facebook" />
+        </a>
+        <a className={styles.share_btn} href={`https://t.me/share/url?url=${enc(url)}&text=${enc(title)}`} target="_blank" rel="noopener" aria-label="Telegram" title="Telegram">
+          <Icon name="telegram" />
+        </a>
         <button type="button" className={styles.share_btn} onClick={() => copy()} aria-label={t.copy} title={t.copy}>
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" />
