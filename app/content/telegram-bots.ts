@@ -301,6 +301,8 @@ export function tgServiceStory(locale: string, projects: any[] = []) {
       meta_title: C.metaTitle[l],
       meta_description: C.metaDescription[l],
       description: doc(C.card[l]),
+      pins: ["telegram", "python", "nodedotjs", "claude", "novaposhta"],
+      parent: { name: l === "en" ? "Chatbots & AI agents" : "Чат-боти та AI-агенти", href: `${p}/services/ai-automation` },
       body,
     },
   };

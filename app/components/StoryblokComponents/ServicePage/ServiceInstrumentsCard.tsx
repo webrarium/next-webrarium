@@ -17,12 +17,17 @@ export default function ServiceInstrumentsCard({ blok }: { blok: any }) {
       <div className={styles.instruments_logos}>
         {blok.instruments_logos.map((logo: any) => (
           <div className={styles.instruments_logo_wrp} key={logo.filename}>
-            <img
-              src={logo.filename}
-              alt={logo.alt || logoName(logo.filename)}
-              height={55}
-              loading="lazy"
-            />
+            {String(logo.filename).startsWith("/logos/tools/") ? (
+              // single-colour brand marks (Simple Icons): tint with the text colour so they work on any theme
+              <span
+                role="img"
+                aria-label={logo.alt || logoName(logo.filename)}
+                className={styles.instruments_mono}
+                style={{ WebkitMaskImage: `url(${logo.filename})`, maskImage: `url(${logo.filename})` }}
+              />
+            ) : (
+              <img src={logo.filename} alt={logo.alt || logoName(logo.filename)} height={55} loading="lazy" />
+            )}
           </div>
         ))}
       </div>
