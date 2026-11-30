@@ -5,6 +5,7 @@
 ## Services
 
 - [AI Automation for Business](https://webrarium.com/en/services/ai-automation): AI agents and chatbots for Telegram, Instagram, Viber and WhatsApp; request, email and document processing with GPT/Claude; integrated with CRM, Shopify and Google Sheets.
+- [Telegram Bot Development](https://webrarium.com/en/services/telegram-bots): Telegram bots for requests, payments, bookings, order tracking and AI support, integrated with CRM, Shopify and Google Sheets.
 - [Corporate Website Development](https://webrarium.com/en/services/company-websites): Full-cycle corporate websites and landing pages. From UX/UI design to SEO-ready launch. Focus on lead generation and brand credibility.
 - [Online Store Development](https://webrarium.com/en/services/online-store): E-commerce on Shopify and WooCommerce. User-friendly catalog, secure payments, conversion optimization.
 - [Digital Advertising](https://webrarium.com/en/services/digital-advertising): Targeted ads on Google Ads, Meta (Facebook/Instagram), and LinkedIn. Performance marketing with measurable ROI.

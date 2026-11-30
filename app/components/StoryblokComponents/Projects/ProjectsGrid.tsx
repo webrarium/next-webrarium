@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
+import { CASES } from "@/app/content/project-cases";
 
 export default function ProjectsGrid({ blok }: { blok: any }) {
   const [resolvedBlok, setResolvedBlok] = useState(blok);
@@ -76,6 +77,15 @@ function ProjectCard({
 }) {
   const projectLink = `/${blok.full_slug}`;
   const projectSiteLink = blok.content?.project_site_link ?? null;
+  const { locale } = useParams();
+  // a case with a hand-made hero picture uses it on cards too
+  const caseCover = CASES[String(blok.slug || blok.full_slug || "").split("/").pop() || ""]?.cover;
+  if (caseCover) {
+    blok = {
+      ...blok,
+      content: { ...blok.content, cover: { filename: caseCover.src, alt: locale === "en" ? caseCover.alt.en : caseCover.alt.uk } },
+    };
+  }
 
   return (
     <div className={styles.project_card}>

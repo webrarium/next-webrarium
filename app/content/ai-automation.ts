@@ -306,7 +306,24 @@ export function aiServiceStory(locale: string, projects: any[] = []) {
   const l: L = locale === "en" ? "en" : "uk";
   uid = 0;
   const body: any[] = [
-    { _uid: id("h"), component: "project_headline", headline: INTRO.headline[l], text: doc(INTRO.text[l]) },
+    {
+      _uid: id("h"),
+      component: "project_headline",
+      headline: INTRO.headline[l],
+      text: {
+        type: "doc",
+        content: [
+          ...doc(INTRO.text[l]).content,
+          {
+            type: "paragraph",
+            content:
+              l === "en"
+                ? [{ type: "text", text: "Need just a Telegram bot? See " }, { type: "text", text: "Telegram bot development", marks: [{ type: "link", attrs: { href: "/en/services/telegram-bots", linktype: "url" } }] }, { type: "text", text: "." }]
+                : [{ type: "text", text: "Потрібен саме Telegram-бот? Дивіться " }, { type: "text", text: "розробку Telegram-ботів", marks: [{ type: "link", attrs: { href: "/services/telegram-bots", linktype: "url" } }] }, { type: "text", text: "." }],
+          },
+        ],
+      },
+    },
     {
       _uid: id("d"),
       component: "service_details",

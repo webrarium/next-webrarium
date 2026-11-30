@@ -35,6 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const dynamicRoutes = [
     // AI Automation lives in code; it replaces the old chatbot service
     { full_slug: "services/ai-automation", is_startpage: false, published_at: now },
+    { full_slug: "services/telegram-bots", is_startpage: false, published_at: now },
     ...services.filter(
       (s) => !s.full_slug.includes("chatbots-developing") && !s.full_slug.includes("event-websites")
     ),
