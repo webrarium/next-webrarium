@@ -57,6 +57,8 @@ export const ADS_SUBS: Sub[] = [
       c("Інтернет-магазини", "продажі через Shopping і PMax", "Online stores", "sales via Shopping and PMax"),
       c("Освіта", "реєстрації на програми", "Education", "programme registrations"),
       c("Клініки", "запис на прийом", "Clinics", "appointment bookings"),
+      c("Нерухомість", "заявки на перегляд", "Real estate", "viewing requests"),
+      c("Локальний бізнес", "дзвінки й маршрути", "Local business", "calls and directions"),
     ],
     results: [
       c("Конверсії налаштовано", "до запуску реклами", "Conversions set up", "before ads go live"),

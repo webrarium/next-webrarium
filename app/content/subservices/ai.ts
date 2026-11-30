@@ -57,6 +57,8 @@ export const AI_SUBS: Sub[] = [
       c("Б'юті й салони", "ціни на послуги, запис", "Beauty and salons", "service prices, bookings"),
       c("Освіта й курси", "програма, оплата, старт потоку", "Education and courses", "programme, payment, start dates"),
       c("Блогери й експерти", "продаж гайдів і консультацій", "Creators and experts", "selling guides and consultations"),
+      c("Ресторани й кав'ярні", "меню, бронювання, доставка", "Restaurants and cafés", "menu, bookings, delivery"),
+      c("Нерухомість", "підбір об'єктів і запис на перегляд", "Real estate", "listing matches and viewings"),
     ],
     results: [
       c("Офіційний API", "без сірих сервісів і ризику бану", "Official API", "no grey tools, no ban risk"),
