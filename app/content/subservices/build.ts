@@ -53,7 +53,11 @@ export function subStory(def: Sub, locale: string, projects: any[] = []) {
     {
       _uid: id("i"),
       component: "service_instruments",
-      title: def.stackTitle?.[l] || (en ? "Tools, models and stack" : "Інструменти, моделі та технології"),
+      title:
+        def.stackTitle?.[l] ||
+        (def.parent === "ai-automation"
+          ? en ? "Models, code, data and channels" : "Моделі, код, дані та канали"
+          : en ? "Tools and stack" : "Інструменти й технології"),
       cards: def.stack.map((g) => ({
         _uid: id("ic"),
         component: "service_instruments_card",
