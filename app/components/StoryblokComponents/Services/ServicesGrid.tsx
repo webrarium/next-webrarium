@@ -1,10 +1,10 @@
 import { storyblokEditable, getStoryblokApi } from "@storyblok/react/rsc";
 import Link from "next/link";
-import Image from "next/image";
 import { render } from "storyblok-rich-text-react-renderer";
 import styles from "@/app/components/StoryblokComponents/Services/Services.module.css";
 import { useEffect, useState } from "react";
-import arrow from "@/public/link-external.svg";
+import { SERVICE_CARDS } from "@/app/content/service-cards";
+import { TOOLS } from "@/app/lib/blog-tools";
 import { useParams } from "next/navigation";
 
 export default function ServicesGrid({ blok }: { blok: any }) {
@@ -36,8 +36,8 @@ export default function ServicesGrid({ blok }: { blok: any }) {
       <div className="container">
         {resolvedBlok.title ? <h2>{resolvedBlok.title}</h2> : null}
         <div className={styles.service_grid}>
-          {resolvedBlok.services_list.map((service: any) => (
-            <ServiceCard blok={service} key={service.id} />
+          {resolvedBlok.services_list.map((service: any, i: number) => (
+            <ServiceCard blok={service} key={service.id} index={i} />
           ))}
         </div>
       </div>
@@ -45,25 +45,28 @@ export default function ServicesGrid({ blok }: { blok: any }) {
   );
 }
 
-function ServiceCard({ blok }: { blok: any }) {
-  const serviceLink = `/${blok.full_slug}`;
+function ServiceCard({ blok, index }: { blok: any; index: number }) {
+  const { locale } = useParams();
+  const en = locale === "en";
+  const slug = String(blok.full_slug || "").split("/").filter(Boolean).pop() || "";
+  const card = SERVICE_CARDS[slug];
+  const tools = (card?.tools || []).map((k) => TOOLS[k]).filter(Boolean);
   return (
-    <Link href={serviceLink} className={styles.service_link}>
+    <Link href={`/${blok.full_slug}`} className={styles.service_link}>
       <div className={styles.service_card}>
-        <h3>{blok.content.title}</h3>
-        <br />
-        <div className={styles.divider}></div>
-        <br />
+        <span className={styles.num}>{String(index + 1).padStart(2, "0")}</span>
+        <h3>{card ? (en ? card.title.en : card.title.uk) : blok.content.title}</h3>
         <div className={styles.description}>
-          {render(blok.content.description)}
+          {card ? <p>{en ? card.text.en : card.text.uk}</p> : render(blok.content.description)}
         </div>
-        <Image
-          src={arrow}
-          width={25}
-          height={25}
-          alt="arrow"
-          className={styles.arrow}
-        />
+        <div className={styles.foot}>
+          <span className={styles.tools}>
+            {tools.map((tool) => (
+              <span key={tool.key} title={tool.name} className={styles.tool} style={{ WebkitMaskImage: `url(${tool.file})`, maskImage: `url(${tool.file})` }} aria-hidden />
+            ))}
+          </span>
+          <span className={styles.more}>{en ? "Learn more" : "Детальніше"} →</span>
+        </div>
       </div>
     </Link>
   );
