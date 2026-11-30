@@ -77,3 +77,6 @@
     opacity: 0.7;
   }
 }
+
+.f_social { display: flex; justify-content: center; margin: -2rem 0 2.5rem; }
+@media (max-width: 600px) { .f_social { justify-content: flex-start; margin: -1rem 0 2rem; } }
