@@ -1,3 +1,4 @@
+import { SUBSERVICES } from "@/app/content/subservices";
 import { MetadataRoute } from "next";
 import { BASEURL } from "@/app/lib/constances";
 import { CATEGORIES, articleLocales, getArticle, getArticles } from "@/app/lib/blog";
@@ -36,6 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // AI Automation lives in code; it replaces the old chatbot service
     { full_slug: "services/ai-automation", is_startpage: false, published_at: now },
     { full_slug: "services/telegram-bots", is_startpage: false, published_at: now },
+    ...SUBSERVICES.map((s) => ({ full_slug: `services/${s.slug}`, is_startpage: false, published_at: now })),
     ...services.filter(
       (s) => !s.full_slug.includes("chatbots-developing") && !s.full_slug.includes("event-websites")
     ),

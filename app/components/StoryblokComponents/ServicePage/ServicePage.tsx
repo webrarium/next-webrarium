@@ -3,6 +3,8 @@ import style from "@/app/components/StoryblokComponents/ServicePage/ServicePage.
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import PupaIcon from "@/app/components/PupaIcon/PupaIcon";
+import ToolIcons from "@/app/components/Blog/ToolIcons";
+import { TOOLS } from "@/app/lib/blog-tools";
 
 const EMOJI = /^[\p{Extended_Pictographic}️‍\s]+/u;
 const clean = (s: any) => (typeof s === "string" ? s.replace(EMOJI, "") : s);
@@ -29,10 +31,23 @@ export default function ServicePage({ blok }: { blok: any }) {
             <Link href={en ? "/en/services" : "/services"} className="bc_link">
               {en ? "services" : "послуги"}
             </Link>
+            {blok.parent ? (
+              <>
+                <span> / </span>
+                <Link href={blok.parent.href} className="bc_link">
+                  {String(blok.parent.name).toLowerCase()}
+                </Link>
+              </>
+            ) : null}
             <span> / </span>
-            <span className="bc_current">{blok.title}</span>
+            <span className="bc_current">{String(blok.title).toLowerCase()}</span>
           </div>
           <div className={style.hero_wrp}>
+            {Array.isArray(blok.pins) && blok.pins.length ? (
+              <div className={style.hero_pins}>
+                <ToolIcons tools={blok.pins.map((k: string) => TOOLS[k]).filter(Boolean)} />
+              </div>
+            ) : null}
             <h1>{blok.title}</h1>
             <div className={style.subtitle}>{blok.subtitle}</div>
             <div className={style.hero_ctas}>

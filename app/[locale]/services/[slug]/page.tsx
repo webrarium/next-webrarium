@@ -1,6 +1,7 @@
 import StoryblokStory from "@storyblok/react/story";
 import { AI_FAQ, AI_SLUG, aiRelatedProjectSlugs, aiServiceMeta, aiServiceStory } from "@/app/content/ai-automation";
 import { TG_FAQ, TG_SLUG, tgRelatedProjectSlugs, tgServiceMeta, tgServiceStory } from "@/app/content/telegram-bots";
+import { SUB_BY_SLUG, SUBSERVICES, subMeta, subStory } from "@/app/content/subservices";
 import { notFound } from "next/navigation";
 import GlobalContacts from "@/app/components/GlobalContacts";
 import { applyOverrides } from "@/app/content/overrides";
@@ -42,15 +43,15 @@ export const revalidate = 600;
 
 export async function generateMetadata({ params }: any) {
   const locale = params.locale || "uk";
-  if (params.slug === TG_SLUG) {
-    const m = tgServiceMeta(locale);
+  if (SUB_BY_SLUG[params.slug] || params.slug === TG_SLUG) {
+    const m = params.slug === TG_SLUG ? tgServiceMeta(locale) : subMeta(SUB_BY_SLUG[params.slug], locale);
     const ogImage = defaultOgImage(locale);
     return {
       title: m.title,
       description: m.description,
       openGraph: { title: m.title, description: m.description, images: ogImage, siteName: "Webrarium", type: "website", ...ogLocale(locale) },
       twitter: { card: "summary_large_image", title: m.title, description: m.description, images: ogImage },
-      alternates: alternates(`/services/${TG_SLUG}`, locale),
+      alternates: alternates(`/services/${params.slug}`, locale),
     } as Metadata;
   }
   if (params.slug === AI_SLUG) {
@@ -127,6 +128,7 @@ export async function generateStaticParams() {
     { slug: AI_SLUG, locale: "en" },
     { slug: TG_SLUG, locale: "uk" },
     { slug: TG_SLUG, locale: "en" },
+    ...SUBSERVICES.flatMap((s) => [{ slug: s.slug, locale: "uk" }, { slug: s.slug, locale: "en" }]),
   ];
   return statitParams;
 }
@@ -154,16 +156,17 @@ export default async function ServicePage({ params: { locale, slug } }: any) {
               [
                 { name: L.home, path: "/" },
                 { name: L.services, path: "/services" },
+                ...(content.parent ? [{ name: content.parent.name, path: content.parent.href.replace(/^\/en/, "") }] : []),
                 { name, path },
               ],
               locale
             ),
-            ...(slug === AI_SLUG || slug === TG_SLUG
+            ...(slug === AI_SLUG || slug === TG_SLUG || SUB_BY_SLUG[slug]
               ? [
                   {
                     "@context": "https://schema.org",
                     "@type": "FAQPage",
-                    mainEntity: (slug === TG_SLUG ? TG_FAQ : AI_FAQ).map((f) => ({
+                    mainEntity: (slug === TG_SLUG ? TG_FAQ : SUB_BY_SLUG[slug] ? SUB_BY_SLUG[slug].faq : AI_FAQ).map((f) => ({
                       "@type": "Question",
                       name: locale === "en" ? f.q.en : f.q.uk,
                       acceptedAnswer: { "@type": "Answer", text: locale === "en" ? f.a.en : f.a.uk },
@@ -174,9 +177,9 @@ export default async function ServicePage({ params: { locale, slug } }: any) {
           ])}
         />
         <StoryblokStory story={data.story} />
-        {(slug === "ai-automation" || slug === TG_SLUG || slug === "company-websites") && (
+        {calcKind(slug) && (
           <div className="container">
-            <CalcBanner locale={asLocale(locale) || "uk"} kind={slug === "company-websites" ? "site" : "chatbot"} />
+            <CalcBanner locale={asLocale(locale) || "uk"} kind={calcKind(slug)!} />
           </div>
         )}
         <RelatedArticles locale={locale} slug={slug} />
@@ -189,17 +192,20 @@ export default async function ServicePage({ params: { locale, slug } }: any) {
   }
 }
 async function fetchData(locale: string, slug: string) {
-  if (slug === AI_SLUG || slug === TG_SLUG) {
-    const related = slug === TG_SLUG ? tgRelatedProjectSlugs() : aiRelatedProjectSlugs();
+  if (slug === AI_SLUG || slug === TG_SLUG || SUB_BY_SLUG[slug]) {
+    const sub = SUB_BY_SLUG[slug];
+    const related = sub ? sub.projects || [] : slug === TG_SLUG ? tgRelatedProjectSlugs() : aiRelatedProjectSlugs();
     let projects: any[] = [];
-    try {
+    if (related.length) try {
       const r = await fetch(
         `https://api.storyblok.com/v2/cdn/stories?version=published&token=${process.env.STORYBLOK_ACCESS_TOKEN}&language=${locale}&by_slugs=${related.join(",")}`,
         { next: { revalidate: 600 } }
       );
       if (r.ok) projects = (await r.json()).stories || [];
     } catch {}
-    const story = slug === TG_SLUG ? tgServiceStory(locale, projects) : aiServiceStory(locale, projects);
+    // keep the order given in the content file
+    projects.sort((a: any, b: any) => related.indexOf(a.full_slug.replace(/^en\//, "")) - related.indexOf(b.full_slug.replace(/^en\//, "")));
+    const story = sub ? subStory(sub, locale, projects) : slug === TG_SLUG ? tgServiceStory(locale, projects) : aiServiceStory(locale, projects);
     return { data: { story: story as any } };
   }
   const res = await fetch(
@@ -213,9 +219,34 @@ async function fetchData(locale: string, slug: string) {
 }
 
 /** Blog articles of the category that leads to this service. */
+function calcKind(slug: string): "chatbot" | "site" | null {
+  if (slug === "company-websites") return "site";
+  if (slug === "ai-automation" || slug === TG_SLUG) return "chatbot";
+  return SUB_BY_SLUG[slug]?.calc || null;
+}
+
 function RelatedArticles({ locale, slug }: { locale: string; slug: string }) {
   const l = asLocale(locale) || "uk";
-  const cat = getCategories(l).find((c) => c.service.path.endsWith(`/services/${slug === TG_SLUG ? AI_SLUG : slug}`));
+  const sub = SUB_BY_SLUG[slug];
+  if (sub?.articles?.length) {
+    const all = getArticles(l);
+    const picked = sub.articles.map((s) => all.find((a) => a.slug === s)).filter(Boolean) as any[];
+    if (picked.length) {
+      return (
+        <section>
+          <div className="container">
+            <h2>{l === "en" ? "From our blog" : "Статті в блозі"}</h2>
+            <div className={blogStyles.grid}>
+              {picked.slice(0, 3).map((a) => (
+                <ArticleCard key={a.slug} a={a} level={3} />
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+  }
+  const cat = getCategories(l).find((c) => c.service.path.endsWith(`/services/${slug === TG_SLUG ? AI_SLUG : sub ? sub.parent : slug}`));
   if (!cat) return null;
   const articles = getArticles(l).filter((a) => a.category === cat.slug).slice(0, 3);
   if (!articles.length) return null;

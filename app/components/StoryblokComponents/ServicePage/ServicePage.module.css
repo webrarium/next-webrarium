@@ -234,3 +234,6 @@
 	border: 1px solid rgb(var(--foreground-rgb));
 	border-radius: var(--border-radius);
 }
+
+.instruments_mono { display: block; width: 36px; height: 36px; background: rgb(var(--foreground-rgb)); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; }
+.hero_pins { margin: 0.25rem 0 1.25rem; }

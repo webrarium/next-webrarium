@@ -1,0 +1,11 @@
+import type { Sub } from "./types";
+import { AI_SUBS } from "./ai";
+import { AUTOMATION_SUBS } from "./automation";
+import { WEBSITE_SUBS } from "./websites";
+import { STORE_SUBS } from "./stores";
+import { ADS_SUBS } from "./ads";
+import { DESIGN_SUBS } from "./design";
+
+export const SUBSERVICES: Sub[] = [...AI_SUBS, ...AUTOMATION_SUBS, ...WEBSITE_SUBS, ...STORE_SUBS, ...ADS_SUBS, ...DESIGN_SUBS];
+export const SUB_BY_SLUG: Record<string, Sub> = Object.fromEntries(SUBSERVICES.map((s) => [s.slug, s]));
+export { subMeta, subStory } from "./build";
