@@ -41,6 +41,14 @@ export const OVERRIDES: Overrides = {
     },
   },
   "services/online-store": {
+    _root: {
+      title: { uk: "Розробка інтернет-магазину під ключ — Shopify і WooCommerce", en: "Turnkey Online Store Development — Shopify & WooCommerce" },
+      meta_title: { uk: "Інтернет-магазин під ключ: розробка на Shopify і WooCommerce | Webrarium", en: "Turnkey Online Store Development on Shopify & WooCommerce | Webrarium" },
+      meta_description: {
+        uk: "Створюємо інтернет-магазини під ключ на Shopify і WooCommerce: дизайн, каталог, онлайн-оплата, Нова пошта, SEO й аналітика. Запуск за 4–8 тижнів.",
+        en: "We build turnkey online stores on Shopify and WooCommerce: design, catalogue, online payments, shipping, SEO and analytics. Launch in 4–8 weeks.",
+      },
+    },
     service_details: { title: { uk: "Що входить у розробку магазину", en: "What online store development includes" } },
     service_need: { title: { uk: "Що дає власний інтернет-магазин", en: "What your own online store gives you" } },
     service_need_card: {

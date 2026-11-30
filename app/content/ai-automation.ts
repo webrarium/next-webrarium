@@ -33,20 +33,20 @@ const id = (p: string) => `ai-${p}-${++uid}`;
 
 const C = {
   title: {
-    uk: "AI-автоматизація для бізнесу — AI-агенти, чат-боти та інтеграції",
-    en: "AI Automation for Business — AI Agents, Chatbots & Integrations",
+    uk: "Розробка чат-ботів і AI-автоматизація для бізнесу",
+    en: "Chatbot Development & AI Automation for Business",
   },
   subtitle: {
     uk: "AI-агенти й чат-боти на Claude, ChatGPT і Gemini для автоматизації бізнесу: підключаємо до вашої CRM, магазину та месенджерів. Починаємо з одного процесу, який забирає найбільше часу.",
     en: "AI agents and chatbots on Claude, ChatGPT and Gemini for business automation, wired into your CRM, store and messengers. We start with the one process that eats the most time.",
   },
   metaTitle: {
-    uk: "AI-автоматизація для бізнесу: AI-агенти та чат-боти | Webrarium",
-    en: "AI Automation for Business & E-commerce: AI Agents | Webrarium",
+    uk: "Розробка чат-ботів і AI-агентів для бізнесу | Webrarium",
+    en: "Chatbot & AI Agent Development for Business | Webrarium",
   },
   metaDescription: {
-    uk: "Впровадження ШІ в бізнес: AI-агенти й чат-боти для Telegram та Instagram, автоматизація бізнес-процесів за допомогою ШІ. Аудит, пілот, інтеграція з CRM.",
-    en: "AI automation for small business and e-commerce: AI agents, chatbots for Telegram and Instagram, email and document processing. Audit, pilot, CRM integration.",
+    uk: "Розробка чат-ботів для Telegram, Instagram і сайту та AI-агентів для бізнесу: відповідають клієнтам 24/7, приймають заявки й працюють з вашою CRM. Ціни, терміни, кейси.",
+    en: "Chatbot development for Telegram, Instagram and websites, plus AI agents for business: they answer customers 24/7, take requests and work with your CRM. Prices, timelines, cases.",
   },
   card: {
     uk: "AI-агенти й чат-боти на Claude та ChatGPT для Telegram, Instagram і Viber: відповідають клієнтам, розбирають заявки й документи, працюють з вашою CRM і магазином.",
