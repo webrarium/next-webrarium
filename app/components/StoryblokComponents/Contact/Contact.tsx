@@ -6,7 +6,6 @@ import { storyblokEditable } from "@storyblok/react/rsc";
 import styles from "./Contact.module.css";
 import Link from "next/link";
 import SocialLinks from "@/app/components/Social/SocialLinks";
-import { useParams } from "next/navigation";
 import { useState, useRef } from "react";
 import { sendGAEvent } from "@next/third-parties/google";
 
@@ -19,8 +18,6 @@ export type FormData = {
 };
 
 const Contact = ({ blok }: { blok: any }) => {
-  const params = useParams();
-  const en = params?.locale === "en";
   const [submitted, setSubmitted] = useState<string>();
   const [sending, setSending] = useState(false);
   const { register, handleSubmit, reset } = useForm<FormData>();
@@ -158,10 +155,7 @@ const Contact = ({ blok }: { blok: any }) => {
               </Link>
             </div>
             <div className={styles.form_right_div}>
-              <div>{en ? "Follow us" : "Ми в соцмережах"}</div>
-              <div style={{ paddingTop: 12 }}>
-                <SocialLinks size="lg" />
-              </div>
+              <SocialLinks size="lg" />
             </div>
           </div>
         </div>
