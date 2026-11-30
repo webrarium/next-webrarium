@@ -1,5 +1,6 @@
 import StoryblokStory from "@storyblok/react/story";
 import { AI_FAQ, AI_SLUG, aiRelatedProjectSlugs, aiServiceMeta, aiServiceStory } from "@/app/content/ai-automation";
+import { TG_FAQ, TG_SLUG, tgRelatedProjectSlugs, tgServiceMeta, tgServiceStory } from "@/app/content/telegram-bots";
 import { notFound } from "next/navigation";
 import GlobalContacts from "@/app/components/GlobalContacts";
 import { applyOverrides } from "@/app/content/overrides";
@@ -41,6 +42,17 @@ export const revalidate = 600;
 
 export async function generateMetadata({ params }: any) {
   const locale = params.locale || "uk";
+  if (params.slug === TG_SLUG) {
+    const m = tgServiceMeta(locale);
+    const ogImage = defaultOgImage(locale);
+    return {
+      title: m.title,
+      description: m.description,
+      openGraph: { title: m.title, description: m.description, images: ogImage, siteName: "Webrarium", type: "website", ...ogLocale(locale) },
+      twitter: { card: "summary_large_image", title: m.title, description: m.description, images: ogImage },
+      alternates: alternates(`/services/${TG_SLUG}`, locale),
+    } as Metadata;
+  }
   if (params.slug === AI_SLUG) {
     const m = aiServiceMeta(locale);
     const ogImage = defaultOgImage(locale);
@@ -113,6 +125,8 @@ export async function generateStaticParams() {
     ...slugsEn,
     { slug: AI_SLUG, locale: "uk" },
     { slug: AI_SLUG, locale: "en" },
+    { slug: TG_SLUG, locale: "uk" },
+    { slug: TG_SLUG, locale: "en" },
   ];
   return statitParams;
 }
@@ -144,12 +158,12 @@ export default async function ServicePage({ params: { locale, slug } }: any) {
               ],
               locale
             ),
-            ...(slug === AI_SLUG
+            ...(slug === AI_SLUG || slug === TG_SLUG
               ? [
                   {
                     "@context": "https://schema.org",
                     "@type": "FAQPage",
-                    mainEntity: AI_FAQ.map((f) => ({
+                    mainEntity: (slug === TG_SLUG ? TG_FAQ : AI_FAQ).map((f) => ({
                       "@type": "Question",
                       name: locale === "en" ? f.q.en : f.q.uk,
                       acceptedAnswer: { "@type": "Answer", text: locale === "en" ? f.a.en : f.a.uk },
@@ -160,9 +174,9 @@ export default async function ServicePage({ params: { locale, slug } }: any) {
           ])}
         />
         <StoryblokStory story={data.story} />
-        {(slug === "ai-automation" || slug === "company-websites") && (
+        {(slug === "ai-automation" || slug === TG_SLUG || slug === "company-websites") && (
           <div className="container">
-            <CalcBanner locale={asLocale(locale) || "uk"} kind={slug === "ai-automation" ? "chatbot" : "site"} />
+            <CalcBanner locale={asLocale(locale) || "uk"} kind={slug === "company-websites" ? "site" : "chatbot"} />
           </div>
         )}
         <RelatedArticles locale={locale} slug={slug} />
@@ -175,16 +189,18 @@ export default async function ServicePage({ params: { locale, slug } }: any) {
   }
 }
 async function fetchData(locale: string, slug: string) {
-  if (slug === AI_SLUG) {
+  if (slug === AI_SLUG || slug === TG_SLUG) {
+    const related = slug === TG_SLUG ? tgRelatedProjectSlugs() : aiRelatedProjectSlugs();
     let projects: any[] = [];
     try {
       const r = await fetch(
-        `https://api.storyblok.com/v2/cdn/stories?version=published&token=${process.env.STORYBLOK_ACCESS_TOKEN}&language=${locale}&by_slugs=${aiRelatedProjectSlugs().join(",")}`,
+        `https://api.storyblok.com/v2/cdn/stories?version=published&token=${process.env.STORYBLOK_ACCESS_TOKEN}&language=${locale}&by_slugs=${related.join(",")}`,
         { next: { revalidate: 600 } }
       );
       if (r.ok) projects = (await r.json()).stories || [];
     } catch {}
-    return { data: { story: aiServiceStory(locale, projects) as any } };
+    const story = slug === TG_SLUG ? tgServiceStory(locale, projects) : aiServiceStory(locale, projects);
+    return { data: { story: story as any } };
   }
   const res = await fetch(
     `https://api.storyblok.com/v2/cdn/stories/services/${slug}?version=published&token=${process.env.STORYBLOK_ACCESS_TOKEN}&language=${locale}&resolve_relations=services_grid.services_list,projects_grid.projects_list`,
@@ -199,7 +215,7 @@ async function fetchData(locale: string, slug: string) {
 /** Blog articles of the category that leads to this service. */
 function RelatedArticles({ locale, slug }: { locale: string; slug: string }) {
   const l = asLocale(locale) || "uk";
-  const cat = getCategories(l).find((c) => c.service.path.endsWith(`/services/${slug}`));
+  const cat = getCategories(l).find((c) => c.service.path.endsWith(`/services/${slug === TG_SLUG ? AI_SLUG : slug}`));
   if (!cat) return null;
   const articles = getArticles(l).filter((a) => a.category === cat.slug).slice(0, 3);
   if (!articles.length) return null;
