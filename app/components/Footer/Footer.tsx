@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SocialLinks from "@/app/components/Social/SocialLinks";
 import styles from "./Footer.module.css";
 import PupaIcon from "../PupaIcon/PupaIcon";
 
@@ -43,6 +44,9 @@ export default async function Footer({ locale }: { locale: string }) {
             </li>
           </ul>
         </nav>
+        <div className={styles.f_social}>
+          <SocialLinks />
+        </div>
         <p className={styles.copyright}>
           <small>
             &copy;{year} Webrarium.
