@@ -7,6 +7,7 @@ import ArticleCard from "@/app/components/Blog/ArticleCard";
 import blogStyles from "@/app/components/Blog/Blog.module.css";
 import { asLocale, blogPath, getArticles, getCategories } from "@/app/lib/blog";
 import Link from "next/link";
+import CalcBanner from "@/app/components/Blog/CalcBanner";
 import { Metadata } from "next";
 import {
   LABELS,
@@ -159,6 +160,11 @@ export default async function ServicePage({ params: { locale, slug } }: any) {
           ])}
         />
         <StoryblokStory story={data.story} />
+        {(slug === "ai-automation" || slug === "company-websites") && (
+          <div className="container">
+            <CalcBanner locale={asLocale(locale) || "uk"} kind={slug === "ai-automation" ? "chatbot" : "site"} />
+          </div>
+        )}
         <RelatedArticles locale={locale} slug={slug} />
         <GlobalContacts locale={locale} />
       </>
