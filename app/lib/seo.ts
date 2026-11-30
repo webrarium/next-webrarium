@@ -42,6 +42,13 @@ export function defaultOgImage(locale: string) {
 
 export const ORG_ID = `${BASEURL}/#organization`;
 
+/** Official social profiles (also used for schema.org sameAs). */
+export const SOCIAL_URLS = [
+  "https://www.instagram.com/webrarium/",
+  "https://www.facebook.com/webrarium",
+  "https://www.threads.com/@webrarium",
+];
+
 export function organizationLd(locale: string) {
   const en = locale === "en";
   return {
@@ -59,6 +66,7 @@ export function organizationLd(locale: string) {
     telephone: "+380674614067",
     address: { "@type": "PostalAddress", addressCountry: "UA" },
     areaServed: ["UA", "Worldwide"],
+    sameAs: SOCIAL_URLS,
     contactPoint: {
       "@type": "ContactPoint",
       telephone: "+380674614067",
@@ -91,6 +99,7 @@ export function serviceLd(opts: { name: string; description?: string; path: stri
     url: pageUrl(opts.path, opts.locale),
     provider: { "@id": ORG_ID },
     areaServed: ["UA", "Worldwide"],
+    sameAs: SOCIAL_URLS,
   };
 }
 
