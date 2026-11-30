@@ -1,65 +1,65 @@
-
-import { applyOverrides } from "@/app/content/overrides";
-import { alternates, ogLocale } from "@/app/lib/seo";
-import StoryblokStory from "@storyblok/react/story";
+import { alternates, defaultOgImage, ldJson, ogLocale, breadcrumbLd, LABELS } from "@/app/lib/seo";
 import type { Metadata } from "next";
+import ServicesCatalog from "@/app/components/Services/ServicesCatalog";
+import GlobalContacts from "@/app/components/GlobalContacts";
+import { SERVICES_CATALOG, SERVICES_PAGE } from "@/app/content/services-catalog";
+import { SERVICE_CARDS } from "@/app/content/service-cards";
 
 export const revalidate = 600;
 
-function mergeRels(story: any, rels: any[]) {
-  if (!rels?.length) return story;
-  const relMap: Record<string, any> = {};
-  rels.forEach((rel: any) => { relMap[rel.uuid] = rel; });
-  function resolve(val: any): any {
-    if (typeof val === "string" && relMap[val]) return relMap[val];
-    if (Array.isArray(val)) return val.map(resolve);
-    if (val && typeof val === "object") {
-      const out: any = {};
-      for (const k of Object.keys(val)) out[k] = resolve(val[k]);
-      return out;
-    }
-    return val;
-  }
-  return { ...story, content: resolve(story.content) };
-}
+const SITE = "https://webrarium.com";
 
-export async function generateMetadata({ params: { locale } }: any) {
-  const pageSlug = "services";
-  const rawSeoData = await fetch(
-    `https://api.storyblok.com/v2/cdn/stories/${pageSlug}?version=published&token=${process.env.STORYBLOK_ACCESS_TOKEN}&language=${locale}`,
-    { next: { revalidate: 600 } }
-  );
-  const seoData = await rawSeoData.json();
-
-  const Metadata: Metadata = {
-    title:
-      seoData.story?.content?.title ||
-      (locale === "en" ? "Webrarium | We create digital solutions" : "Webrarium | Створюємо цифрові рішення"),
-    description:
-      seoData.story?.content?.description ||
-      (locale === "en"
-        ? "Website development, chatbot development, marketing automation, product design, digital advertising."
-        : "Створення сайтів, розробка чат-ботів, автоматизація маркетингу, продуктовий дизайн, цифрова реклама"),
-    openGraph: {
-      ...ogLocale(locale),
-      images: seoData.story?.content?.og_image?.filename || (locale === "en" ? "/OpenGraph_Eng.jpg" : "/OpenGraph_UA.jpg"),
-    },
+export async function generateMetadata({ params: { locale } }: any): Promise<Metadata> {
+  const en = locale === "en";
+  const title = en ? SERVICES_PAGE.metaTitle.en : SERVICES_PAGE.metaTitle.uk;
+  const description = en ? SERVICES_PAGE.metaDescription.en : SERVICES_PAGE.metaDescription.uk;
+  const images = defaultOgImage(locale);
+  return {
+    title,
+    description,
+    openGraph: { title, description, images, siteName: "Webrarium", type: "website", ...ogLocale(locale) },
+    twitter: { card: "summary_large_image", title, description, images },
     alternates: alternates("/services", locale),
   };
-  return Metadata;
 }
 
-export default async function Services({ params: { locale } }: any) {
-  const { data } = await fetchData(locale);
-  return <StoryblokStory story={data.story} />;
-}
-
-async function fetchData(locale: string) {
-  const res = await fetch(
-    `https://api.storyblok.com/v2/cdn/stories/services?version=published&token=${process.env.STORYBLOK_ACCESS_TOKEN}&language=${locale}&resolve_relations=services_grid.services_list`,
-    { next: { revalidate: 600 } }
+export default function Services({ params: { locale } }: any) {
+  const en = locale === "en";
+  const pre = en ? "/en" : "";
+  const L = LABELS[en ? "en" : "uk"];
+  const catalog = {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    name: en ? "Webrarium services" : "Послуги Webrarium",
+    url: `${SITE}${pre}/services`,
+    itemListElement: SERVICES_CATALOG.map((g) => ({
+      "@type": "OfferCatalog",
+      name: en ? SERVICE_CARDS[g.slug].title.en : SERVICE_CARDS[g.slug].title.uk,
+      url: `${SITE}${pre}/services/${g.slug}`,
+      itemListElement: g.items.map((it) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: en ? it.name.en : it.name.uk,
+          url: `${SITE}${pre}${it.href || `/services/${g.slug}`}`,
+          provider: { "@type": "Organization", name: "Webrarium", url: SITE },
+        },
+      })),
+    })),
+  };
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={ldJson([
+          catalog,
+          breadcrumbLd([{ name: L.home, path: "/" }, { name: L.services, path: "/services" }], locale),
+        ])}
+      />
+      <main>
+        <ServicesCatalog locale={locale} />
+        <GlobalContacts locale={locale} />
+      </main>
+    </>
   );
-  const json = await res.json();
-  const story = applyOverrides(mergeRels(json.story, json.rels), locale);
-  return { data: { story } };
 }
