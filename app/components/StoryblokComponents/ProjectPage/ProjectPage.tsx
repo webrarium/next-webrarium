@@ -26,7 +26,19 @@ export default function ProjectPage({ blok }: { blok: any }) {
   const en = locale === "en";
   const { tools } = projectMeta(slug, locale);
   // CTA goes right before the FAQ; without one, before the "other projects" grid, else at the end
-  const blocks: any[] = (blok.blocks || []).filter((b: any) => !extra?.hide?.includes(b.component));
+  let blocks: any[] = (blok.blocks || []).filter((b: any) => !extra?.hide?.includes(b.component));
+  // case-specific sections kept in code
+  for (const { after, blocks: add } of extra?.inject?.(en ? "en" : "uk") || []) {
+    const at = blocks.findIndex((b) => b.component === after);
+    blocks = at < 0 ? [...blocks, ...add] : [...blocks.slice(0, at + 1), ...add, ...blocks.slice(at + 1)];
+  }
+  if (extra?.faqExtra?.length) {
+    blocks = blocks.map((b) =>
+      b.component === "service_faq"
+        ? { ...b, items: [...(b.items || []), ...extra.faqExtra!.map((f, i) => ({ _uid: `faqx-${i}`, component: "faq_item", question: en ? f.q.en : f.q.uk, answer: en ? f.a.en : f.a.uk }))] }
+        : b
+    );
+  }
   let ctaAt = blocks.findIndex((b) => b.component === "service_faq");
   if (ctaAt < 0) ctaAt = blocks.findIndex((b) => b.component === "projects_grid");
   if (ctaAt < 0) ctaAt = blocks.length;

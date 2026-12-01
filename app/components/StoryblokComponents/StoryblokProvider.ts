@@ -19,6 +19,7 @@ import Testimonials from "./Testimonials/Testimonials";
 import TestimonialCard from "./Testimonials/TestimonialCard";
 import Contact from "./Contact/Contact";
 import PrivacyPolicy from "./PrivacyPolicy/PrivacyPolicy";
+import CaseGallery from "./ProjectPage/CaseGallery";
 import ProjectPage from "./ProjectPage/ProjectPage";
 import ProjectsGrid from "./Projects/ProjectsGrid";
 import ServicePage from "./ServicePage/ServicePage";
@@ -62,6 +63,7 @@ const components = {
 	// the Storyblok block is named "privacy-policy" (hyphen) in the privacy-policy and data-deletion stories
 	"privacy-policy": PrivacyPolicy,
 	project: ProjectPage,
+	case_gallery: CaseGallery,
 	projects_grid: ProjectsGrid,
 	project_headline: ProjectHeadline,
 	project_challenge_and_instruments: ProjectChallengeInstruments,
