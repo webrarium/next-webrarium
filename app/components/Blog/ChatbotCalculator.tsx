@@ -68,7 +68,7 @@ const T = {
     h2: "2. What it will save",
     minutes: "Manager minutes per request",
     share: "Share of requests the bot closes on its own, %",
-    hour: "Manager cost per hour, UAH",
+    hour: "Manager cost per hour, $",
     rate: "USD exchange rate, UAH",
     rateNote: "official NBU rate",
     chosen: "Model for the payback calculation",
@@ -77,7 +77,7 @@ const T = {
     ai: "AI usage",
     net: "Net benefit per month",
     h3: "3. When development pays off",
-    dev: "Development cost from the quote, UAH",
+    dev: "Development cost from the quote, $",
     devHint: "Enter the amount from the quote you received (ours or anyone else's). The calculator shows the payback period.",
     payback: "Payback",
     months: "mo.",
@@ -132,7 +132,7 @@ export default function ChatbotCalculator({ locale, usdRate }: { locale: L; usdR
   const [caching, setCaching] = useState(true);
   const [minutes, setMinutes] = useState(3);
   const [share, setShare] = useState(60);
-  const [hour, setHour] = useState(200);
+  const [hour, setHour] = useState(locale === "en" ? 10 : 200);
   const [rate, setRate] = useState(usdRate ? Math.round(usdRate * 100) / 100 : 42);
   const [modelId, setModelId] = useState("haiku-5.5");
   const [dev, setDev] = useState(0);
@@ -153,10 +153,13 @@ export default function ChatbotCalculator({ locale, usdRate }: { locale: L; usdR
 
   const hoursSaved = (dialogs * (share / 100) * minutes) / 60;
   const savedUah = hoursSaved * hour;
-  const aiUah = chosen.cost * rate;
+  const en = locale === "en";
+  // English version works in dollars end to end; Ukrainian converts the USD API price at the NBU rate
+  const fx = en ? 1 : rate;
+  const aiUah = chosen.cost * fx;
   const netUah = savedUah - aiUah;
   const payback = dev > 0 ? (netUah > 0 ? dev / netUah : Infinity) : null;
-  const uah = (v: number) => (locale === "en" ? `UAH ${Math.round(v).toLocaleString("en-US")}` : `${Math.round(v).toLocaleString("uk-UA")} грн`);
+  const uah = (v: number) => (en ? `${v < 0 ? "−" : ""}$${Math.round(Math.abs(v)).toLocaleString("en-US")}` : `${Math.round(v).toLocaleString("uk-UA")} грн`);
   const inTotal = tok.fixedIn + tok.historyIn;
 
   return (
@@ -202,7 +205,7 @@ export default function ChatbotCalculator({ locale, usdRate }: { locale: L; usdR
                   <div className={styles.bar_wrp}>
                     <span className={styles.bar} style={{ width: `${Math.max(2, (cost / maxCost) * 100)}%` }} />
                     <b>{usd(cost)}</b>
-                    <small>≈ {uah(cost * rate)}</small>
+                    {!en && <small>≈ {uah(cost * rate)}</small>}
                   </div>
                 </td>
                 <td className={styles.hide_sm}>{usd(cost / Math.max(1, dialogs))}</td>
@@ -221,12 +224,14 @@ export default function ChatbotCalculator({ locale, usdRate }: { locale: L; usdR
           <Num label={t.minutes} value={minutes} set={setMinutes} step={0.5} />
           <Num label={t.share} value={share} set={(v) => setShare(Math.min(100, v))} max={100} step={5} />
           <Num label={t.hour} value={hour} set={setHour} step={10} />
-          <label className={styles.field}>
-            <span>
-              {t.rate} {usdRate ? <small>({t.rateNote})</small> : null}
-            </span>
-            <input type="number" inputMode="decimal" value={rate} step={0.1} onChange={(e) => setRate(Number(e.target.value) || 0)} />
-          </label>
+          {!en && (
+            <label className={styles.field}>
+              <span>
+                {t.rate} {usdRate ? <small>({t.rateNote})</small> : null}
+              </span>
+              <input type="number" inputMode="decimal" value={rate} step={0.1} onChange={(e) => setRate(Number(e.target.value) || 0)} />
+            </label>
+          )}
         </div>
         <label className={styles.field}>
           <span>{t.chosen}</span>
@@ -261,7 +266,7 @@ export default function ChatbotCalculator({ locale, usdRate }: { locale: L; usdR
 
       <section className={styles.block}>
         <h3>{t.h3}</h3>
-        <Num label={t.dev} value={dev} set={setDev} step={1000} />
+        <Num label={t.dev} value={dev} set={setDev} step={en ? 500 : 1000} />
         <p className={styles.hint}>{t.devHint}</p>
         {payback !== null && (
           <div className={styles.results}>

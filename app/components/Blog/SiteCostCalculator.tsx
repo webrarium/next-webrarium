@@ -49,8 +49,8 @@ const T = {
     apps: "Paid apps, plugins, services per month, $",
     domain: "Domain per year, $",
     support: "Support hours per month",
-    rate: "Support cost per hour, UAH",
-    sales: "Sales through the site per month, UAH",
+    rate: "Support cost per hour, $",
+    sales: "Sales through the site per month, $",
     salesHint: "for Shopify's card processing fee",
     year: "Total per year",
     perMonth: "on average per month",
@@ -62,9 +62,9 @@ const T = {
     visitors: "Visitors per month",
     conv: "Visit-to-lead conversion, %",
     close: "Leads that become customers, %",
-    check: "Average order, UAH",
+    check: "Average order, $",
     margin: "Margin, %",
-    dev: "Development cost from the quote, UAH",
+    dev: "Development cost from the quote, $",
     devHint: "Enter the amount from the quote you received (ours or anyone else's).",
     leads: "Leads per month",
     cpl: "Cost per lead",
@@ -96,21 +96,24 @@ export default function SiteCostCalculator({ locale, usdRate }: { locale: L; usd
   const [apps, setApps] = useState(0);
   const [domain, setDomain] = useState(15);
   const [supportH, setSupportH] = useState(2);
-  const [supportRate, setSupportRate] = useState(800);
+  const en = locale === "en";
+  const [supportRate, setSupportRate] = useState(en ? 25 : 800);
   const [sales, setSales] = useState(0);
   const [rate, setRate] = useState(usdRate ? Math.round(usdRate * 100) / 100 : 42);
   const [visitors, setVisitors] = useState(3000);
   const [conv, setConv] = useState(2);
   const [close, setClose] = useState(20);
-  const [check, setCheck] = useState(5000);
+  const [check, setCheck] = useState(en ? 120 : 5000);
   const [margin, setMargin] = useState(30);
   const [dev, setDev] = useState(0);
 
   const p = PLATFORMS.find((x) => x.id === pid)!;
   const subMonthUsd = p.yearly === null ? 0 : billing === 0 ? p.yearly : p.monthly!;
-  const subYear = subMonthUsd * 12 * rate;
+  // English version works in dollars end to end
+  const fx = en ? 1 : rate;
+  const subYear = subMonthUsd * 12 * fx;
   const feesYear = p.feePct ? sales * 12 * (p.feePct / 100) : 0;
-  const otherYear = (hosting * 12 + apps * 12 + domain) * rate;
+  const otherYear = (hosting * 12 + apps * 12 + domain) * fx;
   const supYear = supportH * supportRate * 12;
   const total = subYear + feesYear + otherYear + supYear;
 
@@ -120,7 +123,7 @@ export default function SiteCostCalculator({ locale, usdRate }: { locale: L; usd
   const profit = gross - total / 12;
   const cpl = leads > 0 ? total / 12 / leads : 0;
   const payback = dev > 0 ? (profit > 0 ? dev / profit : Infinity) : null;
-  const uah = (v: number) => (locale === "en" ? `UAH ${Math.round(v).toLocaleString("en-US")}` : `${Math.round(v).toLocaleString("uk-UA")} грн`);
+  const uah = (v: number) => (en ? `${v < 0 ? "−" : ""}$${Math.round(Math.abs(v)).toLocaleString("en-US")}` : `${Math.round(v).toLocaleString("uk-UA")} грн`);
 
   return (
     <div className={styles.calc}>
@@ -154,10 +157,10 @@ export default function SiteCostCalculator({ locale, usdRate }: { locale: L; usd
           )}
           <Num label={t.apps} value={apps} set={setApps} />
           <Num label={t.domain} value={domain} set={setDomain} />
-          {p.feePct ? <Num label={t.sales} value={sales} set={setSales} step={10000} hint={t.salesHint} /> : null}
+          {p.feePct ? <Num label={t.sales} value={sales} set={setSales} step={en ? 500 : 10000} hint={t.salesHint} /> : null}
           <Num label={t.support} value={supportH} set={setSupportH} step={0.5} />
-          <Num label={t.rate} value={supportRate} set={setSupportRate} step={50} />
-          <Num label={t.usdRate} value={rate} set={setRate} step={0.1} />
+          <Num label={t.rate} value={supportRate} set={setSupportRate} step={en ? 5 : 50} />
+          {!en && <Num label={t.usdRate} value={rate} set={setRate} step={0.1} />}
         </div>
         <div className={styles.results}>
           <div>
@@ -194,9 +197,9 @@ export default function SiteCostCalculator({ locale, usdRate }: { locale: L; usd
           <Num label={t.visitors} value={visitors} set={setVisitors} step={100} />
           <Num label={t.conv} value={conv} set={setConv} step={0.5} />
           <Num label={t.close} value={close} set={setClose} step={5} />
-          <Num label={t.check} value={check} set={setCheck} step={100} />
+          <Num label={t.check} value={check} set={setCheck} step={en ? 10 : 100} />
           <Num label={t.margin} value={margin} set={setMargin} step={5} />
-          <Num label={t.dev} value={dev} set={setDev} step={1000} />
+          <Num label={t.dev} value={dev} set={setDev} step={en ? 500 : 1000} />
         </div>
         <p className={styles.hint}>{t.devHint}</p>
         <div className={styles.results}>
