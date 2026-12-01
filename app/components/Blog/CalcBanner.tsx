@@ -11,7 +11,7 @@ const COPY = {
       uk: "Введіть кількість діалогів і побачите щомісячну оплату AI для кожної моделі, звільнені години менеджерів і термін окупності.",
       en: "Enter your number of conversations and see the monthly AI bill for every model, the manager hours saved and the payback period.",
     },
-    facts: (en: boolean) => [en ? `${MODELS.length} Claude, GPT and Gemini models` : "Claude, GPT і Gemini", en ? "official list prices" : "офіційні прайси", en ? "NBU exchange rate" : "курс НБУ"],
+    facts: (en: boolean) => [en ? `${MODELS.length} Claude, GPT and Gemini models` : "Claude, GPT і Gemini", en ? "official list prices" : "офіційні прайси", en ? "results in USD" : "курс НБУ"],
   },
   site: {
     slug: "kalkuliator-vartosti-saitu",

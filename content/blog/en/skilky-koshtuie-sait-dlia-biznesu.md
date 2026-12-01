@@ -155,7 +155,7 @@ These answers cut the brief from several meetings to one and make the estimate m
 
 A business website is a sales tool, so treat it as an investment. The key number is the **cost per lead**: everything you spend on the site and ads in a month, divided by the number of leads.
 
-A hypothetical example. The site gets 3,000 visitors a month and 2% leave a request, so that's 60 leads. One in five becomes a customer, which makes 12 sales. With an average order of UAH 5,000 and a 30% margin, the site brings UAH 18,000 of profit a month. Knowing that figure and the development cost, it's easy to see how many months the site takes to pay off. Plug in your numbers in the [calculator](/en/blog/kalkuliator-vartosti-saitu).
+A hypothetical example. The site gets 3,000 visitors a month and 2% leave a request, so that's 60 leads. One in five becomes a customer, which makes 12 sales. With an average order of $120 and a 30% margin, the site brings about $430 of profit a month. Knowing that figure and the development cost, it's easy to see how many months the site takes to pay off. Plug in your numbers in the [calculator](/en/blog/kalkuliator-vartosti-saitu).
 
 To count rather than guess, set up **lead tracking** before you launch ads. We explained how in our article on [lead tracking in GA4](/en/blog/vidstezhennia-zaiavok-ga4).
 

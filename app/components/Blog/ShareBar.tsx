@@ -71,7 +71,7 @@ export default function ShareBar({ slug, locale, title, compact = false }: { slu
             <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />
           </svg>
         </button>
-        {views !== null && (
+        {compact && views !== null && (
           <span className={compact ? styles.views_inline : styles.views} title={`${views} ${t.views}`}>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
