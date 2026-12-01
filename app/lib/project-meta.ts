@@ -18,7 +18,7 @@ const META: Record<string, { cats: Cat[]; tools: string[] }> = {
   "146-registrations-from-the-advertising-campaign-for-the-ucu-business-school": { cats: [C.ads], tools: ["googleads"] },
   "creating-a-personal-online-store-for-an-artist": { cats: [C.store], tools: ["shopify"] },
   "website-development-for-a-nonprofit-organization": { cats: [C.site, C.design], tools: [] },
-  "development-of-an-online-store-for-a-jewelry-brand": { cats: [C.store, C.seo], tools: ["shopify"] },
+  "development-of-an-online-store-for-a-jewelry-brand": { cats: [C.store, C.seo, C.automation], tools: ["shopify", "novaposhta", "monobank", "googleanalytics", "googleads"] },
   "creation-of-3d-motion-animation-for-a-jewelry-brand": { cats: [C.motion], tools: [] },
   "website-development-for-the-100-life-clinic-network": { cats: [C.site, C.ads, C.seo], tools: ["webflow", "googleads"] },
   "ebay-product-monitoring-system-with-telegram-alerts-and-interactive-dashboard": { cats: [C.automation], tools: ["telegram"] },

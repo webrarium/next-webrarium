@@ -1,3 +1,4 @@
+import { tmInject, TM_FAQ_EXTRA } from "./cases/tobimozhna";
 // Structured "challenges & tools" for each case. Shown instead of the free-text Storyblok block.
 type Pair = { uk: string; en: string };
 export type CaseChallenge = { title: Pair; text: Pair };
@@ -9,6 +10,10 @@ export type CaseExtras = {
   cover?: { src: string; w: number; h: number; alt: Pair };
   /** Storyblok blocks (by component name) to hide on this case */
   hide?: string[];
+  /** extra blocks inserted after the first block of the given component */
+  inject?: (locale: "uk" | "en") => { after: string; blocks: any[] }[];
+  /** extra FAQ items appended to the case FAQ (also used for FAQPage schema) */
+  faqExtra?: { q: Pair; a: Pair }[];
 }
 
 const c = (ukT: string, ukD: string, enT: string, enD: string): CaseChallenge => ({
@@ -52,6 +57,14 @@ export const CASES: Record<string, CaseExtras> = {
     tools: [],
   },
   "development-of-an-online-store-for-a-jewelry-brand": {
+    cover: {
+      src: "/cases/tobimozhna/cover.webp",
+      w: 1476,
+      h: 730,
+      alt: { uk: "Прикраси Тобі Можна: каблучки, сережки й підвіска на градієнтному фоні", en: "Tobi Mozhna jewellery: rings, earrings and a pendant on a gradient background" },
+    },
+    inject: tmInject,
+    faqExtra: TM_FAQ_EXTRA,
     challenges: [
       c("Презентація прикрас", "Магазин мав підкреслювати красу й майстерність кожного виробу.",
         "Showcasing the jewellery", "The store had to highlight the beauty and craftsmanship of every piece."),

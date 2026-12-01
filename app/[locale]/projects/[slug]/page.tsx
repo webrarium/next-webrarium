@@ -1,7 +1,10 @@
 import { applyOverrides } from "@/app/content/overrides";
 import { stripEmojiDeep } from "@/app/lib/strip-emoji";
 import GlobalContacts from "@/app/components/GlobalContacts";
-import { LABELS, alternates, breadcrumbLd, defaultOgImage, ldJson, localized, ogLocale } from "@/app/lib/seo";
+import { LABELS, alternates, breadcrumbLd, defaultOgImage, ldJson, localized, ogLocale, pageUrl } from "@/app/lib/seo";
+import { BASEURL } from "@/app/lib/constances";
+import { CASES } from "@/app/content/project-cases";
+import { projectMeta } from "@/app/lib/project-meta";
 import StoryblokStory from "@storyblok/react/story";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -34,7 +37,9 @@ export async function generateMetadata({ params }: any) {
   }
   const project = stripEmojiDeep(applyOverrides(await projectData.json().then((j: any) => j.story), locale));
   const content = project.content;
-  const coverImage = content.cover?.filename || defaultOgImage(locale);
+  const caseCover = CASES[params.slug]?.cover?.src;
+  // social networks don't render SVG previews
+  const coverImage = (caseCover && !caseCover.endsWith(".svg") ? caseCover : null) || content.cover?.filename || defaultOgImage(locale);
   const title =
     localized(content.meta_title, locale) ||
     (localized(content.title, locale) ?? content.title) + " | Webrarium";
@@ -98,7 +103,7 @@ export default async function ProjectPage({ params: { locale, slug } }: any) {
       <>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={ldJson(
+          dangerouslySetInnerHTML={ldJson([
             breadcrumbLd(
               [
                 { name: L.home, path: "/" },
@@ -106,8 +111,9 @@ export default async function ProjectPage({ params: { locale, slug } }: any) {
                 { name: data.story.content.title, path: `/projects/${slug}` },
               ],
               locale
-            )
-          )}
+            ),
+            ...caseLd(data.story, slug, locale),
+          ])}
         />
         <StoryblokStory story={data.story} />
         <GlobalContacts locale={locale} />
@@ -129,4 +135,48 @@ async function fetchData(locale: string, slug: string) {
   const json = await res.json();
   const story = stripEmojiDeep(applyOverrides(mergeRels(json.story, json.rels), locale));
   return { data: { story } };
+}
+
+/** Article + FAQPage structured data for a case study. */
+function caseLd(story: any, slug: string, locale: string) {
+  const c = story.content || {};
+  const en = locale === "en";
+  const extra = CASES[slug];
+  const url = pageUrl(`/projects/${slug}`, locale);
+  const abs = (src?: string) => (!src ? undefined : src.startsWith("http") ? src : `${BASEURL}${src}`);
+  const image = abs(extra?.cover?.src || c.cover?.filename);
+  const org = { "@type": "Organization", name: "Webrarium", url: BASEURL, logo: `${BASEURL}/favicon.ico` };
+  const { cats, tools } = projectMeta(slug, locale);
+  const out: any[] = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: c.title,
+      description: localized(c.meta_description, locale) || c.subtitle || c.description,
+      image: image ? [image] : undefined,
+      url,
+      mainEntityOfPage: { "@type": "WebPage", "@id": url },
+      inLanguage: en ? "en" : "uk",
+      datePublished: story.first_published_at || story.published_at || undefined,
+      dateModified: story.published_at || story.first_published_at || undefined,
+      author: org,
+      publisher: org,
+      articleSection: en ? "Case studies" : "Кейси",
+      keywords: [...cats.map((x) => x.name), ...tools.map((x) => x.name)].join(", ") || undefined,
+      isBasedOn: c.project_site_link?.url || c.project_site_link?.cached_url || undefined,
+    },
+  ];
+  const faqBlock = (c.blocks || []).find((b: any) => b.component === "service_faq");
+  const items = [
+    ...((faqBlock?.items || []) as any[]).map((i) => ({ q: i.question, a: i.answer })),
+    ...(extra?.faqExtra || []).map((f) => ({ q: en ? f.q.en : f.q.uk, a: en ? f.a.en : f.a.uk })),
+  ].filter((i) => i.q && i.a);
+  if (items.length) {
+    out.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })),
+    });
+  }
+  return out;
 }

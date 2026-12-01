@@ -102,6 +102,48 @@ export const OVERRIDES: Overrides = {
       ],
     },
   },
+  "projects/development-of-an-online-store-for-a-jewelry-brand": {
+    _root: {
+      title: {
+        uk: "Інтернет-магазин на Shopify для ювелірного бренду «Тобі Можна»",
+        en: "Shopify Online Store for the Tobi Mozhna Jewellery Brand",
+      },
+      subtitle: {
+        uk: "Український бренд срібних прикрас із позолотою потребував магазину, який передає його маніфест і зручно продає. Ми розробили інтернет-магазин на Shopify з каталогом за типами прикрас, двома мовами, автоматичними ТТН Нової пошти й оплатою через Monobank, а також налаштували SEO й аналітику.",
+        en: "A Ukrainian brand of silver and gold-plated jewellery needed a store that carries its manifesto and sells with ease. We built a Shopify store with a catalogue by jewellery type, two languages, automatic Nova Poshta shipments and Monobank payments, plus SEO and analytics.",
+      },
+      description: {
+        uk: "Кейс: інтернет-магазин ювелірних прикрас на Shopify для бренду Тобі Можна — тема під бренд, каталог, двомовність, Нова пошта й Monobank, SEO та GA4.",
+        en: "Case study: a Shopify jewellery store for the Tobi Mozhna brand — custom theme, catalogue, two languages, Nova Poshta and Monobank, SEO and GA4.",
+      },
+      meta_title: {
+        uk: "Інтернет-магазин прикрас на Shopify: кейс «Тобі Можна» | Webrarium",
+        en: "Shopify Jewellery Store Case Study: Tobi Mozhna | Webrarium",
+      },
+      meta_description: {
+        uk: "Як ми створили інтернет-магазин ювелірних прикрас на Shopify: тема під бренд, каталог за типами прикрас, покупка в 1 клік, Нова пошта й Monobank, SEO та аналітика.",
+        en: "How we built a Shopify jewellery store: brand theme, catalogue by jewellery type, one-click purchase, Nova Poshta and Monobank, SEO and analytics.",
+      },
+    },
+    project_headline: {
+      headline: { uk: "«Тобі Можна»: ювелірний бренд, що є маніфестом", en: "Tobi Mozhna: a jewellery brand that is a manifesto" },
+    },
+    project_challenge_and_instruments: {
+      challenge_title: { uk: "Виклики ювелірного e-commerce", en: "Jewellery e-commerce challenges" },
+    },
+    project_results: {
+      title: { uk: "Результати інтернет-магазину", en: "Online store results" },
+    },
+    project_realization: {
+      title: { uk: "Як ми розробляли магазин на Shopify", en: "How we built the Shopify store" },
+    },
+    testimonials: {
+      title: { uk: "Відгук засновника бренду", en: "Feedback from the brand's founder" },
+    },
+    service_faq: {
+      title: { uk: "Часті питання про ювелірний інтернет-магазин на Shopify", en: "FAQ: a Shopify jewellery store" },
+    },
+  },
   "projects/website-development-for-a-nonprofit-organization": {
     _root: {
       title: {
