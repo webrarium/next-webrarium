@@ -2,7 +2,7 @@ import styles from "./SocialLinks.module.css";
 
 export const SOCIALS = [
   { name: "Instagram", href: "https://www.instagram.com/webrarium/", icon: "instagram" },
-  { name: "Facebook", href: "https://www.facebook.com/webrarium", icon: "facebook" },
+  { name: "Facebook", href: "https://www.facebook.com/wewebrarium", icon: "facebook" },
   { name: "Threads", href: "https://www.threads.com/@webrarium", icon: "threads" },
   { name: "WhatsApp", href: "https://wa.me/380674614067", icon: "whatsapp" },
 ];
