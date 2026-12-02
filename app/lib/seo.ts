@@ -45,7 +45,7 @@ export const ORG_ID = `${BASEURL}/#organization`;
 /** Official social profiles (also used for schema.org sameAs). */
 export const SOCIAL_URLS = [
   "https://www.instagram.com/webrarium/",
-  "https://www.facebook.com/webrarium",
+  "https://www.facebook.com/wewebrarium",
   "https://www.threads.com/@webrarium",
 ];
 
