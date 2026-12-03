@@ -38,7 +38,7 @@ export async function generateMetadata({ params: { locale } }: HomeProps) {
   const Metadata: Metadata = {
     title: { absolute: m.title },
     description: m.description,
-    openGraph: { ...ogLocale(locale), type: "website", siteName: "Webrarium", title: m.title, description: m.description, images },
+    openGraph: { ...ogLocale(locale), type: "website", url: locale === "en" ? "/en" : "/", siteName: "Webrarium", title: m.title, description: m.description, images },
     twitter: { card: "summary_large_image", title: m.title, description: m.description, images },
     alternates: alternates("/", locale),
   };

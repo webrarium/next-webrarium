@@ -17,7 +17,7 @@ export async function generateMetadata({ params: { locale } }: any): Promise<Met
   return {
     title,
     description,
-    openGraph: { title, description, images, siteName: "Webrarium", type: "website", ...ogLocale(locale) },
+    openGraph: { url: en ? "/en/services" : "/services", title, description, images, siteName: "Webrarium", type: "website", ...ogLocale(locale) },
     twitter: { card: "summary_large_image", title, description, images },
     alternates: alternates("/services", locale),
   };
