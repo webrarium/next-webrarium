@@ -271,7 +271,7 @@ export const BLOG_T = {
     slogan: "Автоматизуйте нудне. Розвивайте решту!",
     categorySuffix: "блог Webrarium",
     ogLocale: "uk_UA",
-    ogImage: "/OpenGraph_UA.jpg",
+    ogImage: "/og/og-webrarium-uk.jpg",
   },
   en: {
     home: "Home",
@@ -298,7 +298,7 @@ export const BLOG_T = {
     slogan: "Automate the boring. Grow the rest!",
     categorySuffix: "Webrarium Blog",
     ogLocale: "en_US",
-    ogImage: "/OpenGraph_Eng.jpg",
+    ogImage: "/og/og-webrarium-en.jpg",
   },
 } as const;
 

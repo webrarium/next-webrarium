@@ -1,6 +1,6 @@
 import { applyOverrides } from "@/app/content/overrides";
 
-import { alternates, ogLocale } from "@/app/lib/seo";
+import { alternates, defaultOgImage, ogLocale } from "@/app/lib/seo";
 import StoryblokStory from "@storyblok/react/story";
 import type { Metadata } from "next";
 
@@ -42,7 +42,7 @@ export async function generateMetadata({ params: { locale } }: any) {
         : "Створення сайтів, розробка чат-ботів, автоматизація маркетингу, продуктовий дизайн, цифрова реклама"),
     openGraph: {
       ...ogLocale(locale),
-      images: seoData.story?.content?.og_image?.filename || (locale === "en" ? "/OpenGraph_Eng.jpg" : "/OpenGraph_UA.jpg"),
+      images: defaultOgImage(locale),
     },
     alternates: alternates("/projects", locale),
   };
