@@ -24,7 +24,7 @@ export function generateStaticParams() {
 }
 
 const M = "/cases/nic-medical";
-const ogImg = (locale: string) => (locale === "en" ? "/og/og-nic-medical-en.jpg" : "/og/og-nic-medical.jpg");
+const ogImg = (locale: string) => (locale === "en" ? "/og/og-nic-medical-en-v2.jpg" : "/og/og-nic-medical-v2.jpg");
 const text = (locale: string) => (locale === "en" ? EN : UK);
 
 export function generateMetadata({ params: { locale } }: { params: { locale: string } }): Metadata {
@@ -121,7 +121,7 @@ export default function NicMedicalCase({ params: { locale } }: { params: { local
               </div>
               <figure className={styles.frame}>
                 <div className={styles.frame_bar} aria-hidden="true"><i /><i /><i /><span>nic-medical.ua/wp-admin</span></div>
-                <video className={styles.project_cover} src={`${M}/crm.mp4`} poster={`${M}/crm-poster.jpg`} autoPlay muted loop playsInline preload="metadata" aria-label={T.heroVideo} />
+                <video className={styles.project_cover} src={`${M}/crm-demo.mp4`} poster={`${M}/crm-demo-poster.jpg`} autoPlay muted loop playsInline preload="metadata" aria-label={T.heroVideo} />
               </figure>
             </div>
           </div>
@@ -170,7 +170,7 @@ export default function NicMedicalCase({ params: { locale } }: { params: { local
           <div className="container">
             <h2>{T.crmH}</h2>
             <Paras items={T.crm} />
-            <Video src={`${M}/crm.mp4`} poster={`${M}/crm-poster.jpg`} caption={T.crmCaption} />
+            <Video src={`${M}/crm-demo.mp4`} poster={`${M}/crm-demo-poster.jpg`} caption={T.crmCaption} />
           </div>
         </section>
 
@@ -181,7 +181,7 @@ export default function NicMedicalCase({ params: { locale } }: { params: { local
                 <h2>{T.appH}</h2>
                 <Paras items={T.app} />
               </div>
-              <Video src={`${M}/doctor-app.mp4`} poster={`${M}/app-poster.jpg`} phone />
+              <Video src={`${M}/doctor-app-demo.mp4`} poster={`${M}/app-demo-poster.jpg`} phone />
             </div>
           </div>
         </section>
@@ -211,7 +211,7 @@ export default function NicMedicalCase({ params: { locale } }: { params: { local
           <div className="container">
             <h2>{T.analyticsH}</h2>
             <Paras items={T.analytics} />
-            <Shot src={`${M}/analytics.jpg`} w={1600} h={803} alt={T.analyticsAlt} />
+            <Shot src={`${M}/analytics-demo.jpg`} w={1600} h={800} alt={T.analyticsAlt} />
           </div>
         </section>
 

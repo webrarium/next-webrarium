@@ -34,7 +34,7 @@ export const UK = {
     "В адмінці сайту з'явився **календар записів** з окремою колонкою для кожного лікаря. Є вигляд за день, тиждень і місяць і фільтр за кабінетами. Реєстратор створює запис із дзвінка, змінює час і тривалість, переносить або скасовує візит, позначає, що пацієнт прийшов і оплатив. Пошук працює за телефоном, прізвищем чи email, а новий запис одразу підказує пацієнтів з бази.",
     "**Графік лікарів** налаштовується без розробника: тижневі години, шаблони графіка, відпустки й лікарняні, а клік на ім'я лікаря в календарі змінює графік лише на цей день. Послуги перетягуються в потрібному порядку, вмикаються й вимикаються, ціна й тривалість змінюються прямо в списку.",
   ],
-  crmCaption: "Календар реєстратури, картка запису, база пацієнтів і аналітика. Імена й контакти пацієнтів замінено вигаданими.",
+  crmCaption: "Календар реєстратури, картка запису, база пацієнтів і аналітика. Відео записане на демо-даних: лікарі, пацієнти й номери телефонів вигадані.",
   appH: "Застосунок для лікарів на телефоні",
   app: [
     "Кабінет лікар **встановлює на телефон з браузера**, без App Store і Google Play. Він бачить свої записи за день, тиждень чи місяць, змінює статуси й позначає оплату. Зателефонувати пацієнтові можна одним дотиком прямо з картки запису, а коли пацієнт телефонує сам, лікар за кілька секунд додає його на вільний час, обравши послуги з пошуком і категоріями на шкалі дня.",
@@ -107,7 +107,7 @@ export const EN: CaseText = {
     "The site's admin now has an **appointment calendar** with a column for each doctor, day, week and month views and a filter by room. Reception creates a booking from a phone call, changes the time and length, reschedules or cancels a visit, and marks that the patient arrived and paid. Search works by phone, surname or email, and a new booking suggests patients from the database.",
     "**Doctors' schedules** are managed without a developer: weekly hours, schedule templates, holidays and sick leave, and clicking a doctor's name in the calendar changes the hours for that day only. Services can be dragged into order, switched on and off, and their price and length edited right in the list.",
   ],
-  crmCaption: "Reception calendar, booking card, patient database and analytics. Patient names and contacts have been replaced with fictional ones.",
+  crmCaption: "Reception calendar, booking card, patient database and analytics. Recorded on demo data: doctors, patients and phone numbers are fictional.",
   appH: "A mobile app for doctors",
   app: [
     "Doctors **install the dashboard on their phone from the browser**, with no App Store or Google Play. They see their appointments by day, week or month, change statuses and mark payments. They can call a patient with one tap from the booking card, and when a patient calls, a doctor adds them to a free slot in seconds, picking services by search and category on a day timeline.",
