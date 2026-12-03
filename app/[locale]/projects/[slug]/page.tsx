@@ -49,6 +49,7 @@ export async function generateMetadata({ params }: any) {
     title,
     description,
     openGraph: {
+      url: `${locale === "en" ? "/en" : ""}/projects/${params.slug}`,
       title,
       description,
       images: coverImage,
