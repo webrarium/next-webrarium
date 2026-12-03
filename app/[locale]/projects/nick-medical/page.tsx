@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { breadcrumbLd, ldJson } from "@/app/lib/seo";
+import { BASEURL } from "@/app/lib/constances";
 import Image from "next/image";
 import Link from "next/link";
 import GlobalContacts from "@/app/components/GlobalContacts";
@@ -25,9 +27,22 @@ const SUBTITLE =
   "Власна система онлайн-запису на сайті клініки: розклад лікарів, кабінет реєстратури, застосунок для лікарів, база з 2 160 пацієнтів і сповіщення в Telegram.";
 const M = "/cases/nick-medical";
 
+const OG = { url: "/og/og-nick-medical.jpg", width: 1200, height: 630, alt: "Онлайн-запис і CRM для медичного центру Нік Медікал: календар записів" };
+
 export const metadata: Metadata = {
   title: `${TITLE} | Webrarium`,
   description: SUBTITLE,
+  alternates: { canonical: "/projects/nick-medical" },
+  openGraph: {
+    type: "article",
+    url: "/projects/nick-medical",
+    siteName: "Webrarium",
+    locale: "uk_UA",
+    title: `Кейс: ${TITLE}`,
+    description: SUBTITLE,
+    images: [OG],
+  },
+  twitter: { card: "summary_large_image", title: `Кейс: ${TITLE}`, description: SUBTITLE, images: [OG] },
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
 };
 
@@ -52,6 +67,26 @@ function Shot({ src, w, h, alt, caption, phone }: { src: string; w: number; h: n
 export default function NickMedicalCase({ params: { locale } }: { params: { locale: string } }) {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={ldJson([
+          breadcrumbLd([{ name: "Головна", path: "/" }, { name: "Проєкти", path: "/projects" }, { name: TITLE, path: "/projects/nick-medical" }], "uk"),
+          {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: TITLE,
+            description: SUBTITLE,
+            image: [`${BASEURL}${OG.url}`],
+            url: `${BASEURL}/projects/nick-medical`,
+            mainEntityOfPage: `${BASEURL}/projects/nick-medical`,
+            inLanguage: "uk",
+            articleSection: "Кейси",
+            keywords: "онлайн-запис, CRM для клініки, автоматизація, WordPress, Telegram",
+            author: { "@type": "Organization", name: "Webrarium", url: BASEURL },
+            publisher: { "@type": "Organization", name: "Webrarium", url: BASEURL, logo: `${BASEURL}/logo-512.png` },
+          },
+        ])}
+      />
       <main className={styles.project_page}>
         <section className={styles.project_hero_section}>
           <div className="container">
