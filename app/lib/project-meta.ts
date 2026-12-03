@@ -22,7 +22,7 @@ const META: Record<string, { cats: Cat[]; tools: string[] }> = {
   "creation-of-3d-motion-animation-for-a-jewelry-brand": { cats: [C.motion], tools: [] },
   "website-development-for-the-100-life-clinic-network": { cats: [C.site, C.ads, C.seo], tools: ["webflow", "googleads"] },
   "ebay-product-monitoring-system-with-telegram-alerts-and-interactive-dashboard": { cats: [C.automation], tools: ["telegram"] },
-  "nick-medical": { cats: [C.automation, C.crm], tools: ["wordpress", "telegram"] },
+  "nic-medical": { cats: [C.automation, C.crm], tools: ["wordpress", "telegram"] },
 };
 
 export function projectMeta(slug: string, locale: string) {

@@ -1,4 +1,4 @@
-/** Texts of the Nick Medical case in both languages. **text** is rendered bold. */
+/** Texts of the Nic Medical case in both languages. **text** is rendered bold. */
 export type CaseText = typeof UK;
 
 export const UK = {
@@ -75,18 +75,18 @@ export const UK = {
 };
 
 export const EN: CaseText = {
-  title: "Online Booking and CRM for the Nick Medical Clinic",
+  title: "Online Booking and CRM for the Nic Medical Clinic",
   subtitle:
     "A custom online booking system on the clinic's own website: doctors' schedules, a reception dashboard, a doctors' app, a database of 2,160 patients and Telegram notifications.",
-  ogTitle: "Case study: Online Booking and CRM for the Nick Medical Clinic",
-  ogAlt: "Online booking and CRM for the Nick Medical clinic: appointment calendar",
+  ogTitle: "Case study: Online Booking and CRM for the Nic Medical Clinic",
+  ogAlt: "Online booking and CRM for the Nic Medical clinic: appointment calendar",
   keywords: "online doctor booking, clinic CRM, reception dashboard, doctors' app, patient reminders, Telegram, Viber, WordPress",
-  crumbs: { home: "Home", projects: "Projects", projectsLower: "projects", current: "nick medical", section: "Case studies" },
+  crumbs: { home: "Home", projects: "Projects", projectsLower: "projects", current: "nic medical", section: "Case studies" },
   discuss: "Discuss a project",
   heroVideo: "Screencast of the clinic CRM: appointment calendar, booking card, patient database and analytics",
   contextH: "Clinic online booking: where things stood",
   context: [
-    "Nick Medical is a medical centre in Vyshhorod, Ukraine: gynaecology, ultrasound, reproductive medicine, lab tests and pregnancy care. **Online appointment booking** ran through a third-party booking widget in a separate window. The patient base lived in another service, prices were pulled from a Google Sheet, and services and doctors lived on the site separately. Four data sources were not connected, and each had to be updated by hand.",
+    "Nic Medical is a medical centre in Vyshhorod, Ukraine: gynaecology, ultrasound, reproductive medicine, lab tests and pregnancy care. **Online appointment booking** ran through a third-party booking widget in a separate window. The patient base lived in another service, prices were pulled from a Google Sheet, and services and doctors lived on the site separately. Four data sources were not connected, and each had to be updated by hand.",
     "The clinic wanted **online booking on its own website** with its own database: no subscription fees for third-party services, in the clinic's own style, and with a full picture of where patients come from.",
   ],
   challengesH: "Challenges",
