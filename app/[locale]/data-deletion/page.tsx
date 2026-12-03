@@ -1,5 +1,5 @@
 
-import { alternates, ogLocale } from "@/app/lib/seo";
+import { alternates, defaultOgImage, ogLocale } from "@/app/lib/seo";
 import StoryblokStory from "@storyblok/react/story";
 import type { Metadata } from "next";
 
@@ -24,8 +24,7 @@ export async function generateMetadata({ params: { locale } }: any) {
     openGraph: {
       ...ogLocale(locale),
       images:
-        seoData.story.content.og_image?.filename ||
-        (locale === "en" ? "/OpenGraph_Eng.jpg" : "/OpenGraph_UA.jpg"),
+        defaultOgImage(locale),
     },
     alternates: alternates("/data-deletion", locale),
   };

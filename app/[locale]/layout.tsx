@@ -10,7 +10,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import CalBlock from "@/app/components/CalBlock";
 import { Analytics } from "@vercel/analytics/react";
 import { i18nConfig } from "@/i18nConfig";
-import { defaultOgImage, ldJson, ogLocale, organizationLd } from "@/app/lib/seo";
+import { defaultOgImages, HOME_META, ldJson, ogLocale, organizationLd } from "@/app/lib/seo";
 
 type PageParams = {
   locale: string;
@@ -27,15 +27,11 @@ export async function generateMetadata({
   params: PageParams;
 }): Promise<Metadata> {
   const en = locale === "en";
-  const image = defaultOgImage(locale);
+  const image = defaultOgImages(locale);
   return {
     metadataBase: new URL("https://webrarium.com"),
-    title: en
-      ? "Webrarium | We create digital solutions that help your business grow"
-      : "Webrarium | Створюємо цифрові рішення, що допомагають вашому бізнесу зростати",
-    description: en
-      ? "Website development, chatbot development, marketing automation, product design, digital advertising."
-      : "Створення сайтів, розробка чат-ботів, автоматизація маркетингу, продуктовий дизайн, цифрова реклама",
+    title: en ? HOME_META.en.title : HOME_META.uk.title,
+    description: en ? HOME_META.en.description : HOME_META.uk.description,
     openGraph: { siteName: "Webrarium", type: "website", images: image, ...ogLocale(locale) },
     twitter: { card: "summary_large_image", images: image },
   };

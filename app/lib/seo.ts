@@ -37,7 +37,22 @@ export function ogLocale(locale: string) {
 }
 
 export function defaultOgImage(locale: string) {
-  return locale === "en" ? "/OpenGraph_Eng.jpg" : "/OpenGraph_UA.jpg";
+  return locale === "en" ? "/og/og-webrarium-en.jpg" : "/og/og-webrarium-uk.jpg";
+}
+
+/** Default social preview with size and alt, for openGraph.images / twitter.images. */
+export function defaultOgImages(locale: string) {
+  return [
+    {
+      url: defaultOgImage(locale),
+      width: 1200,
+      height: 630,
+      alt:
+        locale === "en"
+          ? "Webrarium: Automate the boring. Grow the rest! AI agents, chatbots, integrations and websites"
+          : "Webrarium: Автоматизуйте нудне. Розвивайте решту! AI-агенти, чат-боти, інтеграції та сайти",
+    },
+  ];
 }
 
 export const ORG_ID = `${BASEURL}/#organization`;
@@ -60,8 +75,9 @@ export function organizationLd(locale: string) {
     logo: `${BASEURL}/logo-512.png`,
     image: `${BASEURL}${defaultOgImage(locale)}`,
     description: en
-      ? "Ukrainian web studio: website and online store development, digital advertising, chatbots, business automation and UX/UI design."
-      : "Українська веб-студія: розробка сайтів та інтернет-магазинів, цифрова реклама, чат-боти, автоматизація бізнесу та UX/UI дизайн.",
+      ? "Automate the boring. Grow the rest! Ukrainian studio for AI automation: chatbots and AI agents, Make, Zapier and n8n integrations, websites and Shopify stores."
+      : "Автоматизуйте нудне. Розвивайте решту! Українська студія AI-автоматизації: чат-боти й AI-агенти, інтеграції в Make, Zapier і n8n, сайти та магазини на Shopify.",
+    slogan: en ? "Automate the boring. Grow the rest!" : "Автоматизуйте нудне. Розвивайте решту!",
     email: "wewebrarium@gmail.com",
     telephone: "+380674614067",
     address: { "@type": "PostalAddress", addressCountry: "UA" },
@@ -111,4 +127,18 @@ export function ldJson(data: unknown) {
 export const LABELS = {
   uk: { home: "Головна", services: "Послуги", projects: "Проєкти" },
   en: { home: "Home", services: "Services", projects: "Projects" },
+};
+
+/** Home page title/description (kept in code, not in the CMS). */
+export const HOME_META = {
+  uk: {
+    title: "Webrarium — AI-автоматизація, чат-боти та сайти для бізнесу",
+    description:
+      "Автоматизуйте нудне. Розвивайте решту! Чат-боти й AI-агенти, автоматизація процесів у Make, Zapier і n8n, сайти та інтернет-магазини на Shopify. Студія з України.",
+  },
+  en: {
+    title: "Webrarium — AI Automation, Chatbots & Websites for Business",
+    description:
+      "Automate the boring. Grow the rest! Chatbots and AI agents, process automation in Make, Zapier and n8n, websites and Shopify stores. A studio from Ukraine.",
+  },
 };

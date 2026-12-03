@@ -1,5 +1,5 @@
 
-import { alternates, ogLocale } from "@/app/lib/seo";
+import { alternates, defaultOgImages, HOME_META, ogLocale } from "@/app/lib/seo";
 import { applyOverrides } from "@/app/content/overrides";
 import StoryblokStory from "@storyblok/react/story";
 import type { Metadata } from "next";
@@ -32,23 +32,14 @@ export async function generateMetadata({ params: { locale } }: HomeProps) {
   );
   const seoData = await rawSeoData.json();
 
+  const m = locale === "en" ? HOME_META.en : HOME_META.uk;
+  void seoData; // the CMS title/description/og_image are outdated; meta lives in code
+  const images = defaultOgImages(locale);
   const Metadata: Metadata = {
-    title:
-      seoData.story?.content?.title ||
-      (locale === "en"
-        ? "Webrarium | We create digital solutions"
-        : "Webrarium | Створюємо цифрові рішення"),
-    description:
-      seoData.story?.content?.description ||
-      (locale === "en"
-        ? "Website development, chatbot development, marketing automation, product design, digital advertising."
-        : "Створення сайтів, розробка чат-ботів, автоматизація маркетингу, продуктовий дизайн, цифрова реклама"),
-    openGraph: {
-      ...ogLocale(locale),
-      images:
-        seoData.story?.content?.og_image?.filename ||
-        (locale === "en" ? "/OpenGraph_Eng.jpg" : "/OpenGraph_UA.jpg"),
-    },
+    title: { absolute: m.title },
+    description: m.description,
+    openGraph: { ...ogLocale(locale), type: "website", siteName: "Webrarium", title: m.title, description: m.description, images },
+    twitter: { card: "summary_large_image", title: m.title, description: m.description, images },
     alternates: alternates("/", locale),
   };
   return Metadata;
