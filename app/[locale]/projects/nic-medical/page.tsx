@@ -15,7 +15,7 @@ import ProjectCta from "@/app/components/StoryblokComponents/ProjectPage/Project
 import { EN, UK } from "./content";
 
 /**
- * Nick Medical case study (Ukrainian and English). Draft for internal review: noindex,
+ * Nic Medical case study (Ukrainian and English). Draft for internal review: noindex,
  * not linked from the projects list, not in the sitemap.
  */
 export const dynamicParams = false;
@@ -23,19 +23,19 @@ export function generateStaticParams() {
   return [{ locale: "uk" }, { locale: "en" }];
 }
 
-const M = "/cases/nick-medical";
-const ogImg = (locale: string) => (locale === "en" ? "/og/og-nick-medical-en.jpg" : "/og/og-nick-medical.jpg");
+const M = "/cases/nic-medical";
+const ogImg = (locale: string) => (locale === "en" ? "/og/og-nic-medical-en.jpg" : "/og/og-nic-medical.jpg");
 const text = (locale: string) => (locale === "en" ? EN : UK);
 
 export function generateMetadata({ params: { locale } }: { params: { locale: string } }): Metadata {
   const en = locale === "en";
   const T = text(locale);
-  const path = `${en ? "/en" : ""}/projects/nick-medical`;
+  const path = `${en ? "/en" : ""}/projects/nic-medical`;
   const og = { url: ogImg(locale), width: 1200, height: 630, alt: T.ogAlt };
   return {
     title: `${T.title} | Webrarium`,
     description: T.subtitle,
-    alternates: { canonical: path, languages: { uk: "/projects/nick-medical", en: "/en/projects/nick-medical", "x-default": "/projects/nick-medical" } },
+    alternates: { canonical: path, languages: { uk: "/projects/nic-medical", en: "/en/projects/nic-medical", "x-default": "/projects/nic-medical" } },
     openGraph: { type: "article", url: path, siteName: "Webrarium", locale: en ? "en_US" : "uk_UA", title: T.ogTitle, description: T.subtitle, images: [og] },
     twitter: { card: "summary_large_image", title: T.ogTitle, description: T.subtitle, images: [og] },
     robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
@@ -74,7 +74,7 @@ function Shot({ src, w, h, alt, caption, phone }: { src: string; w: number; h: n
   );
 }
 
-export default function NickMedicalCase({ params: { locale } }: { params: { locale: string } }) {
+export default function NicMedicalCase({ params: { locale } }: { params: { locale: string } }) {
   const en = locale === "en";
   const T = text(locale);
   const pre = en ? "/en" : "";
@@ -83,15 +83,15 @@ export default function NickMedicalCase({ params: { locale } }: { params: { loca
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={ldJson([
-          breadcrumbLd([{ name: T.crumbs.home, path: "/" }, { name: T.crumbs.projects, path: "/projects" }, { name: T.title, path: "/projects/nick-medical" }], locale),
+          breadcrumbLd([{ name: T.crumbs.home, path: "/" }, { name: T.crumbs.projects, path: "/projects" }, { name: T.title, path: "/projects/nic-medical" }], locale),
           {
             "@context": "https://schema.org",
             "@type": "Article",
             headline: T.title,
             description: T.subtitle,
             image: [`${BASEURL}${ogImg(locale)}`],
-            url: `${BASEURL}${pre}/projects/nick-medical`,
-            mainEntityOfPage: `${BASEURL}${pre}/projects/nick-medical`,
+            url: `${BASEURL}${pre}/projects/nic-medical`,
+            mainEntityOfPage: `${BASEURL}${pre}/projects/nic-medical`,
             inLanguage: en ? "en" : "uk",
             articleSection: T.crumbs.section,
             keywords: T.keywords,
@@ -110,10 +110,10 @@ export default function NickMedicalCase({ params: { locale } }: { params: { loca
             </div>
             <div className={styles.hero_grid}>
               <div className={styles.project_hero}>
-                <ProjectHeroPins slug="nick-medical" locale={locale} />
+                <ProjectHeroPins slug="nic-medical" locale={locale} />
                 <h1 className={styles.title}>{T.title}</h1>
                 <p className={styles.subtitle}>{T.subtitle}</p>
-                <ToolIcons tools={projectMeta("nick-medical", locale).tools} />
+                <ToolIcons tools={projectMeta("nic-medical", locale).tools} />
                 <div className={styles.hero_ctas}>
                   <a href="#contact" className={styles.cta_primary}>{T.discuss}</a>
                   <SiteButton link={{ url: "https://nic-medical.ua" }} />
