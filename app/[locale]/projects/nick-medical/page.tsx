@@ -24,14 +24,14 @@ export function generateStaticParams() {
 }
 
 const M = "/cases/nick-medical";
-const OG_IMG = "/og/og-nick-medical.jpg";
+const ogImg = (locale: string) => (locale === "en" ? "/og/og-nick-medical-en.jpg" : "/og/og-nick-medical.jpg");
 const text = (locale: string) => (locale === "en" ? EN : UK);
 
 export function generateMetadata({ params: { locale } }: { params: { locale: string } }): Metadata {
   const en = locale === "en";
   const T = text(locale);
   const path = `${en ? "/en" : ""}/projects/nick-medical`;
-  const og = { url: OG_IMG, width: 1200, height: 630, alt: T.ogAlt };
+  const og = { url: ogImg(locale), width: 1200, height: 630, alt: T.ogAlt };
   return {
     title: `${T.title} | Webrarium`,
     description: T.subtitle,
@@ -89,7 +89,7 @@ export default function NickMedicalCase({ params: { locale } }: { params: { loca
             "@type": "Article",
             headline: T.title,
             description: T.subtitle,
-            image: [`${BASEURL}${OG_IMG}`],
+            image: [`${BASEURL}${ogImg(locale)}`],
             url: `${BASEURL}${pre}/projects/nick-medical`,
             mainEntityOfPage: `${BASEURL}${pre}/projects/nick-medical`,
             inLanguage: en ? "en" : "uk",
