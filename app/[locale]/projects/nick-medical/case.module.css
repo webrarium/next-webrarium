@@ -10,3 +10,5 @@
 .tag { padding: 0.35rem 0.8rem; border: 1px solid rgb(var(--foreground-rgb)); border-radius: 50vw; font-size: 0.9rem; }
 .big { font-size: clamp(32px, 4vw, 52px); font-weight: 700; line-height: 1; margin-bottom: 0.6rem; display: block; }
 @media (max-width: 900px) { .split { grid-template-columns: 1fr; } .phone { max-width: 420px; } }
+.label { font-weight: 700; margin: 1.1rem 0 0.35rem; }
+.label + p { margin-top: 0; }
