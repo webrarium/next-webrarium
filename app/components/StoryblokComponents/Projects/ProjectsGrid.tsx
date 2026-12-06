@@ -89,7 +89,21 @@ function ProjectCard({
 
   return (
     <div className={styles.project_card}>
-      {blok.content?.cover?.filename && stripCover(blok.content.cover.filename) ? (
+      {blok.content?.cover_video ? (
+        // a case with a screencast: the card cover plays it silently in a loop
+        <video
+          className={styles.bg}
+          src={blok.content.cover_video}
+          poster={blok.content.cover?.filename}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-label={blok.content.cover?.alt || ""}
+          style={{ objectFit: "cover", objectPosition: "top center" }}
+        />
+      ) : blok.content?.cover?.filename && stripCover(blok.content.cover.filename) ? (
         // cover is a narrow photo pasted on a flat background: show the photo centred,
         // fade its edges into the background colour so the seams don't show
         <div className={styles.bg} style={{ background: stripCover(blok.content.cover.filename)!.bg }}>
