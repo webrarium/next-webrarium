@@ -2,9 +2,11 @@ import { storyblokEditable, getStoryblokApi } from "@storyblok/react/rsc";
 import styles from "@/app/components/StoryblokComponents/Projects/Projects.module.css";
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import { CASES } from "@/app/content/project-cases";
+import { projectMeta, projectHighlight } from "@/app/lib/project-meta";
+import Odometer from "@/app/components/Odometer/Odometer";
 
 export default function ProjectsGrid({ blok }: { blok: any }) {
   const [resolvedBlok, setResolvedBlok] = useState(blok);
@@ -51,105 +53,148 @@ export default function ProjectsGrid({ blok }: { blok: any }) {
     <section {...storyblokEditable(resolvedBlok)}>
       <div className="container">
         {resolvedBlok.title ? <h2>{resolvedBlok.title}</h2> : null}
-        <div className={styles.projects_wrp}>
-          {resolvedBlok.projects_list.map((project: any) => (
-            <ProjectCard
-              blok={project}
-              key={project.id}
-              btntxt={resolvedBlok.button_txt}
-              btn2txt={resolvedBlok.button2_txt}
-            />
-          ))}
-        </div>
+        <WorkIndex
+          projects={resolvedBlok.projects_list}
+          btn2txt={resolvedBlok.button2_txt}
+        />
       </div>
     </section>
   );
 }
 
-function ProjectCard({
-  blok,
-  btntxt,
-  btn2txt,
-}: {
-  blok: any;
-  btntxt: string;
-  btn2txt: string;
-}) {
-  const projectLink = `/${blok.full_slug}`;
-  const projectSiteLink = blok.content?.project_site_link ?? null;
-  const { locale } = useParams();
-  // a case with a hand-made hero picture uses it on cards too
-  const caseCover = CASES[String(blok.slug || blok.full_slug || "").split("/").pop() || ""]?.cover;
-  if (caseCover) {
-    blok = {
-      ...blok,
-      content: { ...blok.content, cover: { filename: caseCover.src, alt: locale === "en" ? caseCover.alt.en : caseCover.alt.uk } },
-    };
-  }
+type Row = {
+  key: string;
+  href: string;
+  title: string;
+  cats: string;
+  cover: { src: string; alt: string } | null;
+  site: string | null;
+  hl: { value: string; label: string } | null;
+};
 
-  return (
-    <div className={styles.project_card}>
-      {blok.content?.cover?.filename && stripCover(blok.content.cover.filename) ? (
-        // cover is a narrow photo pasted on a flat background: show the photo centred,
-        // fade its edges into the background colour so the seams don't show
-        <div className={styles.bg} style={{ background: stripCover(blok.content.cover.filename)!.bg }}>
-          <Image
-            src={blok.content.cover.filename}
-            alt={blok.content.cover.alt || ""}
-            width={1200}
-            height={630}
-            sizes="(max-width: 768px) 200vw, 100vw"
-            className={styles.strip_img}
-            style={{
-              WebkitMaskImage: stripCover(blok.content.cover.filename)!.mask,
-              maskImage: stripCover(blok.content.cover.filename)!.mask,
-            }}
-          />
-        </div>
-      ) : blok.content?.cover?.filename ? (
-        <Image
-          src={blok.content.cover.filename}
-          alt={blok.content.cover.alt || ""}
-          className={styles.bg}
-          fill
-          sizes="(max-width: 768px) 100vw, 50vw"
-          style={{ objectFit: "cover" }}
-        />
-      ) : null}
-      <div className={styles.pc_content}>
-        <h3>{blok.content?.title}</h3>
-        <div className={styles.divider}></div>
-        <div className={styles.description}>{blok.content?.description}</div>
-        <div className={styles.pc_btns_wrp}>
-          <Link href={projectLink} className={styles.case_btn}>
-            {btntxt}
-          </Link>
-          {projectSiteLink?.url && projectSiteLink.url !== "" ? (
-            <Link
-              href={projectSiteLink.url}
-              className={styles.case_btn}
-              target="_blank"
-            >
-              {btn2txt}
-            </Link>
-          ) : null}
-        </div>
-      </div>
-    </div>
-  );
+function toRow(blok: any, locale: string): Row {
+  const slug = String(blok.slug || blok.full_slug || "").split("/").pop() || "";
+  // a case with a hand-made hero picture uses it in the list too
+  const caseCover = CASES[slug]?.cover;
+  const cover = caseCover
+    ? { src: caseCover.src, alt: locale === "en" ? caseCover.alt.en : caseCover.alt.uk }
+    : blok.content?.cover?.filename
+    ? { src: blok.content.cover.filename, alt: blok.content.cover.alt || "" }
+    : null;
+  const site = blok.content?.project_site_link?.url || null;
+  return {
+    key: String(blok.uuid || blok.id || slug),
+    href: `/${blok.full_slug}`,
+    title: blok.content?.title || blok.name || "",
+    cats: projectMeta(slug, locale).cats.map((c) => c.name).join(" · "),
+    cover,
+    site,
+    hl: projectHighlight(slug, locale),
+  };
 }
 
-// Covers that are a narrow photo strip on a flat background (x-range in % of width)
-const STRIP_COVERS: Record<string, { bg: string; from: number; to: number }> = {
-  "development-of-an-online-store-for-a-jewelry-brand.webp": { bg: "rgb(195,205,209)", from: 32.4, to: 67.5 },
-};
-function stripCover(filename: string) {
-  const key = Object.keys(STRIP_COVERS).find((k) => filename.endsWith(k));
-  if (!key) return null;
-  const { bg, from, to } = STRIP_COVERS[key];
-  const f = 3; // fade width, %
-  return {
-    bg,
-    mask: `linear-gradient(to right, transparent ${from}%, #000 ${from + f}%, #000 ${to - f}%, transparent ${to}%)`,
+// Projects as a work index: one row per case; on desktop a preview of the case
+// follows the cursor, on touch screens the preview sits inside the row.
+function WorkIndex({ projects, btn2txt }: { projects: any[]; btn2txt: string }) {
+  const { locale } = useParams();
+  const l = locale === "en" ? "en" : "uk";
+  const rows = projects.map((p) => toRow(p, l));
+  const pv = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState<number | null>(null);
+  // preview images load on the first hover, not with the page
+  const [armed, setArmed] = useState(false);
+  const pos = useRef({ tx: 0, ty: 0, x: 0, y: 0, raf: 0, on: false });
+
+  useEffect(() => () => cancelAnimationFrame(pos.current.raf), []);
+
+  const loop = () => {
+    const p = pos.current;
+    const el = pv.current;
+    if (!el) return;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const k = reduce ? 1 : 0.14;
+    const dx = p.tx - p.x;
+    p.x += dx * k;
+    p.y += (p.ty - p.y) * k;
+    const rot = reduce ? 0 : Math.max(-10, Math.min(10, dx * 0.05));
+    el.style.transform = `translate3d(${p.x}px, ${p.y}px, 0) translate(-50%, -50%) rotate(${rot}deg) scale(${p.on ? 1 : 0.6})`;
+    p.raf = p.on || Math.abs(dx) > 0.5 ? requestAnimationFrame(loop) : 0;
   };
+  const show = (i: number) => {
+    setActive(i);
+    setArmed(true);
+    pos.current.on = true;
+    if (!pos.current.raf) pos.current.raf = requestAnimationFrame(loop);
+  };
+  const hide = () => {
+    setActive(null);
+    pos.current.on = false;
+  };
+
+  return (
+    <>
+      <ul
+        className={styles.index}
+        onPointerMove={(e) => {
+          const p = pos.current;
+          p.tx = e.clientX + 240; // preview sits to the right of the cursor, not over the title
+          p.ty = e.clientY;
+          if (!p.on) {
+            p.x = p.tx;
+            p.y = p.ty;
+          }
+        }}
+        onPointerLeave={hide}
+      >
+        {rows.map((r, i) => (
+          <li key={r.key} className={styles.row}>
+            <Link
+              href={r.href}
+              className={styles.main}
+              onPointerEnter={(e) => e.pointerType === "mouse" && show(i)}
+            >
+              <span className={styles.n}>{String(i + 1).padStart(2, "0")}</span>
+              <span className={styles.t}>{r.title}</span>
+              <span className={styles.cats}>{r.cats}</span>
+              <span className={styles.res}>
+                {r.hl ? (
+                  <>
+                    <strong>
+                      <Odometer value={r.hl.value} />
+                    </strong>
+                    <small>{r.hl.label}</small>
+                  </>
+                ) : (
+                  <span className={styles.arrow} aria-hidden>
+                    →
+                  </span>
+                )}
+              </span>
+              {r.cover ? (
+                <span className={styles.thumb}>
+                  <Image src={r.cover.src} alt="" fill sizes="(max-width: 760px) 92vw, 1px" style={{ objectFit: "cover" }} />
+                </span>
+              ) : null}
+            </Link>
+            <span className={styles.site_slot}>
+              {r.site ? (
+                <Link href={r.site} target="_blank" rel="noopener" className={styles.site}>
+                  {btn2txt} ↗
+                </Link>
+              ) : null}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <div ref={pv} className={`${styles.pv} ${active !== null && rows[active]?.cover ? styles.pv_on : ""}`} aria-hidden>
+        {rows.map((r, i) =>
+          armed && r.cover ? (
+            <div key={r.key} className={`${styles.card} ${active === i ? styles.card_on : ""}`}>
+              <Image src={r.cover.src} alt="" fill sizes="400px" style={{ objectFit: "cover" }} />
+            </div>
+          ) : null
+        )}
+      </div>
+    </>
+  );
 }
