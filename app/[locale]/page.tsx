@@ -1,6 +1,7 @@
 
 import { alternates, defaultOgImages, HOME_META, ogLocale } from "@/app/lib/seo";
 import { applyOverrides } from "@/app/content/overrides";
+import { withCodeCases } from "@/app/content/code-cases";
 import StoryblokStory from "@storyblok/react/story";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -64,6 +65,9 @@ async function fetchData(locale: string) {
     { next: { revalidate: 600 } }
   );
   const json = await res.json();
-  const story = applyOverrides(mergeRels(json.story, json.rels), locale);
+  // Recent projects: the Nic Medical case goes first, in place of the UCU ads case
+  const story = withCodeCases(applyOverrides(mergeRels(json.story, json.rels), locale), locale, [
+    "146-registrations-from-the-advertising-campaign-for-the-ucu-business-school",
+  ]);
   return { data: { story } };
 }
