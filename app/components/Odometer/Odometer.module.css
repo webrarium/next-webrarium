@@ -1,0 +1,44 @@
+.odo {
+	display: inline-block;
+	line-height: 1;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+.odo > span {
+	display: inline-block;
+	height: 1em;
+	line-height: 1;
+	vertical-align: top;
+	white-space: pre;
+}
+.d {
+	display: inline-block;
+	height: 1em;
+	overflow: hidden;
+	overflow-x: visible;
+	overflow-y: clip;
+	vertical-align: top;
+}
+.col {
+	position: relative;
+	display: inline-block;
+	vertical-align: top;
+	text-align: center;
+}
+/* the strip the digit rolls through; the real digit sits under it */
+.col::before {
+	content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";
+	position: absolute;
+	left: -0.5em;
+	right: -0.5em;
+	bottom: 100%;
+	white-space: pre;
+}
+.run .col {
+	transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+	.run .col {
+		transition: none;
+	}
+}

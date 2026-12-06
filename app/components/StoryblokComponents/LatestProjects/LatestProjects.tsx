@@ -1,5 +1,5 @@
 import { storyblokEditable, StoryblokComponent } from "@storyblok/react/rsc";
-import styles from "@/app/components/StoryblokComponents/Projects/Projects.module.css";
+import styles from "@/app/components/StoryblokComponents/LatestProjects/LatestProjects.module.css";
 
 export default function LatestProjects({ blok }: { blok: any }) {
   return (

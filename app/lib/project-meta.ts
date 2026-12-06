@@ -36,3 +36,31 @@ export function projectMeta(slug: string, locale: string) {
     tools: m.tools.map((k) => TOOLS[k]).filter(Boolean) as Tool[],
   };
 }
+
+// Headline result shown next to a case in the projects list (only real numbers from the case).
+type Pair = { uk: string; en: string };
+const HIGHLIGHT: Record<string, { value: Pair; label: Pair }> = {
+  "website-development-for-the-100-life-clinic-network": {
+    value: { uk: "4700+", en: "4700+" },
+    label: { uk: "звернень за 6 місяців", en: "contacts in 6 months" },
+  },
+  "146-registrations-from-the-advertising-campaign-for-the-ucu-business-school": {
+    value: { uk: "146", en: "146" },
+    label: { uk: "реєстрацій за 21 день", en: "sign-ups in 21 days" },
+  },
+  "creating-a-personal-online-store-for-an-artist": {
+    value: { uk: "4×", en: "4×" },
+    label: { uk: "ріст продажів за квартал", en: "sales growth in a quarter" },
+  },
+  "ebay-product-monitoring-system-with-telegram-alerts-and-interactive-dashboard": {
+    value: { uk: "< 3 сек", en: "< 3 sec" },
+    label: { uk: "від зміни ціни до алерту", en: "from price change to alert" },
+  },
+};
+
+export function projectHighlight(slug: string, locale: string) {
+  const h = HIGHLIGHT[slug];
+  if (!h) return null;
+  const l = locale === "en" ? "en" : "uk";
+  return { value: h.value[l], label: h.label[l] };
+}
