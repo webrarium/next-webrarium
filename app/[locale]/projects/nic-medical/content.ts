@@ -11,6 +11,14 @@ export const UK = {
   crumbs: { home: "Головна", projects: "Проєкти", projectsLower: "проєкти", current: "нік медікал", section: "Кейси" },
   discuss: "Обговорити проєкт",
   heroVideo: "Скринкаст CRM клініки: календар записів, картка запису, база пацієнтів і аналітика",
+  demoH: "Відео-демо: онлайн-запис і CRM для клініки за 4 хвилини",
+  demo: [
+    "Повний шлях у системі з озвучкою: **запис пацієнта з телефона**, сповіщення адміністратору в Telegram, **календар реєстратури**, запис із дзвінка, база пацієнтів, аналітика джерел, вкладки адмінки, **ролі й доступи персоналу**, застосунок лікаря і нагадування пацієнтам.",
+    "Усі лікарі, пацієнти й телефони у відео вигадані.",
+  ],
+  demoName: "Демо системи онлайн-запису і CRM для медичного центру Нік Медікал",
+  demoDesc: "Відеоогляд з озвучкою: онлайн-запис пацієнта, календар реєстратури, база пацієнтів, аналітика, ролі персоналу, застосунок лікаря і нагадування в Telegram та Viber. Дані вигадані.",
+  cardDesc: "Власний онлайн-запис на сайті клініки, кабінет реєстратури, застосунок для лікарів і нагадування пацієнтам у Telegram та Viber.",
   contextH: "Онлайн-запис у клініці: що було до нас",
   context: [
     "Нік Медікал — медичний центр у Вишгороді: гінекологія, УЗД, репродуктологія, аналізи, ведення вагітності. **Онлайн-запис на прийом** працював через сторонній віджет запису в окремому вікні. Клієнтська база лежала в іншому сервісі, ціни підтягувалися з Google-таблиці, а послуги й лікарі жили на сайті окремо. Чотири джерела даних не були пов'язані між собою, і кожне доводилося оновлювати вручну.",
@@ -84,6 +92,14 @@ export const EN: CaseText = {
   crumbs: { home: "Home", projects: "Projects", projectsLower: "projects", current: "nic medical", section: "Case studies" },
   discuss: "Discuss a project",
   heroVideo: "Screencast of the clinic CRM: appointment calendar, booking card, patient database and analytics",
+  demoH: "Video demo: clinic online booking and CRM in 4 minutes",
+  demo: [
+    "The whole system with a voiceover (in Ukrainian, with subtitles): **a patient booking from a phone**, a Telegram alert to the admin, **the reception calendar**, a booking from a phone call, the patient database, source analytics, the admin tabs, **staff roles and access**, the doctors' app and patient reminders.",
+    "All doctors, patients and phone numbers in the video are fictional.",
+  ],
+  demoName: "Demo of the online booking and CRM system for the Nic Medical clinic",
+  demoDesc: "Narrated video walkthrough: patient online booking, reception calendar, patient database, analytics, staff roles, doctors' app and reminders in Telegram and Viber. Fictional data.",
+  cardDesc: "A clinic's own online booking on its website, a reception dashboard, a doctors' app and patient reminders in Telegram and Viber.",
   contextH: "Clinic online booking: where things stood",
   context: [
     "Nic Medical is a medical centre in Vyshhorod, Ukraine: gynaecology, ultrasound, reproductive medicine, lab tests and pregnancy care. **Online appointment booking** ran through a third-party booking widget in a separate window. The patient base lived in another service, prices were pulled from a Google Sheet, and services and doctors lived on the site separately. Four data sources were not connected, and each had to be updated by hand.",

@@ -17,6 +17,7 @@
 - [Projects Overview](https://webrarium.com/en/projects): Full portfolio of completed work
 
 ### Selected Cases
+- [Online Booking and CRM for the Nic Medical Clinic](https://webrarium.com/en/projects/nic-medical): Custom online booking on the clinic's WordPress site, a reception dashboard, a doctors' PWA app, a 2,160-patient database, staff roles and access, analytics of patient sources and reminders in Telegram and Viber. Live: nic-medical.ua
 - [+146 Registrations in 21 Days — UCU Business School](https://webrarium.com/en/projects/146-registrations-from-the-advertising-campaign-for-the-ucu-business-school): Google Ads campaign for Ukrainian Catholic University Business School (LvBS) that generated 146 course registrations in 21 days through contextual advertising and community building.
 - [Shopify Store for Artist Balbyshev](https://webrarium.com/en/projects/creating-a-personal-online-store-for-an-artist): Online art gallery and store on Shopify for contemporary artist Oleksandr Balbyshev. Elegant design for worldwide art sales. Live: balbyshev.com
 - [3D Motion Animation for Jewelry Brand](https://webrarium.com/en/projects/creation-of-3d-motion-animation-for-a-jewelry-brand): 3D jewelry models and motion animation for Tobi Mozhna jewelry brand. Content that sells the beauty of the product.
