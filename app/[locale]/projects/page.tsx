@@ -3,6 +3,7 @@ import { applyOverrides } from "@/app/content/overrides";
 import { alternates, defaultOgImage, ogLocale } from "@/app/lib/seo";
 import StoryblokStory from "@storyblok/react/story";
 import type { Metadata } from "next";
+import { EN as NM_EN, UK as NM_UK } from "./nic-medical/content";
 
 export const revalidate = 600;
 
@@ -60,6 +61,35 @@ async function fetchData(locale: string) {
     { next: { revalidate: 600 } }
   );
   const json = await res.json();
-  const story = applyOverrides(mergeRels(json.story, json.rels), locale);
+  const story = withCodeCases(applyOverrides(mergeRels(json.story, json.rels), locale), locale);
   return { data: { story } };
+}
+
+// Case studies that live in code, not in Storyblok: shown first in the projects grid.
+function withCodeCases(story: any, locale: string) {
+  const T = locale === "en" ? NM_EN : NM_UK;
+  const card = {
+    id: "code-nic-medical",
+    uuid: "code-nic-medical",
+    slug: "nic-medical",
+    full_slug: `${locale === "en" ? "en/" : ""}projects/nic-medical`,
+    content: {
+      title: T.title,
+      description: T.cardDesc,
+      cover: { filename: "/cases/nic-medical/crm-demo-poster.jpg", alt: T.ogAlt },
+      project_site_link: { url: "https://nic-medical.ua" },
+    },
+  };
+  const add = (node: any): any => {
+    if (Array.isArray(node)) return node.map(add);
+    if (!node || typeof node !== "object") return node;
+    if (node.component === "projects_grid" && Array.isArray(node.projects_list) && node.projects_list.length && typeof node.projects_list[0] === "object") {
+      if (node.projects_list.some((p: any) => p?.slug === "nic-medical")) return node;
+      return { ...node, projects_list: [card, ...node.projects_list] };
+    }
+    const out: any = {};
+    for (const k of Object.keys(node)) out[k] = add(node[k]);
+    return out;
+  };
+  return story?.content ? { ...story, content: add(story.content) } : story;
 }

@@ -15,8 +15,8 @@ import ProjectCta from "@/app/components/StoryblokComponents/ProjectPage/Project
 import { EN, UK } from "./content";
 
 /**
- * Nic Medical case study (Ukrainian and English). Draft for internal review: noindex,
- * not linked from the projects list, not in the sitemap.
+ * Nic Medical case study (Ukrainian and English). Public: indexed, in the projects list,
+ * the sitemap and llms.txt; includes the narrated demo video (fictional data).
  */
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -26,6 +26,8 @@ export function generateStaticParams() {
 const M = "/cases/nic-medical";
 const ogImg = (locale: string) => (locale === "en" ? "/og/og-nic-medical-en-v2.jpg" : "/og/og-nic-medical-v2.jpg");
 const text = (locale: string) => (locale === "en" ? EN : UK);
+const PUBLISHED = "2026-12-03";
+const MODIFIED = "2026-12-06";
 
 export function generateMetadata({ params: { locale } }: { params: { locale: string } }): Metadata {
   const en = locale === "en";
@@ -38,7 +40,7 @@ export function generateMetadata({ params: { locale } }: { params: { locale: str
     alternates: { canonical: path, languages: { uk: "/projects/nic-medical", en: "/en/projects/nic-medical", "x-default": "/projects/nic-medical" } },
     openGraph: { type: "article", url: path, siteName: "Webrarium", locale: en ? "en_US" : "uk_UA", title: T.ogTitle, description: T.subtitle, images: [og] },
     twitter: { card: "summary_large_image", title: T.ogTitle, description: T.subtitle, images: [og] },
-    robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
+    robots: { index: true, follow: true },
   };
 }
 
@@ -95,8 +97,28 @@ export default function NicMedicalCase({ params: { locale } }: { params: { local
             inLanguage: en ? "en" : "uk",
             articleSection: T.crumbs.section,
             keywords: T.keywords,
+            datePublished: PUBLISHED,
+            dateModified: MODIFIED,
+            about: { "@type": "MedicalClinic", name: en ? "Nic Medical" : "Нік Медікал", url: "https://nic-medical.ua" },
+            video: { "@id": `${BASEURL}${pre}/projects/nic-medical#demo` },
             author: { "@type": "Organization", name: "Webrarium", url: BASEURL },
             publisher: { "@type": "Organization", name: "Webrarium", url: BASEURL, logo: `${BASEURL}/logo-512.png` },
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            "@id": `${BASEURL}${pre}/projects/nic-medical#demo`,
+            name: T.demoName,
+            description: T.demoDesc,
+            thumbnailUrl: [`${BASEURL}${M}/demo-poster.jpg`],
+            contentUrl: `${BASEURL}${M}/demo.mp4`,
+            embedUrl: `${BASEURL}${pre}/projects/nic-medical#demo`,
+            uploadDate: "2026-12-04T16:00:00+02:00",
+            duration: "PT3M47S",
+            inLanguage: "uk",
+            width: 1280,
+            height: 720,
+            publisher: { "@type": "Organization", name: "Webrarium", url: BASEURL, logo: { "@type": "ImageObject", url: `${BASEURL}/logo-512.png` } },
           },
         ])}
       />
@@ -131,6 +153,16 @@ export default function NicMedicalCase({ params: { locale } }: { params: { local
           <div className="container">
             <h2>{T.contextH}</h2>
             <Paras items={T.context} />
+          </div>
+        </section>
+
+        <section id="demo">
+          <div className="container">
+            <h2>{T.demoH}</h2>
+            <Paras items={T.demo} />
+            <figure className={`${c.media} ${c.wide}`}>
+              <video src={`${M}/demo.mp4`} poster={`${M}/demo-poster.jpg`} controls playsInline preload="none" aria-label={T.demoName} />
+            </figure>
           </div>
         </section>
 
