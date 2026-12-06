@@ -12,6 +12,7 @@ function nicMedicalCard(locale: string) {
       title: T.title,
       description: T.cardDesc,
       cover: { filename: "/cases/nic-medical/crm-demo-poster.jpg", alt: T.ogAlt },
+      cover_video: "/cases/nic-medical/crm-demo.mp4",
       project_site_link: { url: "https://nic-medical.ua" },
     },
   };
