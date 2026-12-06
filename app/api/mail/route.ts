@@ -1,9 +1,34 @@
 import { type NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import Mail from "nodemailer/lib/mailer";
+import {
+  issueFormToken,
+  checkFormToken,
+  checkOrigin,
+  looksLikeSpam,
+} from "@/app/utils/form-guard";
+
+export const dynamic = "force-dynamic";
+
+// The form asks for a signed token when it is shown; bots that post straight to the API don't have one.
+export async function GET() {
+  return NextResponse.json(
+    { token: issueFormToken() },
+    { headers: { "cache-control": "private, no-store" } }
+  );
+}
 
 export async function POST(request: NextRequest) {
-  const { email, name, message, honeypot, startedAt } = await request.json();
+  if (!checkOrigin(request.headers.get("origin"))) {
+    return NextResponse.json({ error: "Rejected" }, { status: 403 });
+  }
+  let body: any;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid form data" }, { status: 400 });
+  }
+  const { email, name, message, honeypot, token } = body || {};
 
   if (honeypot) {
     return NextResponse.json({ error: "Rejected" }, { status: 400 });
@@ -16,13 +41,18 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Invalid form data" }, { status: 400 });
   }
 
-  // Bots usually submit instantly; a person needs a few seconds to fill in the form.
-  if (typeof startedAt !== "number" || Date.now() - startedAt < 3000) {
-    return NextResponse.json({ error: "Too fast" }, { status: 400 });
+  // Signed by this server when the form was shown, at least 3 s ago — can't be faked by the client.
+  if (!checkFormToken(token)) {
+    return NextResponse.json({ error: "Expired form, reload the page" }, { status: 400 });
   }
   // Links are the main payload of contact-form spam.
   if ((message.match(/https?:\/\//g) || []).length > 3) {
     return NextResponse.json({ error: "Too many links" }, { status: 400 });
+  }
+  // Gibberish bot submissions: pretend success so the bot has nothing to adjust to, send nothing.
+  if (looksLikeSpam(name, email, message)) {
+    console.warn("contact form: spam dropped", { email });
+    return NextResponse.json({ message: "Email sent" });
   }
 
   const transport = nodemailer.createTransport({
