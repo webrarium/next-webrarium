@@ -85,12 +85,15 @@ export const AUTOMATION_SUBS: Sub[] = [
     "Найкраще підходить для лінійних процесів і команд, які хочуть самі підтримувати автоматизацію без технічних знань.",
     "Best for linear processes and teams that want to maintain the automation themselves without technical skills.",
     "zapier"),
-  platform("n8n", "n8n-automation", "n8n",
+  {
+    ...platform("n8n", "n8n-automation", "n8n",
     "n8n можна розгорнути на власному сервері: дані не виходять за межі вашої інфраструктури, а кількість запусків не обмежена тарифом.",
     "n8n can be self-hosted: your data stays inside your infrastructure and runs aren't capped by a plan.",
     "Має вбудовані AI-вузли й підтримує власний код на JavaScript і Python, тому підходить для AI-агентів і нестандартних інтеграцій.",
     "It has built-in AI nodes and supports custom JavaScript and Python code, so it suits AI agents and unusual integrations.",
     "n8n"),
+    articles: ["n8n-shcho-tse-i-yak-pochaty", "make-zapier-n8n-shcho-obraty", "shopify-nova-poshta-monobank-avtomatyzatsiia"],
+  },
   {
     slug: "crm-integration",
     parent: "business-automation",

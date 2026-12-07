@@ -78,7 +78,8 @@ export async function generateMetadata({ params }: any) {
   }
   const service = await serviceData.json();
 
-  const content = service.story.content;
+  // code overrides (app/content/overrides.ts) win over Storyblok for <title> and description too
+  const content = applyOverrides(service.story, locale).content;
   const ogImage = defaultOgImage(locale);
   const title =
     localized(content.meta_title, locale) ||
