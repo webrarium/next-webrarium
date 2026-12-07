@@ -6,7 +6,7 @@ import { storyblokEditable } from "@storyblok/react/rsc";
 import styles from "./Contact.module.css";
 import Link from "next/link";
 import SocialLinks from "@/app/components/Social/SocialLinks";
-import { useState, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { sendGAEvent } from "@next/third-parties/google";
 
 export type FormData = {
@@ -14,15 +14,21 @@ export type FormData = {
   email: string;
   message: string;
   honeypot: any;
-  startedAt?: number;
+  token?: string;
 };
 
 const Contact = ({ blok }: { blok: any }) => {
   const [submitted, setSubmitted] = useState<string>();
   const [sending, setSending] = useState(false);
   const { register, handleSubmit, reset } = useForm<FormData>();
-  // when the form was shown; the server rejects submissions faster than a human can type
-  const startedAt = useRef(Date.now());
+  // signed token from the server, issued when the form is shown (the server rejects bots without it)
+  const token = useRef<string>();
+  const loadToken = () =>
+    fetch("/api/mail", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => { token.current = d.token; })
+      .catch(() => {});
+  useEffect(() => { loadToken(); }, []);
 
   async function onSubmit(data: FormData) {
     if (data.honeypot) {
@@ -32,11 +38,13 @@ const Contact = ({ blok }: { blok: any }) => {
     }
     setSending(true);
     try {
-      const response = await sendEmail({ ...data, startedAt: startedAt.current });
+      if (!token.current) await loadToken();
+      const response = await sendEmail({ ...data, token: token.current });
       if (response === "Email sent") {
         setSubmitted(blok.success_message);
         sendGAEvent("event", "cf_submit", { value: "contact_form_submit" });
         reset();
+        loadToken();
       } else {
         setSubmitted((document.documentElement.lang === "en"
         ? "Could not send the message. Please write to wewebrarium@gmail.com"
