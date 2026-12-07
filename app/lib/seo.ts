@@ -80,7 +80,12 @@ export function organizationLd(locale: string) {
     slogan: en ? "Automate the boring. Grow the rest!" : "Автоматизуйте нудне. Розвивайте решту!",
     email: "wewebrarium@gmail.com",
     telephone: "+380674614067",
-    address: { "@type": "PostalAddress", addressCountry: "UA" },
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: en ? "14 Uhorska St" : "вул. Угорська, 14",
+      addressLocality: en ? "Lviv" : "Львів",
+      addressCountry: "UA",
+    },
     areaServed: ["UA", "Worldwide"],
     sameAs: SOCIAL_URLS,
     contactPoint: {

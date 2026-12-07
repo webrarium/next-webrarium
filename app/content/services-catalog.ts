@@ -42,6 +42,7 @@ export const SERVICES_CATALOG: CatalogGroup[] = [
       i("Сайт на Next.js", "Next.js website", "/services/nextjs-website"),
       i("Редизайн і міграція сайту", "Redesign and migration", "/services/website-redesign-migration"),
       i("Технічне SEO і швидкість", "Technical SEO and speed", "/services/technical-seo"),
+      i("Розробка сайтів у Львові", "Website development in Lviv", "/services/website-development-lviv"),
     ],
   },
   {

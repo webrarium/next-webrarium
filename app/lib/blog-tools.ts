@@ -55,6 +55,7 @@ export const ARTICLE_TOOLS: Record<string, string[]> = {
   "dyzain-internet-mahazynu-konversiia": ["shopify", "woocommerce", "figma"],
   "google-ads-dlia-osvitnikh-prohram": ["googleads", "googleanalytics", "googletagmanager"],
   "make-zapier-n8n-shcho-obraty": ["make", "zapier", "n8n"],
+  "n8n-shcho-tse-i-yak-pochaty": ["n8n", "telegram", "googlesheets", "novaposhta", "claude"],
   "mihratsiia-na-shopify-bez-vtraty-seo": ["shopify", "woocommerce", "googlesearchconsole"],
   "sait-dlia-konferentsii-ta-podii": ["googlecalendar", "googleanalytics", "googlesheets"],
   "shopify-chy-woocommerce": ["shopify", "woocommerce", "wordpress"],

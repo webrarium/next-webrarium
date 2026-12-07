@@ -40,7 +40,9 @@ export default async function Footer({ locale }: { locale: string }) {
               <Link href={locale === "en" ? "/en/blog" : "/blog"}>{locale === "en" ? "blog" : "блог"}</Link>
             </li>
             <li>
-              <Link href="/uikit">ui/ux kit</Link>
+              <Link href={locale === "en" ? "/en/services/website-development-lviv" : "/services/website-development-lviv"}>
+                {locale === "en" ? "websites in Lviv" : "сайти у Львові"}
+              </Link>
             </li>
           </ul>
         </nav>

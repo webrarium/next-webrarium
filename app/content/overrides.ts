@@ -40,6 +40,22 @@ export const OVERRIDES: Overrides = {
       ],
     },
   },
+  // "автоматизація бізнесу" (140/міс) and "автоматизація бізнес процесів" (90/міс) have near-zero
+  // keyword difficulty in UA (DataForSEO, Dec 2026): exact phrases go into H1, title and description.
+  "services/business-automation": {
+    _root: {
+      title: { uk: "Автоматизація бізнесу та бізнес-процесів: Make, Zapier, n8n", en: "Business Process Automation: Make, Zapier, n8n" },
+      subtitle: {
+        uk: "Автоматизація бізнес-процесів під ключ: заявки самі потрапляють у CRM, замовлення створюють ТТН Нової пошти, звіти збираються в Google Sheets. Починаємо з процесу, що забирає найбільше годин.",
+        en: "Business process automation done for you: leads land in the CRM, orders create shipments, reports build themselves in Google Sheets. We start with the process that eats the most hours.",
+      },
+      meta_title: { uk: "Автоматизація бізнесу і бізнес-процесів під ключ: Make, Zapier, n8n | Webrarium", en: "Business Process Automation with Make, Zapier & n8n | Webrarium" },
+      meta_description: {
+        uk: "Автоматизація бізнесу в Make, Zapier і n8n: заявки в CRM, Нова пошта й оплати, документи, звіти та AI-кроки без ручної роботи. Рахуємо вартість і економію годин до старту.",
+        en: "Business process automation in Make, Zapier and n8n: leads into the CRM, shipping and payments, documents, reports and AI steps without manual work. Cost and hours saved estimated up front.",
+      },
+    },
+  },
   "services/online-store": {
     _root: {
       title: { uk: "Розробка інтернет-магазину під ключ — Shopify і WooCommerce", en: "Turnkey Online Store Development — Shopify & WooCommerce" },

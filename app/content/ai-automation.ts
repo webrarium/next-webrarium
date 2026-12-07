@@ -37,16 +37,16 @@ const C = {
     en: "Chatbot Development & AI Automation for Business",
   },
   subtitle: {
-    uk: "AI-агенти й чат-боти на Claude, ChatGPT і Gemini для автоматизації бізнесу: підключаємо до вашої CRM, магазину та месенджерів. Починаємо з одного процесу, який забирає найбільше часу.",
-    en: "AI agents and chatbots on Claude, ChatGPT and Gemini for business automation, wired into your CRM, store and messengers. We start with the one process that eats the most time.",
+    uk: "Чат-боти для бізнесу та AI-агенти на Claude, ChatGPT і Gemini: AI-автоматизація, яку підключаємо до вашої CRM, магазину й месенджерів. Починаємо з одного процесу, який забирає найбільше часу.",
+    en: "Business chatbots and AI agents on Claude, ChatGPT and Gemini: AI automation wired into your CRM, store and messengers. We start with the one process that eats the most time.",
   },
   metaTitle: {
-    uk: "Розробка чат-ботів і AI-агентів для бізнесу | Webrarium",
-    en: "Chatbot & AI Agent Development for Business | Webrarium",
+    uk: "Розробка чат-ботів і AI-автоматизація для бізнесу | Webrarium",
+    en: "Chatbot Development & AI Automation for Business | Webrarium",
   },
   metaDescription: {
-    uk: "Розробка чат-ботів для Telegram, Instagram і сайту та AI-агентів для бізнесу: відповідають клієнтам 24/7, приймають заявки й працюють з вашою CRM. Ціни, терміни, кейси.",
-    en: "Chatbot development for Telegram, Instagram and websites, plus AI agents for business: they answer customers 24/7, take requests and work with your CRM. Prices, timelines, cases.",
+    uk: "Розробка чат-ботів для бізнесу в Telegram, Instagram і на сайті та AI-автоматизація процесів: AI-агенти відповідають клієнтам 24/7, приймають заявки й працюють з вашою CRM. Ціни, терміни, кейси.",
+    en: "Chatbot development for Telegram, Instagram and websites plus AI automation: AI agents answer customers 24/7, take requests and work with your CRM. Prices, timelines, cases.",
   },
   card: {
     uk: "AI-агенти й чат-боти на Claude та ChatGPT для Telegram, Instagram і Viber: відповідають клієнтам, розбирають заявки й документи, працюють з вашою CRM і магазином.",
