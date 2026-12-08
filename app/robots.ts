@@ -6,7 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/uikit", "/en/uikit"],
       },
       {
         // Do not let Russian search engines crawl the site.
