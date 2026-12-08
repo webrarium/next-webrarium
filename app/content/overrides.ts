@@ -7,6 +7,7 @@
  *   or an array of { uk, en } — applied to the 1st, 2nd, 3rd… block of that component on the page
  */
 import { REPLACED_SERVICE_SLUG, aiServiceCard } from "./ai-automation";
+import { LOGOS } from "./subservices/logos";
 
 /** Services that are no longer offered: hidden from grids, URLs redirect (next.config.mjs). */
 export const HIDDEN_SERVICES = ["event-websites"];
@@ -22,9 +23,119 @@ const doc = (...paras: string[]) => ({ type: "doc", content: paras.map((p) => ({
 export const OVERRIDES: Overrides = {
 
   // ---------- Services: sharper section titles and "why" cards (no generic marketing copy) ----------
+  // H2s carry the real queries: "розробка сайтів" (720/міс), "створення сайту" (590), "сайт під ключ"
   "services/company-websites": {
-    service_details: { title: { uk: "Як ми робимо сайт", en: "How we build a website" } },
-    service_need: { title: { uk: "Що сайт дає компанії", en: "What a website does for a company" } },
+    service_details: { title: { uk: "Етапи розробки сайту під ключ", en: "Turnkey website development, step by step" } },
+    service_need: { title: { uk: "Створення сайту для бізнесу: що він дає компанії", en: "A website for your business: what it gives the company" } },
+    service_instruments: { title: { uk: "Технології розробки сайтів", en: "Website development technologies" } },
+    service_faq: { title: { uk: "Розробка сайтів: ціна, терміни та платформи", en: "Website development: cost, timeline and platforms" } },
+    service_instruments_card: {
+      title: [
+        { uk: "Front-End: інтерфейс і анімації", en: "Front-end: interface and animation" },
+        { uk: "Back-End: сервер, API та інтеграції", en: "Back-end: server, APIs and integrations" },
+        { uk: "Фреймворки", en: "Frameworks" },
+        { uk: "Системи управління контентом (CMS)", en: "Content management systems (CMS)" },
+        { uk: "Бази даних", en: "Databases" },
+        { uk: "Інструменти для дизайну та прототипування", en: "Design and prototyping tools" },
+      ],
+      instruments_list: [
+        {
+          uk: doc(
+            "HTML5 і CSS3: семантична розмітка й адаптивна верстка під усі екрани.",
+            "JavaScript і TypeScript: інтерактив, форми й калькулятори. TypeScript ловить помилки ще до запуску.",
+            "React і Next.js: швидкі інтерфейси із серверним рендерингом, який добре індексує Google.",
+            "GSAP і Lottie: плавні анімації й мікровзаємодії без втрати швидкості."
+          ),
+          en: doc(
+            "HTML5 and CSS3: semantic markup and responsive layouts for every screen.",
+            "JavaScript and TypeScript: interactivity, forms and calculators. TypeScript catches errors before launch.",
+            "React and Next.js: fast interfaces with server rendering that Google indexes well.",
+            "GSAP and Lottie: smooth animation and micro-interactions without losing speed."
+          ),
+        },
+        {
+          uk: doc(
+            "Node.js: API, вебхуки й інтеграції із CRM, Telegram і платіжними сервісами.",
+            "PHP: плагіни й теми WordPress і WooCommerce під ваші процеси.",
+            "Python: парсери, обробка даних і AI-сервіси.",
+            "REST і GraphQL API: обмін даними із Shopify, CRM, Google Sheets та іншими системами. Liquid для тем і секцій Shopify.",
+            "Vercel, Render і GitHub: хостинг, автоматичний деплой і контроль версій."
+          ),
+          en: doc(
+            "Node.js: APIs, webhooks and integrations with CRMs, Telegram and payment services.",
+            "PHP: WordPress and WooCommerce plugins and themes built around your processes.",
+            "Python: scrapers, data processing and AI services.",
+            "REST and GraphQL APIs: data exchange with Shopify, CRMs, Google Sheets and other systems. Liquid for Shopify themes and sections.",
+            "Vercel, Render and GitHub: hosting, automatic deployment and version control."
+          ),
+        },
+        {
+          uk: doc(
+            "Next.js: наш основний фреймворк для швидких сайтів, зі статичною генерацією, серверним рендерингом та оптимізацією зображень.",
+            "Express (Node.js): легкі сервери й API для інтеграцій.",
+            "Django (Python): бекенд з адмінкою для проєктів з великою кількістю даних."
+          ),
+          en: doc(
+            "Next.js: our main framework for fast sites, with static generation, server rendering and image optimisation.",
+            "Express (Node.js): lightweight servers and APIs for integrations.",
+            "Django (Python): a back end with an admin panel for data-heavy projects."
+          ),
+        },
+        {
+          uk: doc(
+            "WordPress і WooCommerce: контентні сайти, блоги й магазини з власними плагінами.",
+            "Webflow: маркетингові сайти, які команда оновлює сама, без розробника.",
+            "Shopify: інтернет-магазини з оплатою, доставкою й інтеграціями.",
+            "Storyblok: headless CMS із візуальним редактором для сайтів на Next.js.",
+            "Framer: швидкі лендінги й промосторінки."
+          ),
+          en: doc(
+            "WordPress and WooCommerce: content sites, blogs and shops with custom plugins.",
+            "Webflow: marketing sites the team updates on its own, without a developer.",
+            "Shopify: online stores with payments, shipping and integrations.",
+            "Storyblok: a headless CMS with a visual editor for Next.js sites.",
+            "Framer: quick landing pages and promo pages."
+          ),
+        },
+        {
+          uk: doc(
+            "MySQL: база WordPress, WooCommerce і класичних PHP-проєктів.",
+            "PostgreSQL і Supabase: надійні реляційні бази з авторизацією, файлами й API з коробки.",
+            "MongoDB і Firebase: гнучкі структури даних і застосунки, що оновлюються в реальному часі."
+          ),
+          en: doc(
+            "MySQL: the database behind WordPress, WooCommerce and classic PHP projects.",
+            "PostgreSQL and Supabase: reliable relational databases with auth, file storage and an API out of the box.",
+            "MongoDB and Firebase: flexible data structures and real-time apps."
+          ),
+        },
+        {
+          uk: doc(
+            "Figma: прототипи, макети й дизайн-системи, з якими працюють і дизайнери, і розробники.",
+            "Miro: карти сайту, сценарії користувача й воркшопи з клієнтом.",
+            "Illustrator і Photoshop: іконки, ілюстрації й обробка фото.",
+            "After Effects і Spline: моушн і 3D-елементи для сайту."
+          ),
+          en: doc(
+            "Figma: prototypes, layouts and design systems shared by designers and developers.",
+            "Miro: sitemaps, user flows and workshops with the client.",
+            "Illustrator and Photoshop: icons, illustrations and photo retouching.",
+            "After Effects and Spline: motion and 3D elements for the site."
+          ),
+        },
+      ],
+      instruments_logos: [
+        ["html", "css", "js", "typescript", "react", "nextjs", "gsap", "lottie"],
+        ["node", "php", "python", "graphql", "liquid", "vercel", "render", "github"],
+        ["nextjs", "express", "django"],
+        ["wordpress", "woocommerce", "webflow", "shopify", "storyblok", "framer"],
+        ["mysql", "postgres", "supabase", "mongodb", "firebase"],
+        ["figma", "miro", "illustrator", "photoshop", "aftereffects", "spline"],
+      ].map((keys) => {
+        const logos = keys.map((k) => LOGOS[k]).filter(Boolean);
+        return { uk: logos, en: logos };
+      }),
+    },
     service_need_card: {
       title: [
         { uk: "Заявки, а не візитка", en: "Leads, not a business card" },
