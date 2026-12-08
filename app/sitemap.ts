@@ -25,7 +25,7 @@ async function listFolder(folder: string): Promise<SbStory[]> {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date().toISOString();
-  const staticRoutes = ["", "/projects", "/services", "/privacy-policy"].map(
+  const staticRoutes = ["", "/projects", "/services", "/privacy-policy", "/uikit"].map(
     (path) => ({ path, lastModified: now })
   );
 
