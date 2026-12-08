@@ -20,6 +20,23 @@ const PUPA_GIFS = [
   { id: "white", en: "White", uk: "Білий" },
 ];
 
+const MAIN_LOGOS = [
+  { id: "logo2", alt: "logo dark bg" },
+  { id: "logo1", alt: "logo dark bg green we" },
+  { id: "logo3", alt: "logo light bg" },
+  { id: "logo4", alt: "logo dark minimal" },
+];
+const COMPACT_LOGOS = ["cl4", "cl2", "cl1", "cl5", "cl3"];
+
+/** Per-file download links: vector, PNG and WebP. */
+const Downloads = ({ base, svg }: { base: string; svg: string }) => (
+  <div className={styles.pupa_links}>
+    <a href={svg} download>SVG</a>
+    <a href={`${base}.png`} download>PNG</a>
+    <a href={`${base}.webp`} download>WebP</a>
+  </div>
+);
+
 const COLORS = [
   { name: "Brand Green",    nameUk: "Основний зелений", hex: "#507a49", rgb: "80, 122, 73",  var: "--main-color",   dark: false },
   { name: "Light Green",    nameUk: "Світлий зелений",  hex: "#71aa67", rgb: "113, 170, 103", var: "--color-green-lt", dark: false },
@@ -78,10 +95,12 @@ export default function UiKit({ params: { locale } }: any) {
         <section>
           <h2>{t("Main logo", "Головне лого")}</h2>
           <div className={styles.main_logo_grid}>
-            <Image src="/uikit/logo2.svg" width={469} height={166} alt="logo dark bg" />
-            <Image src="/uikit/logo1.svg" width={469} height={166} alt="logo dark bg green we" />
-            <Image src="/uikit/logo3.svg" width={469} height={166} alt="logo light bg" />
-            <Image src="/uikit/logo4.svg" width={469} height={166} alt="logo dark minimal" />
+            {MAIN_LOGOS.map((l) => (
+              <figure key={l.id} className={styles.logo_item}>
+                <Image src={`/uikit/${l.id}.svg`} width={469} height={166} alt={l.alt} />
+                <Downloads base={`/uikit/files/${l.id}`} svg={`/uikit/${l.id}.svg`} />
+              </figure>
+            ))}
           </div>
         </section>
 
@@ -89,12 +108,19 @@ export default function UiKit({ params: { locale } }: any) {
         <section>
           <h2>{t("Compact logo", "Компактне лого")}</h2>
           <div className={styles.cl_grid}>
-            <Image src="/uikit/cl4.svg" width={250} height={250} alt="compact logo" />
-            <Image src="/uikit/cl2.svg" width={250} height={250} alt="compact logo" />
-            <Image src="/uikit/cl1.svg" width={250} height={250} alt="compact logo" />
-            <Image src="/uikit/cl5.svg" width={250} height={250} alt="compact logo" />
-            <Image src="/uikit/cl3.svg" width={250} height={250} alt="compact logo" />
-            <Image src="/sticker.webp" width={250} height={250} alt="Pupa sticker" />
+            {COMPACT_LOGOS.map((id) => (
+              <figure key={id} className={styles.logo_item}>
+                <Image src={`/uikit/${id}.svg`} width={250} height={250} alt="compact logo" />
+                <Downloads base={`/uikit/files/${id}`} svg={`/uikit/${id}.svg`} />
+              </figure>
+            ))}
+            <figure className={styles.logo_item}>
+              <Image src="/sticker.webp" width={250} height={250} alt="Pupa sticker" />
+              <div className={styles.pupa_links}>
+                <a href="/uikit/files/sticker.png" download>PNG</a>
+                <a href="/sticker.webp" download="webrarium-sticker.webp">WebP</a>
+              </div>
+            </figure>
           </div>
           <div className={styles.btn_wrp}>
             <a href="/uikit/webrarium-logos.zip" download className={styles.button}>
@@ -107,10 +133,21 @@ export default function UiKit({ params: { locale } }: any) {
         <section>
           <h2>{t("Animated Pupa", "Анімована Пупа")}</h2>
           <p className={styles.sectionDesc}>{t(
-            "Our cat blinks and looks around. Use it as an avatar, in email signatures, presentations and messengers. GIF in 512 and 256 px, plus an animated WebP.",
-            "Наша кішка кліпає й роззирається. Для аватарок, підписів у пошті, презентацій і месенджерів. GIF у 512 і 256 px та анімований WebP."
+            "Our cat blinks and looks around. Use it as an avatar, in email signatures, presentations and messengers. GIF in 512 and 256 px, animated WebP, a static PNG, and a 1080 px avatar with an MP4.",
+            "Наша кішка кліпає й роззирається. Для аватарок, підписів у пошті, презентацій і месенджерів. GIF у 512 і 256 px, анімований WebP, статичний PNG і аватар 1080 px із MP4."
           )}</p>
           <div className={styles.pupa_grid}>
+            <figure className={styles.pupa_card}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/uikit/pupa/pupa-avatar-512.gif" width={160} height={160} alt={t("Pupa avatar", "Аватар Пупа")} loading="lazy" style={{ borderRadius: 24 }} />
+              <figcaption>{t("Avatar for social media", "Аватар для соцмереж")}</figcaption>
+              <div className={styles.pupa_links}>
+                <a href="/uikit/pupa/pupa-avatar-512.gif" download>GIF</a>
+                <a href="/uikit/pupa/pupa-avatar-512.webp" download>WebP</a>
+                <a href="/uikit/pupa/pupa-avatar-1080.png" download>PNG</a>
+                <a href="/uikit/pupa/pupa-avatar-1080.mp4" download>MP4</a>
+              </div>
+            </figure>
             {PUPA_GIFS.map((g) => (
               <figure key={g.id} className={styles.pupa_card}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -120,6 +157,7 @@ export default function UiKit({ params: { locale } }: any) {
                   <a href={`/uikit/pupa/pupa-blink-${g.id}-512.gif`} download>GIF 512</a>
                   <a href={`/uikit/pupa/pupa-blink-${g.id}-256.gif`} download>GIF 256</a>
                   <a href={`/uikit/pupa/pupa-blink-${g.id}-512.webp`} download>WebP</a>
+                  <a href={`/uikit/pupa/pupa-${g.id}-512.png`} download>PNG</a>
                 </div>
               </figure>
             ))}
