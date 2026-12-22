@@ -7,7 +7,7 @@ import StoryblokProvider from "@/app/components/StoryblokComponents/StoryblokPro
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Viewport } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import CalBlock from "@/app/components/CalBlock";
+import FloatingActions from "@/app/components/FloatingActions";
 import { Analytics } from "@vercel/analytics/react";
 import { i18nConfig } from "@/i18nConfig";
 import { defaultOgImages, HOME_META, ldJson, ogLocale, organizationLd } from "@/app/lib/seo";
@@ -66,7 +66,7 @@ export default function RootLayout({
             type="application/ld+json"
             dangerouslySetInnerHTML={ldJson(organizationLd(locale))}
           />
-          <CalBlock />
+          <FloatingActions />
           <Header locale={locale} />
           {children}
           <Footer locale={locale} />

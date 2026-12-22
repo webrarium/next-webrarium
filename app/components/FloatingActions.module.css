@@ -1,0 +1,12 @@
+.wrap {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+@media (max-width: 700px) {
+  .wrap { right: 14px; bottom: 14px; gap: 8px; }
+}
