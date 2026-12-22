@@ -7,6 +7,7 @@ import {
   checkOrigin,
   looksLikeSpam,
 } from "@/app/utils/form-guard";
+import { sendLead } from "@/app/utils/desk";
 
 export const dynamic = "force-dynamic";
 
@@ -92,10 +93,11 @@ export async function POST(request: NextRequest) {
       });
     });
 
-  try {
-    await sendMailPromise();
-    return NextResponse.json({ message: "Email sent" });
-  } catch (err) {
-    return NextResponse.json({ error: err }, { status: 500 });
-  }
+  // The same message also becomes a lead in the helpdesk. One of the two is enough for the visitor.
+  const [mail, lead] = await Promise.all([
+    sendMailPromise().then(() => true, (err) => (console.error("contact form: email failed", err), false)),
+    sendLead(request, { message: message.trim(), contact: email.trim(), name: name.trim().slice(0, 100), kind: "form" }),
+  ]);
+  if (mail || lead === "ok") return NextResponse.json({ message: "Email sent" });
+  return NextResponse.json({ error: "Could not send" }, { status: 500 });
 }
