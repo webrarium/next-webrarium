@@ -18,6 +18,13 @@ const nextConfig = {
       },
     ],
   },
+  // Blog cover images are og:image files, not pages: keep them out of the index
+  headers: async () => [
+    {
+      source: "/api/blog-cover/:path*",
+      headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+    },
+  ],
   redirects: () => {
     return [
       {
