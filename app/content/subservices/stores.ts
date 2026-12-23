@@ -10,8 +10,10 @@ const ANALYTICS = s("Аналітика й маркетинг", "Analytics and m
   ["ga4", "gtm", "pixel", "googleads"]);
 const DESIGN = s("Дизайн", "Design", "Дизайн картки товару, каталогу й checkout у Figma з фокусом на мобільний трафік.",
   "Product page, catalogue and checkout designed in Figma with a mobile-first focus.", ["figma", "photoshop"]);
-const STORE_COST = q("Скільки коштує інтернет-магазин?", "Залежить від кількості товарів, дизайну, платформи й інтеграцій з оплатою, доставкою та CRM. Орієнтовну суму покаже калькулятор вартості сайту, точну даємо після аналізу асортименту.",
+const STORE_COST_BASE = q("Скільки коштує інтернет-магазин?", "Залежить від кількості товарів, дизайну, платформи й інтеграцій з оплатою, доставкою та CRM. Орієнтовну суму покаже калькулятор вартості сайту, точну даємо після аналізу асортименту.",
   "How much does an online store cost?", "It depends on catalogue size, design, platform and integrations with payments, delivery and CRM. The website cost calculator gives a rough figure; we give an exact one after reviewing your catalogue.");
+const STORE_COST = q("Скільки коштує інтернет-магазин?", "Від $1 400. Підсумок залежить від кількості товарів, дизайну, платформи й інтеграцій з оплатою, доставкою та CRM. Орієнтовну суму покаже калькулятор вартості сайту, точну даємо після аналізу асортименту.",
+  "How much does an online store cost?", "From $1,400. The total depends on catalogue size, design, platform and integrations with payments, delivery and CRM. The website cost calculator gives a rough figure; we give an exact one after reviewing your catalogue.");
 const STORE_PROJECTS = ["projects/development-of-an-online-store-for-a-jewelry-brand", "projects/creating-a-personal-online-store-for-an-artist"];
 
 export const STORE_SUBS: Sub[] = [
@@ -209,7 +211,7 @@ export const STORE_SUBS: Sub[] = [
         "Can customer passwords be migrated?", "No, Shopify doesn't allow password import. Customers receive an invitation email to activate their account."),
       q("Скільки триває міграція?", "Залежить від кількості товарів, складності каталогу й інтеграцій. Терміни фіксуємо після аудиту старого магазину.",
         "How long does migration take?", "It depends on catalogue size, complexity and integrations. We fix the timeline after auditing the old store."),
-      STORE_COST,
+      STORE_COST_BASE,
     ],
     pins: ["shopify", "woocommerce", "googlesearchconsole"],
     articles: ["mihratsiia-na-shopify-bez-vtraty-seo", "shopify-chy-woocommerce"],

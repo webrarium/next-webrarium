@@ -176,8 +176,8 @@ export const TG_FAQ: { q: T; a: T }[] = [
   {
     q: { uk: "Скільки коштує розробка Telegram-бота?", en: "How much does a Telegram bot cost?" },
     a: {
-      uk: "Ціна залежить від кількості сценаріїв та інтеграцій: бот із кнопками й формою заявки коштує значно менше, ніж бот з оплатою, CRM і AI. Порахувати орієнтовно можна в нашому калькуляторі вартості чат-бота, точний кошторис даємо після брифу.",
-      en: "It depends on the number of flows and integrations: a bot with buttons and a request form costs far less than one with payments, CRM and AI. Our chatbot cost calculator gives a rough figure; we give an exact estimate after the brief.",
+      uk: "Від $350. Ціна залежить від кількості сценаріїв та інтеграцій: бот із кнопками й формою заявки коштує значно менше, ніж бот з оплатою, CRM і AI. Порахувати орієнтовно можна в нашому калькуляторі вартості чат-бота, точний кошторис даємо після брифу.",
+      en: "From $350. It depends on the number of flows and integrations: a bot with buttons and a request form costs far less than one with payments, CRM and AI. Our chatbot cost calculator gives a rough figure; we give an exact estimate after the brief.",
     },
   },
   {
