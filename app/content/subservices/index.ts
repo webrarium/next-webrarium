@@ -5,7 +5,8 @@ import { WEBSITE_SUBS } from "./websites";
 import { STORE_SUBS } from "./stores";
 import { ADS_SUBS } from "./ads";
 import { DESIGN_SUBS } from "./design";
+import { NICHE_SUBS } from "./niche";
 
-export const SUBSERVICES: Sub[] = [...AI_SUBS, ...AUTOMATION_SUBS, ...WEBSITE_SUBS, ...STORE_SUBS, ...ADS_SUBS, ...DESIGN_SUBS];
+export const SUBSERVICES: Sub[] = [...AI_SUBS, ...AUTOMATION_SUBS, ...WEBSITE_SUBS, ...STORE_SUBS, ...ADS_SUBS, ...DESIGN_SUBS, ...NICHE_SUBS];
 export const SUB_BY_SLUG: Record<string, Sub> = Object.fromEntries(SUBSERVICES.map((s) => [s.slug, s]));
 export { subMeta, subStory } from "./build";
