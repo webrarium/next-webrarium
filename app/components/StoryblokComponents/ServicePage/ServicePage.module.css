@@ -23,6 +23,17 @@
 	max-width: 62ch;
 	text-wrap: pretty;
 }
+.price {
+	display: inline-flex;
+	align-self: flex-start;
+	width: fit-content;
+	padding: 0.4em 0.9em;
+	border: 1px solid currentColor;
+	border-radius: 999px;
+	font-size: clamp(14px, 1vw, 16px);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
 .hero_ctas {
 	display: flex;
 	flex-wrap: wrap;

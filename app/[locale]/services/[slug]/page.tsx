@@ -1,6 +1,7 @@
 import StoryblokStory from "@storyblok/react/story";
 import { AI_FAQ, AI_SLUG, aiRelatedProjectSlugs, aiServiceMeta, aiServiceStory } from "@/app/content/ai-automation";
 import { TG_FAQ, TG_SLUG, tgRelatedProjectSlugs, tgServiceMeta, tgServiceStory } from "@/app/content/telegram-bots";
+import { PRICES } from "@/app/content/prices";
 import { SUB_BY_SLUG, SUBSERVICES, subMeta, subStory } from "@/app/content/subservices";
 import { notFound } from "next/navigation";
 import GlobalContacts from "@/app/components/GlobalContacts";
@@ -153,6 +154,7 @@ export default async function ServicePage({ params: { locale, slug } }: any) {
                 localized(content.meta_description, locale) || localized(content.subtitle, locale),
               path,
               locale,
+              minPrice: PRICES[slug]?.min,
             }),
             breadcrumbLd(
               [

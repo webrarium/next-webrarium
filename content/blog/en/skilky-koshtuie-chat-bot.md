@@ -100,3 +100,5 @@ Also count what's hard to measure directly: replies at night and on weekends whe
 ## In short
 
 A chatbot's price is driven not by the channel or by how "smart" it is, but by the number of integrations and scenarios. First count the volume of similar requests and the time they take. If it's dozens of hours a month, a bot will pay off. We name the exact cost after a short audit, together with a forecast of monthly AI costs.
+
+We give an exact figure after a short brief: [website chatbot](/en/services/website-chatbot) or [Telegram bot](/en/services/telegram-bots).

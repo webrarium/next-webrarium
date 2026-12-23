@@ -108,3 +108,5 @@ For a store with dozens of requests a day, we usually recommend the AI version w
 ## In short
 
 A Telegram bot for Nova Poshta is one of the fastest-paying bots for an online store: it closes the most frequent question, reduces uncollected parcels and works around the clock. The keys to success are finding orders by phone through the store integration and proactive notifications. If your shipments are still created by hand, start by automating them; the bot is added on top in a matter of days.
+
+We build this bot for your store as part of [Telegram bot development](/en/services/telegram-bots).

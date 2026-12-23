@@ -90,3 +90,5 @@ A button bot works well for comment-to-DM flows and simple menus. But customers 
 ## In short
 
 An Instagram chatbot pays off when Direct is overloaded with identical questions or you run launches with comment triggers. Work only through the official API, design scenarios around the 24-hour rule and move customers to Telegram or email for long-term communication. For free-form questions, connect AI with your knowledge base, and the bot answers like your best manager rather than an auto-responder.
+
+We build this kind of bot for your account: [Instagram chatbot development](/en/services/instagram-chatbot).

@@ -180,3 +180,5 @@ For the 100% LIFE clinic network, we built a Webflow website with a clinic direc
 ## In short
 
 A website's price is made up of its type, platform, design, number of templates, integrations and content. Don't compare totals; compare the scope of work against the checklist above. And treat the website as an investment: how many leads it should bring and what one lead costs, not how much it costs "per page".
+
+Our prices: a [landing page](/en/services/landing-page) from $300, a [corporate website](/en/services/corporate-website) from $1,000.

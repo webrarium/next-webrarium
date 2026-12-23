@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import PupaIcon from "@/app/components/PupaIcon/PupaIcon";
 import ToolIcons from "@/app/components/Blog/ToolIcons";
 import { TOOLS } from "@/app/lib/blog-tools";
+import { PRICES } from "@/app/content/prices";
 
 const EMOJI = /^[\p{Extended_Pictographic}️‍\s]+/u;
 const clean = (s: any) => (typeof s === "string" ? s.replace(EMOJI, "") : s);
@@ -15,8 +16,9 @@ function blockTitle(b: any): string {
 }
 
 export default function ServicePage({ blok }: { blok: any }) {
-  const { locale } = useParams();
+  const { locale, slug } = useParams();
   const en = locale === "en";
+  const price = PRICES[String(slug || "")];
   const body: any[] = blok.body || [];
   // project cards stay full width below the article column
   const main = body.filter((b) => b.component !== "projects_grid");
@@ -50,6 +52,7 @@ export default function ServicePage({ blok }: { blok: any }) {
             ) : null}
             <h1>{blok.title}</h1>
             <div className={style.subtitle}>{blok.subtitle}</div>
+            {price ? <div className={style.price}>{en ? price.en : price.uk}</div> : null}
             <div className={style.hero_ctas}>
               <a href="#contact" className={style.cta_primary}>
                 {en ? "Discuss your project" : "Обговорити проєкт"}

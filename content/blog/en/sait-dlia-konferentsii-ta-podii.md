@@ -94,3 +94,5 @@ The biggest loss is deleting the site after the event. Instead:
 ## In short
 
 An event website is a registration tool with a deadline. A clear first screen, an agenda and speakers, simple registration with reminders, readiness for traffic peaks, Event markup and analytics for every step. And after the event, an archive that keeps building the audience for next time.
+
+An event site is usually a [landing page](/en/services/landing-page): one page with the agenda, speakers and registration.

@@ -95,3 +95,5 @@ Most stores that come to us move from WooCommerce to Shopify for the same reason
 ## In short
 
 Shopify, when you want fast, stable and server-free, especially if you sell abroad. WooCommerce, when you need non-standard logic and full control and have a developer for maintenance. For the Ukrainian market, plan for payments and Nova Poshta from day one: on Shopify they're solved with integrations, and it's better to budget for them right away.
+
+We build stores on either platform: [Shopify](/en/services/shopify-store) or [WooCommerce](/en/services/woocommerce-store).
