@@ -1,6 +1,7 @@
 import Link from "next/link";
 import styles from "./Calculator.module.css";
 import { MODELS } from "@/app/lib/ai-prices";
+import { articlePath } from "@/app/lib/blog";
 
 /** Big promo banner leading to the chatbot cost calculator. */
 const COPY = {
@@ -27,7 +28,7 @@ const COPY = {
 export default function CalcBanner({ locale, kind = "chatbot" }: { locale: "uk" | "en"; kind?: "chatbot" | "site" }) {
   const en = locale === "en";
   const c = COPY[kind];
-  const href = `${en ? "/en" : ""}/blog/${c.slug}`;
+  const href = articlePath(c.slug, locale) || `${en ? "/en" : ""}/blog/${c.slug}`;
   return (
     <Link href={href} className={styles.banner}>
       <span className={styles.banner_icon} aria-hidden>

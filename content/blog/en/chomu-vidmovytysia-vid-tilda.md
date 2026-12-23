@@ -1,7 +1,8 @@
 ---
+slug: "tilda-alternatives"
 title: "Why you should drop Tilda: the risks and the alternatives for businesses"
-metaTitle: "Why you should stop using Tilda: alternatives in 2026 | Webrarium"
-description: "Tilda is built and developed by a Russian team. We look calmly at the risks this creates for a business, what to replace Tilda with (Weblium, Webflow, Framer, WordPress, Horoshop) and how to migrate without losing SEO."
+metaTitle: "Tilda alternatives in 2026 and how to migrate | Webrarium"
+description: "Tilda is built by a Russian team. The risks for your business, what to switch to (Webflow, Framer, WordPress, Weblium) and how to migrate without losing SEO."
 coverTitle: "Why you should drop Tilda"
 category: websites
 date: 2026-11-28
@@ -103,12 +104,12 @@ The cheapest time to move is when you're planning a redesign or a structure upda
 5. **Move metadata and markup**  
    Title, description, H1, image alt texts, Open Graph.
 6. **Reconnect forms and analytics**  
-   GA4, Meta Pixel, Google Ads, CRM. Check that leads arrive. We've covered [lead tracking in GA4](/en/blog/vidstezhennia-zaiavok-ga4) separately.
+   GA4, Meta Pixel, Google Ads, CRM. Check that leads arrive. We've covered [lead tracking in GA4](/en/blog/ga4-lead-tracking) separately.
 7. **Switch the domain** and immediately check redirects, the sitemap and robots.txt.
 8. **Tell Google**  
    Submit the new sitemap in Search Console and watch the indexing reports for two or three weeks.
 
-More on keeping your rankings when changing platforms is in our article on [migrating to Shopify without losing SEO](/en/blog/mihratsiia-na-shopify-bez-vtraty-seo); the principles are the same for any move.
+More on keeping your rankings when changing platforms is in our article on [migrating to Shopify without losing SEO](/en/blog/shopify-migration-without-losing-seo); the principles are the same for any move.
 
 ## In short
 

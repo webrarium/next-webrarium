@@ -1,7 +1,8 @@
 ---
+slug: "shopify-nova-poshta-monobank-integration"
 title: "Shopify + Nova Poshta + Monobank: how to automate shipments and payments"
-metaTitle: "Shopify + Nova Poshta + Monobank: automatic shipments | Webrarium"
-description: "How we connect Shopify with Nova Poshta and Monobank: automatic shipment creation, payment links, statuses in the order. The architecture, the pitfalls and what ready-made apps don't do."
+metaTitle: "Shopify + Nova Poshta + Monobank integration | Webrarium"
+description: "How we connect Shopify with Nova Poshta and Monobank: automatic shipments, payment links and order statuses. The setup, the pitfalls, and what apps miss."
 coverTitle: "Shopify + Nova Poshta + Monobank: automatic shipments"
 category: automation
 date: 2026-11-28
@@ -81,7 +82,7 @@ Before the integration, the manager works in three windows: Shopify, the Nova Po
 
 ## What you can add on top
 
-- A [Telegram bot for parcel tracking](/en/blog/telegram-bot-nova-poshta): the customer sends a phone number and the bot replies with the status.
+- A [Telegram bot for parcel tracking](/en/blog/nova-poshta-telegram-bot): the customer sends a phone number and the bot replies with the status.
 - Reminders about a parcel waiting at the branch, to reduce returns.
 - **A daily report for the owner** with the number of shipments and payments and the shipments that got stuck.
 

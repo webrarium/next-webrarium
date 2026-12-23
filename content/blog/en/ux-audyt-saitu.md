@@ -1,7 +1,8 @@
 ---
+slug: "website-ux-audit"
 title: "Website UX audit: 12 reasons your website doesn't sell and how to find them"
 metaTitle: "Website UX audit: why your site doesn't sell | Webrarium"
-description: "What a UX audit looks like in practice: heuristics, analytics, session recordings and user testing. Twelve problems we find most often, and what the audit deliverable looks like."
+description: "What a website UX audit involves: heuristics, analytics, session recordings and user tests, the 12 problems we find most often, and what you get at the end."
 coverTitle: "UX audit: 12 reasons your website doesn't sell"
 category: design
 date: 2026-11-28
@@ -103,7 +104,7 @@ Start with problems that have **high impact and low difficulty**. Often that's c
 
 ## The tools we use
 
-- **GA4** for funnels, exit pages and devices. Without correct lead tracking the audit is incomplete; see [setting up tracking in GA4](/en/blog/vidstezhennia-zaiavok-ga4).
+- **GA4** for funnels, exit pages and devices. Without correct lead tracking the audit is incomplete; see [setting up tracking in GA4](/en/blog/ga4-lead-tracking).
 - **Microsoft Clarity** for free heatmaps and session recordings.
 - **PageSpeed Insights** for speed on real devices.
 - **Figma** for prototypes of the recommended changes.

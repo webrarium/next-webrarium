@@ -14,6 +14,15 @@ export function blogAlternates(path: string, locale: Locale = "uk", has: { uk: b
   return { canonical: locale === "en" ? `/en${path}` : path, languages };
 }
 
+/** Canonical + hreflang for an article whose URL differs by language. Paths are full (/blog/x, /en/blog/y). */
+export function articleAlternates(locale: Locale, paths: { uk: string | null; en: string | null }) {
+  const languages: Record<string, string> = {};
+  if (paths.uk) languages.uk = paths.uk;
+  if (paths.en) languages.en = paths.en;
+  languages["x-default"] = (paths.uk || paths.en)!;
+  return { canonical: (locale === "en" ? paths.en : paths.uk)!, languages };
+}
+
 export function blogUrl(path: string) {
   return `${BASEURL}${path}`;
 }

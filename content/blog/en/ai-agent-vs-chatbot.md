@@ -1,7 +1,8 @@
 ---
+slug: "ai-agent-vs-chatbot"
 title: "What an AI agent is and how it differs from a chatbot"
 metaTitle: "AI agent vs chatbot: what's the difference? | Webrarium"
-description: "An AI agent isn't a \"smarter chatbot\". It's a system that takes actions in your CRM, store and inbox on its own. We explain the difference with real scenarios, and when you don't need an agent at all."
+description: "An AI agent isn't a smarter chatbot: it acts in your CRM, store and inbox on its own. The difference in real scenarios, and when you don't need an agent."
 coverTitle: "AI agent vs chatbot: what's the difference for a business"
 category: ai
 date: 2026-11-28

@@ -1,7 +1,8 @@
 ---
+slug: "ai-business-process-automation"
 title: "Business process automation with AI: 10 examples for small businesses"
 metaTitle: "AI business process automation: 10 examples | Webrarium"
-description: "Ten processes small businesses automate with AI first, from leads and email to documents and reports. What you need to start, how much time it frees up and where AI is unnecessary."
+description: "Ten processes small businesses automate with AI first, from leads and email to documents and reports. What it takes, the time saved and where AI isn't needed."
 coverTitle: "Business process automation with AI"
 category: automation
 date: 2026-11-28
@@ -48,7 +49,7 @@ A chatbot or AI agent in Telegram, Instagram or on the website answers from your
 
 ## 5. Order and delivery statuses
 
-An integration between the store and Nova Poshta, Ukraine's largest delivery service: the shipment is created automatically after payment, the customer gets the tracking number and link, and a reminder when the parcel reaches the branch. This is a rule, not AI, and that's exactly why it's reliable. How this works on Shopify is covered in our [breakdown of the integration](/en/blog/shopify-nova-poshta-monobank-avtomatyzatsiia).
+An integration between the store and Nova Poshta, Ukraine's largest delivery service: the shipment is created automatically after payment, the customer gets the tracking number and link, and a reminder when the parcel reaches the branch. This is a rule, not AI, and that's exactly why it's reliable. How this works on Shopify is covered in our [breakdown of the integration](/en/blog/shopify-nova-poshta-monobank-integration).
 
 ## 6. Processing invoices, delivery notes and price lists
 

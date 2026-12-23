@@ -1,3 +1,24 @@
+import fs from "fs";
+import path from "path";
+
+// English blog articles may set `slug:` in frontmatter. Old URLs (/en/blog/<file name>)
+// and the language switcher's guesses (/blog/<english slug>) redirect to the right one.
+function blogSlugRedirects() {
+  const dir = path.join(process.cwd(), "content/blog/en");
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter((f) => f.endsWith(".md")).flatMap((f) => {
+    const id = f.replace(/\.md$/, "");
+    const m = fs.readFileSync(path.join(dir, f), "utf8").match(/^---[\s\S]*?^slug:\s*["']?([a-z0-9-]+)["']?\s*$/m);
+    const slug = m && m[1];
+    if (!slug || slug === id) return [];
+    return [
+      { source: `/en/blog/${id}`, destination: `/en/blog/${slug}`, permanent: true },
+      { source: `/blog/${slug}`, destination: `/blog/${id}`, permanent: true },
+      { source: `/uk/blog/${slug}`, destination: `/blog/${id}`, permanent: true },
+    ];
+  });
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   experimental: {
@@ -27,6 +48,7 @@ const nextConfig = {
   ],
   redirects: () => {
     return [
+      ...blogSlugRedirects(),
       {
         source: "/ua",
         destination: "/uk",

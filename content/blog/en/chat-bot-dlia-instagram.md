@@ -1,7 +1,8 @@
 ---
+slug: "instagram-chatbot"
 title: "Instagram chatbot: how to automate Direct without getting banned"
 metaTitle: "Instagram chatbot: automate DMs without a ban | Webrarium"
-description: "What you can really automate in Instagram Direct, how the 24-hour rule works, comment-to-DM flows and AI replies, and why unofficial bots put your account at risk."
+description: "What you can automate in Instagram DMs: the 24-hour rule, comment-to-DM flows and AI replies, and why unofficial bots put your account at risk."
 coverTitle: "Instagram chatbot: automating Direct"
 category: ai
 date: 2026-11-28

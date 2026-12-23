@@ -7,15 +7,16 @@ import {
   Article,
   BLOG_LOCALES,
   BLOG_T,
-  articleLocales,
+  articlePath,
   asLocale,
   blogPath,
   coverUrl,
   getArticle,
+  getArticleById,
   getArticles,
   getCategory,
 } from "@/app/lib/blog";
-import { PUBLISHER, blogAlternates, blogUrl, crumbs } from "@/app/lib/blog-seo";
+import { PUBLISHER, articleAlternates, blogUrl, crumbs } from "@/app/lib/blog-seo";
 import { ldJson } from "@/app/lib/seo";
 import ToolIcons from "@/app/components/Blog/ToolIcons";
 import ShareBar from "@/app/components/Blog/ShareBar";
@@ -56,7 +57,7 @@ export function generateMetadata({ params }: { params: { locale: string; slug: s
     title: a.metaTitle,
     description: a.description,
     keywords: a.keywords,
-    alternates: blogAlternates(`/blog/${a.slug}`, locale, articleLocales(a.slug)),
+    alternates: articleAlternates(locale, { uk: articlePath(a.id, "uk"), en: articlePath(a.id, "en") }),
     openGraph: {
       title: a.metaTitle,
       description: a.description,
@@ -88,7 +89,7 @@ export default async function ArticlePage({ params }: { params: { locale: string
   const add = (x?: Article) => {
     if (x && x.slug !== a.slug && !more.some((m) => m.slug === x.slug) && more.length < 4) more.push(x);
   };
-  a.related.forEach((s) => add(getArticle(s, locale)));
+  a.related.forEach((id) => add(getArticleById(id, locale)));
   getArticles(locale).filter((x) => x.category === a.category).forEach(add);
   getArticles(locale).forEach(add);
   const usdRate = /data-widget="(chatbot|site)-calculator"/.test(a.html) ? await nbuUsd() : null;
@@ -143,7 +144,7 @@ export default async function ArticlePage({ params }: { params: { locale: string
               </svg>
               {a.readingMinutes} {t.minRead}
             </span>
-            <ToolIcons tools={articleTools(a.slug, a.tools)} />
+            <ToolIcons tools={articleTools(a.id, a.tools)} />
           </div>
           <h1>{a.title}</h1>
           <p className={styles.lead}>{a.description}</p>

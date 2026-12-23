@@ -1,7 +1,7 @@
 import { SUBSERVICES } from "@/app/content/subservices";
 import { MetadataRoute } from "next";
 import { BASEURL } from "@/app/lib/constances";
-import { CATEGORIES, articleLocales, getArticle, getArticles } from "@/app/lib/blog";
+import { CATEGORIES, articlePath, getArticleById, getArticles } from "@/app/lib/blog";
 
 export const revalidate = 3600;
 
@@ -65,14 +65,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const urls = [has.uk ? `${BASEURL}${path}` : null, has.en ? `${BASEURL}/en${path}` : null].filter(Boolean) as string[];
     return urls.map((url) => ({ url, lastModified, alternates: { languages } }));
   };
-  const slugs = Array.from(new Set([...getArticles("uk"), ...getArticles("en")].map((a) => a.slug)));
+  const ids = Array.from(new Set([...getArticles("uk"), ...getArticles("en")].map((a) => a.id)));
+  // articles can have different slugs per language, so build their entries from full paths
+  const articleEntry = (id: string) => {
+    const a = getArticleById(id, "uk") || getArticleById(id, "en")!;
+    const p = { uk: articlePath(id, "uk"), en: articlePath(id, "en") };
+    const languages: Record<string, string> = {};
+    if (p.uk) languages.uk = `${BASEURL}${p.uk}`;
+    if (p.en) languages.en = `${BASEURL}${p.en}`;
+    languages["x-default"] = `${BASEURL}${p.uk || p.en}`;
+    const lastModified = new Date(a.updated).toISOString();
+    return [p.uk, p.en].filter(Boolean).map((x) => ({ url: `${BASEURL}${x}`, lastModified, alternates: { languages } }));
+  };
   const blog = [
     ...blogEntry("/blog", { uk: true, en: true }, now),
     ...CATEGORIES.flatMap((c) => blogEntry(`/blog/category/${c.slug}`, { uk: true, en: true }, now)),
-    ...slugs.flatMap((s) => {
-      const a = getArticle(s, "uk") || getArticle(s, "en")!;
-      return blogEntry(`/blog/${s}`, articleLocales(s), new Date(a.updated).toISOString());
-    }),
+    ...ids.flatMap(articleEntry),
   ];
 
   return [...routes.map(({ path, lastModified }) => ({

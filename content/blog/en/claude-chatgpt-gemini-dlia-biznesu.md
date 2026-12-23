@@ -1,7 +1,8 @@
 ---
+slug: "claude-vs-chatgpt-vs-gemini-for-business"
 title: "Claude, ChatGPT or Gemini: which AI model to choose for your business"
 metaTitle: "Claude vs ChatGPT vs Gemini for business | Webrarium"
-description: "We compare Claude, ChatGPT and Gemini for business tasks: chatbots, documents, automation, API costs and data security. How we pick a model for each task and why we often use several."
+description: "Claude, ChatGPT and Gemini compared on business tasks: chatbots, documents, automation, API costs and data security, and how we pick a model for each job."
 coverTitle: "Claude, ChatGPT or Gemini for business"
 category: ai
 date: 2026-11-28

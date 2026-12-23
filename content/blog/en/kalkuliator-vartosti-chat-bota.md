@@ -1,7 +1,8 @@
 ---
+slug: "chatbot-cost-calculator"
 title: "Chatbot cost calculator: what AI costs per month and when a bot pays off"
-metaTitle: "AI chatbot cost calculator — work it out in 1 minute | Webrarium"
-description: "An interactive calculator: enter your monthly conversations and it works out the AI bill for Claude, GPT and Gemini at official list prices, the manager time saved and the bot's payback period."
+metaTitle: "AI chatbot cost calculator: Claude, GPT, Gemini | Webrarium"
+description: "Enter your monthly conversations and see the AI bill for Claude, GPT and Gemini at list prices, the manager hours saved and when the chatbot pays for itself."
 coverTitle: "Chatbot cost calculator"
 category: ai
 date: 2026-11-29
@@ -21,7 +22,7 @@ faq:
     a: "For typical support (order status, stock, delivery, FAQ) light models are enough: they cost pennies and reply fast. Mid-tier models are for bots that consult and need to reason. Flagships are rarely needed: complex documents or long agent action chains."
 ---
 
-We wrote an article on [how much a business chatbot costs](/en/blog/skilky-koshtuie-chat-bot) and broke the price down honestly. But the most common question after it is **"so how much would it be for us?"**. So we built a calculator: it works out the monthly AI bill at **official Claude, GPT and Gemini list prices**, shows how many manager hours the bot frees up, and how many months development takes to pay off.
+We wrote an article on [how much a business chatbot costs](/en/blog/chatbot-cost) and broke the price down honestly. But the most common question after it is **"so how much would it be for us?"**. So we built a calculator: it works out the monthly AI bill at **official Claude, GPT and Gemini list prices**, shows how many manager hours the bot frees up, and how many months development takes to pay off.
 
 > How to use it: enter how many conversations a month you get in Direct, Telegram or on your website, and how many messages a customer writes on average. You can leave the rest at the defaults — they're typical values from our projects.
 
@@ -50,7 +51,7 @@ What the calculator deliberately leaves out: **cache writes** (the first request
 
 Look at the table with the defaults: 1,000 conversations of 4 messages each. On **light models** that's one or two dollars a month, on **flagships** tens of dollars. The gap between models is tens of times, while the quality difference for typical questions ("where's my order", "do you have size M") is barely noticeable.
 
-That's why we usually build a **cascade**: a light model answers most questions and hands complex ones to a stronger model. For how to pick a model for the job, see our comparison of [Claude, ChatGPT and Gemini for business](/en/blog/claude-chatgpt-gemini-dlia-biznesu).
+That's why we usually build a **cascade**: a light model answers most questions and hands complex ones to a stronger model. For how to pick a model for the job, see our comparison of [Claude, ChatGPT and Gemini for business](/en/blog/claude-vs-chatgpt-vs-gemini-for-business).
 
 The main takeaway: **the AI bill is almost never the biggest cost**. Development, CRM and store integrations and knowledge-base upkeep weigh much more. And the savings on manager time usually outweigh the model bill hundreds of times over.
 
@@ -69,7 +70,7 @@ What the calculator doesn't count: replies at night and at weekends when no mana
 
 ## From the calculator to an exact price
 
-The calculator gives you the exact AI bill and realistic savings. Development cost depends on **how many scenarios and integrations** you need: a bot that answers from a knowledge base and an agent that creates shipments and CRM deals itself are different projects. What makes up that price is covered in [how much a business chatbot costs](/en/blog/skilky-koshtuie-chat-bot).
+The calculator gives you the exact AI bill and realistic savings. Development cost depends on **how many scenarios and integrations** you need: a bot that answers from a knowledge base and an agent that creates shipments and CRM deals itself are different projects. What makes up that price is covered in [how much a business chatbot costs](/en/blog/chatbot-cost).
 
 ## In short
 

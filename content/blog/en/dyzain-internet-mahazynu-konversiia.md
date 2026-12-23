@@ -1,7 +1,8 @@
 ---
+slug: "ecommerce-design-conversion"
 title: "Online store design that sells: what really affects conversion"
 metaTitle: "E-commerce design that sells: a checklist | Webrarium"
-description: "What in an online store's design directly affects sales: the product page, photos, filters, cart and checkout, the mobile version and trust. A practical checklist for Shopify and WooCommerce."
+description: "The design details that drive online store sales: product page, photos, filters, cart, checkout, mobile and trust. A Shopify and WooCommerce checklist."
 coverTitle: "Online store design that sells"
 category: design
 date: 2026-11-28
@@ -86,7 +87,7 @@ For premium brands, design is part of the product: typography, white space and p
 - **Session recordings** on the product page and checkout.
 - **Comparing mobile and desktop** conversion: a big gap almost always means problems with the mobile version.
 
-If the store is already running but sales aren't growing, start with a [UX audit](/en/blog/ux-audyt-saitu): it shows what to fix first.
+If the store is already running but sales aren't growing, start with a [UX audit](/en/blog/website-ux-audit): it shows what to fix first.
 
 ## In short
 

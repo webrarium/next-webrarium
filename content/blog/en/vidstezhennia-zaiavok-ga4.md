@@ -1,7 +1,8 @@
 ---
+slug: "ga4-lead-tracking"
 title: "How to set up lead tracking in GA4: forms, calls, messengers"
 metaTitle: "Lead tracking in GA4: forms, calls, Telegram | Webrarium"
-description: "A step-by-step GA4 setup for a services website: key events for forms, phone clicks, Telegram and WhatsApp, passing conversions to Google Ads and checking that nothing is duplicated."
+description: "Set up GA4 lead tracking for a services website: key events for forms, calls, Telegram and WhatsApp, sending conversions to Google Ads, avoiding duplicates."
 coverTitle: "Lead tracking in GA4"
 category: ads
 date: 2026-11-28
