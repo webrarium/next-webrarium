@@ -14,7 +14,7 @@ export const DESIGN_SUBS: Sub[] = [
     slug: "website-ux-ui-design",
     parent: "product-design",
     h1: p("UX/UI-дизайн сайту", "Website UX/UI Design"),
-    metaTitle: p("UX/UI-дизайн сайтів у Figma | Webrarium", "Website UX/UI Design in Figma | Webrarium"),
+    metaTitle: p("Дизайн сайту: UX/UI-дизайн у Figma під ключ | Webrarium", "Website UX/UI Design in Figma | Webrarium"),
     metaDescription: p(
       "Проєктуємо UX/UI-дизайн сайтів і інтернет-магазинів у Figma: дослідження, структура, прототип, макети для всіх екранів, UI-кіт і передача в розробку.",
       "UX/UI design for websites and online stores in Figma: research, structure, prototype, layouts for every screen, a UI kit and developer handoff."
@@ -58,6 +58,8 @@ export const DESIGN_SUBS: Sub[] = [
     ],
     stack: [FIGMA, RESEARCH, HANDOFF],
     faq: [
+      q("Що таке UX/UI-дизайн?", "UX (user experience) відповідає за логіку: які сторінки потрібні, у якому порядку подавати інформацію і як людина дійде до заявки. UI (user interface) відповідає за вигляд: кольори, шрифти, кнопки й графіку. Хороший дизайн сайту поєднує обидві частини.",
+        "What is UX/UI design?", "UX (user experience) covers the logic: which pages are needed, in what order to present information and how a visitor reaches the enquiry. UI (user interface) covers the look: colours, fonts, buttons and graphics. Good website design combines both."),
       q("Чи можна замовити лише дизайн?", "Так, передаємо макети й UI-кіт вашим розробникам і консультуємо під час верстки. Або робимо сайт повністю.",
         "Can we order design only?", "Yes, we hand layouts and a UI kit to your developers and consult during the build. Or we build the whole site."),
       q("Скільки варіантів концепції буде?", "Зазвичай одна концепція, побудована на дослідженні, з ітераціями правок. Кілька напрямів робимо, якщо бренд ще не сформований.",
@@ -66,7 +68,7 @@ export const DESIGN_SUBS: Sub[] = [
         "Do you consider accessibility?", "Yes, contrast, text size, focus and clear element states are built in from the start."),
     ],
     pins: ["figma", "hotjar", "googleanalytics"],
-    articles: ["ux-audyt-saitu", "dyzain-internet-mahazynu-konversiia"],
+    articles: ["ux-ui-dyzain-shcho-tse", "ux-audyt-saitu", "dyzain-internet-mahazynu-konversiia"],
     projects: ["projects/website-development-for-the-100-life-clinic-network", "projects/development-of-an-online-store-for-a-jewelry-brand"],
     calc: "site",
   },
@@ -181,6 +183,8 @@ export const DESIGN_SUBS: Sub[] = [
         "CSS variables, Tailwind, React components and Storybook.", ["react", "css", "nextjs"]),
       HANDOFF],
     faq: [
+      q("Що таке дизайн-система?", "Це набір правил і готових компонентів інтерфейсу: кольори, шрифти, відступи, кнопки, форми, картки та їхні стани. Дизайнери й розробники збирають з них нові екрани, тому продукт виглядає однаково, а зміни робляться в одному місці.",
+        "What is a design system?", "It is a set of rules and ready UI components: colours, fonts, spacing, buttons, forms, cards and their states. Designers and developers build new screens from them, so the product stays consistent and changes are made in one place."),
       q("Коли потрібна дизайн-система?", "Коли продуктів кілька, команда росте або дизайн почав розходитися з кодом. Для одного лендінгу вистачить простого UI-кіту.",
         "When do we need a design system?", "When you have several products, a growing team or design drifting from code. A single landing page only needs a simple UI kit."),
       q("Чи можна взяти готову систему?", "Так, Material чи інші бібліотеки можна адаптувати під бренд. Це швидше, але менш унікально.",
@@ -238,6 +242,8 @@ export const DESIGN_SUBS: Sub[] = [
       s("Дані", "Data", "GA4, Google Tag Manager, Search Console, PageSpeed Insights.",
         "GA4, Google Tag Manager, Search Console, PageSpeed Insights.", ["ga4", "gtm", "gsc"])],
     faq: [
+      q("Що таке прототип сайту?", "Це спрощена схема сторінок без кольорів і фінальної графіки: які блоки де стоять, що бачить людина першим і куди натискає. Прототип дозволяє перевірити логіку й зібрати відгуки до того, як витрачати час на дизайн і розробку.",
+        "What is a website prototype?", "It is a simplified layout of pages without colour or final graphics: which blocks go where, what people see first and what they click. A prototype lets you test the logic and gather feedback before spending time on design and development."),
       q("Скільки триває аудит?", "Залежить від розміру сайту й того, чи потрібні юзабіліті-тести. Терміни називаємо після знайомства з продуктом і даними.",
         "How long does an audit take?", "It depends on site size and whether usability tests are needed. We give a timeline after reviewing the product and data."),
       q("Що потрібно від нас?", "Доступ на читання до GA4 і Search Console, бажано Hotjar чи Clarity, і короткий бриф про цілі сайту.",
@@ -246,7 +252,7 @@ export const DESIGN_SUBS: Sub[] = [
         "Do you guarantee higher conversion?", "Promising a number wouldn't be honest, but every recommendation is tied to a metric so you can see the effect after changes."),
     ],
     pins: ["hotjar", "googleanalytics", "figma"],
-    articles: ["ux-audyt-saitu", "dyzain-internet-mahazynu-konversiia", "vidstezhennia-zaiavok-ga4"],
+    articles: ["ux-ui-dyzain-shcho-tse", "ux-audyt-saitu", "dyzain-internet-mahazynu-konversiia"],
   },
   {
     slug: "3d-motion-animation",
@@ -304,6 +310,8 @@ export const DESIGN_SUBS: Sub[] = [
         "Video optimisation for the web, Lottie, formats for Meta, TikTok and YouTube.", ["facebookads", "tiktok", "webflow"]),
     ],
     faq: [
+      q("Що таке 3D-анімація і де її використовують?", "Це відео чи інтерактивна сцена з тривимірною моделлю продукту, яку можна обертати, розбирати й показувати з будь-якого ракурсу. Бренди використовують її на сайтах, у рекламі й соцмережах, коли фото не передають матеріал, механізм чи масштаб.",
+        "What is 3D animation and where is it used?", "It is a video or interactive scene with a 3D model of the product that can be rotated, taken apart and shown from any angle. Brands use it on websites, in ads and on social media when photos can't convey material, mechanism or scale."),
       q("Що потрібно для 3D-моделі продукту?", "Фото з різних ракурсів, розміри й опис матеріалів. Якщо є CAD-файли чи креслення, процес швидший.",
         "What's needed to build a 3D model?", "Photos from several angles, dimensions and a description of materials. CAD files or drawings speed things up."),
       q("Чи можна використати відео в рекламі?", "Так, рендеримо у форматах і тривалостях під Meta, TikTok і YouTube.",

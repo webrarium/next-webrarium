@@ -17,10 +17,10 @@ export const ADS_SUBS: Sub[] = [
   {
     slug: "google-ads",
     parent: "digital-advertising",
-    h1: p("Налаштування реклами Google Ads", "Google Ads Management"),
-    metaTitle: p("Налаштування й ведення Google Ads | Webrarium", "Google Ads Setup and Management | Webrarium"),
+    h1: p("Контекстна реклама Google Ads", "Google Ads Management"),
+    metaTitle: p("Контекстна реклама Google Ads: налаштування й ведення | Webrarium", "Google Ads Setup and Management | Webrarium"),
     metaDescription: p(
-      "Налаштовуємо й ведемо Google Ads: пошук, Performance Max, Shopping, YouTube і ремаркетинг. Відстеження конверсій до запуску й звіти про ціну заявки.",
+      "Налаштування й ведення контекстної реклами Google Ads: пошук, Performance Max, Shopping, YouTube і ремаркетинг. Відстеження конверсій до запуску й звіти про ціну заявки.",
       "We set up and manage Google Ads: Search, Performance Max, Shopping, YouTube and remarketing. Conversion tracking before launch and clear cost-per-lead reports."
     ),
     subtitle: p(
@@ -83,14 +83,14 @@ export const ADS_SUBS: Sub[] = [
         "Do you work in our account?", "Yes, campaigns are built in your Google Ads account. You keep full access and history even after we stop working together."),
     ],
     pins: ["googleads", "googleanalytics", "googletagmanager"],
-    articles: ["google-ads-dlia-osvitnikh-prohram", "vidstezhennia-zaiavok-ga4"],
+    articles: ["shcho-take-seo-prosuvannia", "google-ads-dlia-osvitnikh-prohram", "vidstezhennia-zaiavok-ga4"],
     projects: UCU,
   },
   {
     slug: "meta-ads",
     parent: "digital-advertising",
-    h1: p("Реклама в Facebook та Instagram", "Facebook and Instagram Ads"),
-    metaTitle: p("Реклама в Facebook та Instagram (Meta Ads) | Webrarium", "Facebook and Instagram Ads (Meta Ads) Management | Webrarium"),
+    h1: p("Таргетована реклама в Instagram і Facebook", "Facebook and Instagram Ads"),
+    metaTitle: p("Таргетована реклама в Instagram і Facebook | Webrarium", "Facebook and Instagram Ads (Meta Ads) Management | Webrarium"),
     metaDescription: p(
       "Таргетована реклама в Facebook та Instagram: аудиторії, креативи, лід-форми, каталог товарів, Meta Pixel і Conversions API. Оптимізуємо під заявки й продажі.",
       "Facebook and Instagram ads: audiences, creatives, lead forms, product catalogue, Meta Pixel and Conversions API. Optimised for leads and sales."
@@ -150,7 +150,7 @@ export const ADS_SUBS: Sub[] = [
         "Facebook or Google Ads?", "Google for high-intent demand, Meta for creating demand and visual products. A combination often works best."),
     ],
     pins: ["meta", "instagram", "googletagmanager", "googleanalytics"],
-    articles: ["vidstezhennia-zaiavok-ga4", "chat-bot-dlia-instagram"],
+    articles: ["tarhetovana-reklama-v-instagram-tsina", "vidstezhennia-zaiavok-ga4", "chat-bot-dlia-instagram"],
   },
   {
     slug: "linkedin-ads",
@@ -273,6 +273,8 @@ export const ADS_SUBS: Sub[] = [
         "Webflow, WordPress, Shopify, WooCommerce, Next.js.", ["webflow", "wordpress", "shopify", "nextjs"]),
     ],
     faq: [
+      q("Що таке Google Tag Manager?", "Це безкоштовний інструмент Google, через який на сайт додають теги аналітики й реклами (GA4, Google Ads, Meta Pixel) без правок у коді. У ньому ж налаштовують події: відправку форми, клік по телефону, покупку.",
+        "What is Google Tag Manager?", "It is a free Google tool for adding analytics and ad tags (GA4, Google Ads, Meta Pixel) to a site without code changes. It is also where events are set up: form submits, phone clicks, purchases."),
       q("Чому GA4 показує інші цифри, ніж CRM?", "Блокувальники реклами, відмова від cookies і різні моделі атрибуції. Налаштовуємо Consent Mode і серверні конверсії, щоб розбіжність була мінімальною.",
         "Why does GA4 differ from our CRM?", "Ad blockers, cookie refusals and different attribution models. We set up Consent Mode and server-side conversions to keep the gap small."),
       q("Чи можна відстежувати заявки в Telegram і WhatsApp?", "Так, кліки на месенджери відстежуються як події, а для точного обліку додаємо унікальні посилання чи ботів з UTM.",
@@ -281,6 +283,6 @@ export const ADS_SUBS: Sub[] = [
         "How long does setup take?", "It depends on the number of events and platforms. Basic lead tracking usually takes a few days including verification."),
     ],
     pins: ["googleanalytics", "googletagmanager", "googleads", "meta", "hotjar"],
-    articles: ["vidstezhennia-zaiavok-ga4", "ux-audyt-saitu"],
+    articles: ["google-tag-manager-shcho-tse", "vidstezhennia-zaiavok-ga4", "ux-audyt-saitu"],
   },
 ];

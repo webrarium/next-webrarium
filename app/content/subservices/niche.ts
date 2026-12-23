@@ -193,7 +193,7 @@ export const NICHE_SUBS: Sub[] = [
         "Will you fix what you find?", "Yes, we can make the fixes or hand the report to your developer: each task is written so it can be done without us."),
     ],
     pins: ["googlesearchconsole", "googleanalytics", "googletagmanager", "hotjar", "wordpress"],
-    articles: ["ux-audyt-saitu", "vidstezhennia-zaiavok-ga4", "mihratsiia-na-shopify-bez-vtraty-seo"],
+    articles: ["shcho-take-seo-prosuvannia", "ux-audyt-saitu", "vidstezhennia-zaiavok-ga4"],
   },
   vertical({
     slug: "website-for-clinic",

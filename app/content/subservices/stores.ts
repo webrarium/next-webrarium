@@ -346,7 +346,7 @@ export const STORE_SUBS: Sub[] = [
         "Which is better for SEO: Shopify or WooCommerce?", "Both rank well when set up properly. Shopify has URL structure limits; WooCommerce offers more freedom and more risks."),
     ],
     pins: ["shopify", "woocommerce", "googlesearchconsole", "googleanalytics"],
-    articles: ["mihratsiia-na-shopify-bez-vtraty-seo", "shopify-chy-woocommerce", "dyzain-internet-mahazynu-konversiia"],
+    articles: ["shcho-take-seo-prosuvannia", "mihratsiia-na-shopify-bez-vtraty-seo", "shopify-chy-woocommerce"],
     projects: STORE_PROJECTS,
   },
 ];

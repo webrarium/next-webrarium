@@ -101,8 +101,8 @@ export const AUTOMATION_SUBS: Sub[] = [
   {
     slug: "crm-integration",
     parent: "business-automation",
-    h1: p("Інтеграція CRM", "CRM Integration"),
-    metaTitle: p("Інтеграція CRM з сайтом, магазином і месенджерами | Webrarium", "CRM Integration: Website, Store, Messengers | Webrarium"),
+    h1: p("Впровадження й інтеграція CRM", "CRM Integration"),
+    metaTitle: p("Впровадження CRM-системи й інтеграція з сайтом | Webrarium", "CRM Integration: Website, Store, Messengers | Webrarium"),
     metaDescription: p(
       "Інтеграція CRM з сайтом, формами, рекламою, Instagram, Telegram, телефонією й обліком. HubSpot, KeyCRM, Pipedrive, Salesforce, міграція з Bitrix24.",
       "CRM integration with your website, forms, ads, Instagram, Telegram, telephony and accounting. HubSpot, KeyCRM, Pipedrive, Salesforce, migration from Bitrix24."
@@ -164,7 +164,7 @@ export const AUTOMATION_SUBS: Sub[] = [
         "What if the CRM lacks the integration we need?", "Most modern CRMs have an API. We write a custom integration or use Make, Zapier or n8n as a bridge."),
     ],
     pins: ["make", "n8n", "instagram", "telegram", "shopify"],
-    articles: ["chomu-vidmovytysia-vid-bitrix24", "vidstezhennia-zaiavok-ga4", "make-zapier-n8n-shcho-obraty"],
+    articles: ["shcho-take-crm-systema", "chomu-vidmovytysia-vid-bitrix24", "vidstezhennia-zaiavok-ga4"],
   },
   {
     slug: "shopify-nova-poshta-automation",
