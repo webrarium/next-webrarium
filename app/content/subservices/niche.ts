@@ -28,7 +28,7 @@ const RESULTS: Card[] = [
   c("Заявки в Telegram", "без пропущених звернень", "Requests in Telegram", "no missed enquiries"),
   c("Локальне SEO", "Google Карти й запити «поруч»", "Local SEO", "Google Maps and \"near me\" queries"),
   c("Швидкість", "оптимізовані Core Web Vitals", "Speed", "optimised Core Web Vitals"),
-  c("Сам редагуєте", "тексти, ціни й фото", "You edit it", "copy, prices and photos"),
+  c("Можете редагувати власноруч", "тексти, ціни й фото", "You edit it", "copy, prices and photos"),
   c("Ваші доступи", "домен і хостинг на вас", "Your access", "domain and hosting in your name"),
 ];
 
