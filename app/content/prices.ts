@@ -21,7 +21,7 @@ export const PRICES: Record<string, Price> = {
   "website-for-psychologist": SITES,
   "website-for-school": SITES,
   "website-for-restaurant": SITES,
-  "business-card-website": { min: 300, uk: "Від $300", en: "From $300" },
+  "business-card-website": { min: 245, uk: "9 800 грн до 31 грудня · запуск до тижня", en: "From $245 · launch within a week" },
   "b2b-catalog-website": { min: 1000, uk: "Від $1 000", en: "From $1,000" },
   "seo-promotion": { min: 300, uk: "Від $300 на місяць", en: "From $300 a month" },
   "seo-promotion-kyiv": { min: 300, uk: "Від $300 на місяць", en: "From $300 a month" },

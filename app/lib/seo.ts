@@ -111,7 +111,7 @@ export function breadcrumbLd(items: { name: string; path: string }[], locale: st
   };
 }
 
-export function serviceLd(opts: { name: string; description?: string; path: string; locale: string; minPrice?: number }) {
+export function serviceLd(opts: { name: string; description?: string; path: string; locale: string; minPrice?: number; offers?: unknown }) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -121,7 +121,9 @@ export function serviceLd(opts: { name: string; description?: string; path: stri
     provider: { "@id": ORG_ID },
     areaServed: ["UA", "Worldwide"],
     sameAs: SOCIAL_URLS,
-    ...(opts.minPrice
+    ...(opts.offers
+      ? { offers: opts.offers }
+      : opts.minPrice
       ? { offers: { "@type": "Offer", priceCurrency: "USD", priceSpecification: { "@type": "PriceSpecification", minPrice: opts.minPrice, priceCurrency: "USD" } } }
       : {}),
   };
