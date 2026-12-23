@@ -1,7 +1,7 @@
 ---
 slug: "shopify-migration-without-losing-seo"
 title: "Migrating to Shopify without losing SEO: a step-by-step checklist"
-metaTitle: "Shopify migration without losing SEO: a checklist | Webrarium"
+metaTitle: "Shopify Migration Without Losing SEO | Webrarium"
 description: "Move your store from WooCommerce, OpenCart or Horoshop to Shopify without losing rankings: URL map, 301 redirects, metadata, data and post-launch checks."
 coverTitle: "Migrating to Shopify without losing SEO"
 category: ecommerce

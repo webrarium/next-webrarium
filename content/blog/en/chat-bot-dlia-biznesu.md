@@ -2,7 +2,7 @@
 slug: "chatbot-for-business"
 title: "Chatbots for business: what to automate, the kinds of bots and how to launch one"
 metaTitle: "Chatbots for business: use cases, types, launch | Webrarium"
-description: "Which business tasks a chatbot takes on, how a scripted bot differs from an AI bot, where to run it (Telegram, Instagram, website) and how to prepare for the build."
+description: "Which business tasks a chatbot takes on, how a scripted bot differs from an AI bot, where to run it (Telegram, Instagram, website) and how to prepare."
 coverTitle: "Chatbots for business: what they really do"
 category: ai
 date: 2026-12-23

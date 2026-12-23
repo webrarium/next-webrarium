@@ -1,7 +1,7 @@
 ---
 slug: "google-ads-for-education"
 title: "Google Ads for education programs: how we got 146 registrations in 21 days"
-metaTitle: "Google Ads for education: 146 sign-ups in 21 days | Webrarium"
+metaTitle: "Google Ads for Education: 146 Sign-ups in 21 Days"
 description: "How a Google Ads campaign brought UCU Business School 146 sign-ups in 21 days: structure, keywords, landing pages and tracking you can reuse for your courses."
 coverTitle: "Google Ads for education programs: 146 registrations in 21 days"
 category: ads

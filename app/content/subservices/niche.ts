@@ -78,8 +78,8 @@ export const NICHE_SUBS: Sub[] = [
     h1: p("Розробка сайтів у Києві", "Website Development in Kyiv"),
     metaTitle: p("Розробка сайтів у Києві під ключ — веб-студія Webrarium", "Website Development in Kyiv — Webrarium Web Studio"),
     metaDescription: p(
-      "Розробка сайтів для компаній з Києва: корпоративні сайти, лендінги й інтернет-магазини під ключ, SEO, аналітика й автоматизація заявок. Працюємо онлайн, ціни від $300.",
-      "Websites for Kyiv companies: corporate sites, landing pages and online stores end to end, with SEO, analytics and lead automation. We work online, prices from $300."
+      "Розробка сайтів для компаній з Києва: корпоративні сайти, лендінги й магазини під ключ, SEO й автоматизація заявок. Від $300.",
+      "Websites for Kyiv companies: corporate sites, landing pages and online stores end to end, with SEO and lead automation. From $300."
     ),
     subtitle: p(
       "Webrarium робить сайти для київського бізнесу онлайн: бриф, дизайн і погодження проходять у дзвінках і спільних документах, а ви отримуєте сайт, який приводить заявки й сам передає їх у CRM чи Telegram.",
@@ -140,7 +140,7 @@ export const NICHE_SUBS: Sub[] = [
     metaTitle: p("Аудит сайту: SEO, швидкість, UX і заявки | Webrarium", "Website Audit: SEO, Speed, UX and Leads | Webrarium"),
     metaDescription: p(
       "Комплексний аудит сайту: технічне SEO й індексація, швидкість і Core Web Vitals, UX і шлях до заявки, аналітика. Звіт із пріоритетами й конкретними правками.",
-      "A complete website audit: technical SEO and indexing, speed and Core Web Vitals, UX and the path to a request, analytics. A report with priorities and specific fixes."
+      "A complete website audit: technical SEO, indexing, speed, UX and analytics. A report with priorities and specific fixes."
     ),
     subtitle: p(
       "Знаходимо, чому сайт не приносить заявок: що заважає Google його індексувати, що гальмує завантаження, де відвідувачі губляться й чи правильно рахується аналітика. Ви отримуєте список правок, відсортований за впливом.",
@@ -452,7 +452,7 @@ export const NICHE_SUBS: Sub[] = [
     slug: "industry-websites",
     parent: "company-websites",
     h1: p("Сайти для галузей: клініки, юристи, освіта, ресторани", "Websites by Industry: Clinics, Law, Education, Restaurants"),
-    metaTitle: p("Сайти для клінік, юристів, психологів, шкіл і ресторанів | Webrarium", "Websites for Clinics, Lawyers, Schools and Restaurants | Webrarium"),
+    metaTitle: p("Сайти для клінік, юристів, шкіл і ресторанів | Webrarium", "Websites for Clinics, Lawyers and Schools | Webrarium"),
     metaDescription: p(
       "Сайти під конкретну галузь разом з онлайн-записом, CRM, чат-ботами й аналітикою: для клінік, юристів, психологів, шкіл і курсів, ресторанів і кафе.",
       "Industry websites with online booking, CRM, chatbots and analytics built in: for clinics, lawyers, psychologists, schools and courses, restaurants and cafés."

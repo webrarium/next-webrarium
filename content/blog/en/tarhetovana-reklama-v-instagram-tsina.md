@@ -1,7 +1,7 @@
 ---
 slug: "instagram-ads-cost"
 title: "How much do Instagram ads cost and how to set them up"
-metaTitle: "How Much Do Instagram Ads Cost and How to Set Them Up | Webrarium"
+metaTitle: "Instagram Ads Cost and How to Set Them Up | Webrarium"
 description: "What drives the cost of Instagram and Facebook ads, what budget to plan for a test, how to set up campaigns in Ads Manager and why boosting a post isn't enough."
 coverTitle: "What Instagram ads cost"
 category: ads

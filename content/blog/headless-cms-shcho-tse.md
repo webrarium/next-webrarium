@@ -1,7 +1,7 @@
 ---
 title: "Headless CMS: що це, як працює і коли вона потрібна бізнесу"
 metaTitle: "Headless CMS: що це і коли вона потрібна | Webrarium"
-description: "Що таке headless CMS простими словами, чим вона відрізняється від WordPress, які системи обрати (Storyblok, Sanity, Strapi) і коли бізнесу варто на неї переходити."
+description: "Що таке headless CMS простими словами, чим вона відрізняється від WordPress, яку систему обрати й коли бізнесу варто на неї переходити."
 coverTitle: "Headless CMS простими словами"
 category: websites
 date: 2026-12-23

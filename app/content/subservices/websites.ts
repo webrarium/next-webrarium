@@ -301,7 +301,7 @@ export const WEBSITE_SUBS: Sub[] = [
     slug: "website-redesign-migration",
     parent: "company-websites",
     h1: p("Редизайн і міграція сайту", "Website Redesign and Migration"),
-    metaTitle: p("Редизайн і перенесення сайту без втрати SEO | Webrarium", "Website Redesign and Migration Without Losing SEO | Webrarium"),
+    metaTitle: p("Редизайн і перенесення сайту без втрати SEO | Webrarium", "Website Redesign Without Losing SEO | Webrarium"),
     metaDescription: p(
       "Редизайн сайту й перенесення на Webflow, Next.js, WordPress чи Shopify без втрати позицій: аудит, редиректи 301, контент, перевірка в Search Console.",
       "Website redesign and migration to Webflow, Next.js, WordPress or Shopify without losing rankings: audit, 301 redirects, content and Search Console checks."
@@ -502,7 +502,7 @@ export const WEBSITE_SUBS: Sub[] = [
     metaTitle: p("Розробка сайту на WordPress під ключ | Webrarium", "WordPress Website Development | Webrarium"),
     metaDescription: p(
       "Створюємо сайти на WordPress під ключ: власна тема без конструкторів, зручна адмінка, швидкість, SEO й безпека. Доробка, перенесення й підтримка наявних сайтів.",
-      "We build WordPress websites end to end: a custom theme without page builders, an easy admin, speed, SEO and security. Fixes, migration and support for existing sites."
+      "WordPress websites end to end: a custom theme without page builders, an easy admin, speed, SEO and security. Fixes and support too."
     ),
     subtitle: p(
       "WordPress підходить сайтам, де багато контенту й редакторів: блоги, медіа, каталоги, корпоративні сайти. Робимо власну тему під ваш дизайн, а не збираємо сайт із десятка плагінів.",
@@ -568,7 +568,7 @@ export const WEBSITE_SUBS: Sub[] = [
     h1: p("Технічна підтримка й обслуговування сайту", "Website Maintenance and Support"),
     metaTitle: p("Технічна підтримка сайту й обслуговування | Webrarium", "Website Maintenance and Technical Support | Webrarium"),
     metaDescription: p(
-      "Технічна підтримка сайтів на WordPress, Webflow, Shopify й Next.js: оновлення, резервні копії, безпека, швидкість, правки контенту й доробки. Щомісячно чи за запитом.",
+      "Технічна підтримка сайтів на WordPress, Webflow, Shopify й Next.js: оновлення, бекапи, безпека, швидкість і правки. Щомісяця чи за запитом.",
       "Technical support for WordPress, Webflow, Shopify and Next.js sites: updates, backups, security, speed, content edits and new features. Monthly or on request."
     ),
     subtitle: p(
@@ -631,7 +631,7 @@ export const WEBSITE_SUBS: Sub[] = [
     metaTitle: p("Сайт-візитка під ключ: ціна від $300 | Webrarium", "Business Card Website from $300 | Webrarium"),
     metaDescription: p(
       "Створюємо сайт-візитку для бізнесу чи фахівця: 1–5 сторінок про вас, послуги, ціни й контакти, адаптивний дизайн, форма заявки та Google Analytics. Від $300.",
-      "We build business card websites for companies and specialists: 1–5 pages about you, services, prices and contacts, responsive design, a request form and analytics. From $300."
+      "Business card websites for companies and specialists: 1–5 pages with services, prices and contacts, a request form and analytics. From $300."
     ),
     subtitle: p(
       "Невеликий сайт, який коротко розповідає, хто ви, що пропонуєте й як із вами зв'язатися. Підходить фахівцям, малому бізнесу й компаніям, яким потрібна охайна присутність у пошуку.",
@@ -691,8 +691,8 @@ export const WEBSITE_SUBS: Sub[] = [
     h1: p("B2B-сайт і сайт-каталог для виробника", "B2B and Catalogue Website for Manufacturers"),
     metaTitle: p("B2B-сайт і сайт-каталог продукції під ключ | Webrarium", "B2B and Product Catalogue Website | Webrarium"),
     metaDescription: p(
-      "Розробка B2B-сайтів і сайтів-каталогів для виробників і дистриб'юторів: каталог із фільтрами, запит ціни, кабінет дилера, багатомовність для експорту, інтеграція з 1С чи CRM.",
-      "B2B and catalogue websites for manufacturers and distributors: a filtered catalogue, price requests, a dealer area, multiple languages for export and ERP or CRM integration."
+      "B2B-сайти й каталоги для виробників і дистриб'юторів: фільтри, запит ціни, кабінет дилера, кілька мов для експорту, інтеграція з 1С чи CRM.",
+      "B2B and catalogue websites for manufacturers and distributors: filters, price requests, a dealer area, export languages and ERP or CRM integration."
     ),
     subtitle: p(
       "Сайт для компаній, які продають партнерам, а не в кошик: каталог продукції з характеристиками, запит комерційної пропозиції, кабінет для дилерів і версії для експортних ринків.",
