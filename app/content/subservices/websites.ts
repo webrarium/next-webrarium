@@ -74,6 +74,8 @@ export const WEBSITE_SUBS: Sub[] = [
       s("Інтеграції", "Integrations", "CRM, Google Calendar, Telegram, Make і Zapier для передачі заявок.",
         "CRM, Google Calendar, Telegram, Make and Zapier for lead delivery.", ["hubspot", "calendar", "telegram", "make"])],
     faq: [
+      q("Що таке корпоративний сайт?", "Це сайт компанії з кількома розділами: про компанію, послуги чи продукти, кейси, команда, вакансії й контакти. На відміну від лендінгу, він розповідає про бізнес загалом і збирає заявки з різних сторінок, а не продає одну пропозицію.",
+        "What is a corporate website?", "It is a company site with several sections: about, services or products, case studies, team, careers and contacts. Unlike a landing page, it presents the whole business and collects leads across many pages rather than selling one offer."),
       SITE_FAQ_COST,
       q("Скільки триває розробка?", "Залежить від обсягу сторінок, контенту й погоджень. Терміни фіксуємо в кошторисі після брифу й працюємо етапами з проміжними результатами.",
         "How long does it take?", "It depends on the number of pages, content and approvals. We fix the timeline in the estimate after the brief and work in stages with interim results."),
@@ -423,7 +425,7 @@ export const WEBSITE_SUBS: Sub[] = [
         "Do you need site access?", "Search Console and the public site are enough for the audit. Fixes need CMS or repository access."),
     ],
     pins: ["googlesearchconsole", "googleanalytics", "nextdotjs", "webflow", "wordpress"],
-    articles: ["mihratsiia-na-shopify-bez-vtraty-seo", "ux-audyt-saitu", "chomu-vidmovytysia-vid-tilda"],
+    articles: ["shcho-take-seo-prosuvannia", "mihratsiia-na-shopify-bez-vtraty-seo", "ux-audyt-saitu"],
   },
   {
     // Local landing page: "розробка сайтів львів" 210/міс, KD 15; "веб студія львів" 40/міс (DataForSEO, UA, Dec 2026)

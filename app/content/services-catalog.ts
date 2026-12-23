@@ -29,6 +29,7 @@ export const SERVICES_CATALOG: CatalogGroup[] = [
       i("Автоматизація в Zapier", "Zapier automation", "/services/zapier-automation"),
       i("Автоматизація в n8n", "n8n automation", "/services/n8n-automation"),
       i("Інтеграція CRM", "CRM integration", "/services/crm-integration"),
+      i("CRM для інтернет-магазину", "CRM for online stores", "/services/crm-for-online-store"),
       i("Shopify і Нова пошта: ТТН автоматично", "Shopify and carrier: automatic shipments", "/services/shopify-nova-poshta-automation"),
       i("Звіти в Google Sheets", "Google Sheets reports", "/services/google-sheets-reports"),
     ],
@@ -44,6 +45,7 @@ export const SERVICES_CATALOG: CatalogGroup[] = [
       i("Сайт-візитка", "Business card website", "/services/business-card-website"),
       i("B2B-сайт і каталог", "B2B and catalogue website", "/services/b2b-catalog-website"),
       i("Редизайн і міграція сайту", "Redesign and migration", "/services/website-redesign-migration"),
+      i("SEO-просування сайту", "SEO services", "/services/seo-promotion"),
       i("Технічне SEO і швидкість", "Technical SEO and speed", "/services/technical-seo"),
       i("Технічна підтримка сайту", "Website maintenance", "/services/website-support"),
       i("Розробка сайтів у Львові", "Website development in Lviv", "/services/website-development-lviv"),
@@ -62,10 +64,11 @@ export const SERVICES_CATALOG: CatalogGroup[] = [
   {
     slug: "digital-advertising",
     items: [
-      i("Google Ads", "Google Ads", "/services/google-ads"),
-      i("Реклама в Facebook та Instagram", "Facebook and Instagram ads", "/services/meta-ads"),
+      i("Контекстна реклама Google Ads", "Google Ads", "/services/google-ads"),
+      i("Таргетована реклама в Instagram і Facebook", "Facebook and Instagram ads", "/services/meta-ads"),
       i("LinkedIn Ads", "LinkedIn Ads", "/services/linkedin-ads"),
       i("GA4 і відстеження конверсій", "GA4 and conversion tracking", "/services/ga4-conversion-tracking"),
+      i("Комплексний інтернет-маркетинг", "Digital marketing", "/services/internet-marketing"),
     ],
   },
   {
