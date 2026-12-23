@@ -18,7 +18,7 @@ export const AI_SUBS: Sub[] = [
     slug: "instagram-chatbot",
     parent: "ai-automation",
     h1: p("Чат-бот для Instagram", "Instagram Chatbot Development"),
-    metaTitle: p("Чат-бот для Instagram: автовідповіді в Direct і коментарях | Webrarium", "Instagram Chatbot: Direct and Comment Auto-Replies | Webrarium"),
+    metaTitle: p("Чат-бот для Instagram: Direct і коментарі | Webrarium", "Instagram Chatbot: Direct and Comment Auto-Replies | Webrarium"),
     metaDescription: p(
       "Розробка чат-бота для Instagram: відповіді в Direct 24/7, автовідповіді на коментарі, збір заявок і передача в CRM. Офіційний API Meta, AI на Claude чи ChatGPT.",
       "Instagram chatbot development: 24/7 Direct replies, comment auto-replies, lead capture and CRM hand-off. Official Meta API, AI on Claude or ChatGPT."
@@ -96,7 +96,7 @@ export const AI_SUBS: Sub[] = [
     h1: p("Чат-бот для сайту", "Website Chatbot Development"),
     metaTitle: p("Чат-бот для сайту з AI: консультант 24/7 | Webrarium", "AI Website Chatbot: a 24/7 Assistant | Webrarium"),
     metaDescription: p(
-      "Розробка AI-чат-бота для сайту: відповідає з вашої бази знань, збирає заявки, записує на дзвінок і передає розмову менеджеру. Webflow, WordPress, Shopify, Next.js.",
+      "AI-чат-бот для сайту: відповідає з вашої бази знань, збирає заявки, записує на дзвінок і передає розмову менеджеру. Webflow, WordPress, Shopify.",
       "AI chatbot for your website: answers from your knowledge base, captures leads, books calls and hands over to a manager. Webflow, WordPress, Shopify, Next.js."
     ),
     subtitle: p(
@@ -164,7 +164,7 @@ export const AI_SUBS: Sub[] = [
     h1: p("AI-агенти для продажів", "AI Sales Agents"),
     metaTitle: p("AI-агенти для продажів: кваліфікація лідів і CRM | Webrarium", "AI Sales Agents: Lead Qualification and CRM | Webrarium"),
     metaDescription: p(
-      "Впроваджуємо AI-агентів для відділу продажів: кваліфікація заявок, підбір пропозиції, запис на дзвінок, нагадування й створення угод у CRM. Claude, ChatGPT, Gemini.",
+      "AI-агенти для відділу продажів: кваліфікують заявки, підбирають пропозицію, записують на дзвінок і створюють угоди в CRM. Claude, ChatGPT, Gemini.",
       "AI agents for your sales team: lead qualification, offer matching, call booking, follow-ups and CRM deals. Claude, ChatGPT, Gemini."
     ),
     subtitle: p(
@@ -234,8 +234,8 @@ export const AI_SUBS: Sub[] = [
     h1: p("AI-підтримка клієнтів", "AI Customer Support"),
     metaTitle: p("AI-підтримка клієнтів: бот для служби підтримки | Webrarium", "AI Customer Support: a Support Bot for Your Team | Webrarium"),
     metaDescription: p(
-      "AI для служби підтримки: відповіді на типові питання, статус замовлення й ТТН, повернення, передача складних звернень оператору з контекстом. Telegram, Instagram, сайт, email.",
-      "AI for customer support: typical questions, order and shipment status, returns, and complex cases passed to an agent with context. Telegram, Instagram, website, email."
+      "AI для служби підтримки: типові питання, статус замовлення й ТТН, повернення, складні звернення оператору з контекстом. Telegram, Instagram, сайт.",
+      "AI for customer support: common questions, order and shipment status, returns, and tricky cases handed to an agent with context. Telegram, Instagram, web."
     ),
     subtitle: p(
       "AI закриває повторювані звернення: де замовлення, як повернути, які умови. Оператори отримують лише складні випадки, вже з історією й даними клієнта.",
@@ -302,10 +302,10 @@ export const AI_SUBS: Sub[] = [
     slug: "ai-document-processing",
     parent: "ai-automation",
     h1: p("Обробка пошти й документів з AI", "AI Email and Document Processing"),
-    metaTitle: p("AI-обробка документів і пошти: рахунки, накладні, заявки | Webrarium", "AI Document and Email Processing: Invoices, Orders, Requests | Webrarium"),
+    metaTitle: p("AI-обробка документів і пошти для бізнесу | Webrarium", "AI Document and Email Processing | Webrarium"),
     metaDescription: p(
-      "Автоматизуємо обробку пошти й документів за допомогою AI: рахунки, накладні, прайси, договори, заявки. Дані автоматично потрапляють у CRM, Google Sheets чи облік.",
-      "We automate email and document processing with AI: invoices, delivery notes, price lists, contracts and requests. Data lands in your CRM, Google Sheets or accounting automatically."
+      "AI обробляє пошту й документи: рахунки, накладні, прайси, договори й заявки. Дані самі потрапляють у CRM, Google Sheets чи облік, без ручного введення.",
+      "AI processes your email and documents: invoices, delivery notes, price lists, contracts and orders. Data lands in your CRM, Google Sheets or accounting."
     ),
     subtitle: p(
       "AI читає листи, PDF, скани й фото, витягує потрібні поля й заносить їх у ваші системи. Людина лише перевіряє спірні випадки.",
@@ -371,7 +371,7 @@ export const AI_SUBS: Sub[] = [
     slug: "ai-team-assistant",
     parent: "ai-automation",
     h1: p("AI-асистент для команди", "Internal AI Assistant for Your Team"),
-    metaTitle: p("Корпоративний AI-асистент для команди в Telegram чи Slack | Webrarium", "Internal AI Assistant for Teams in Telegram or Slack | Webrarium"),
+    metaTitle: p("Корпоративний AI-асистент для команди | Webrarium", "Internal AI Assistant for Your Team | Webrarium"),
     metaDescription: p(
       "Корпоративний AI-асистент, який знає ваші регламенти, ціни й документи: відповідає співробітникам у Telegram чи Slack, допомагає з онбордингом і звітами.",
       "An internal AI assistant that knows your policies, prices and documents: answers staff in Telegram or Slack and helps with onboarding and reports."

@@ -33,14 +33,9 @@ export async function generateMetadata({ params: { locale } }: any) {
   const seoData = await rawSeoData.json();
 
   const Metadata: Metadata = {
-    title:
-      seoData.story?.content?.title ||
-      (locale === "en" ? "Webrarium | We create digital solutions" : "Webrarium | Створюємо цифрові рішення"),
-    description:
-      seoData.story?.content?.description ||
-      (locale === "en"
-        ? "Website development, chatbot development, marketing automation, product design, digital advertising."
-        : "Створення сайтів, розробка чат-ботів, автоматизація маркетингу, продуктовий дизайн, цифрова реклама"),
+    // kept in code: Storyblok's title was too long for search results
+    title: locale === "en" ? "Webrarium Portfolio: Websites, Stores, AI Case Studies" : "Портфоліо й кейси Webrarium: сайти, магазини, AI",
+    description: locale === "en" ? "Webrarium case studies with numbers: company websites, Shopify stores, AI automation, chatbots, 3D and advertising for businesses in Ukraine and abroad." : "Кейси Webrarium з цифрами: корпоративні сайти, інтернет-магазини на Shopify, AI-автоматизація, чат-боти, 3D і реклама для бізнесу в Україні та за кордоном.",
     openGraph: {
       ...ogLocale(locale),
       images: defaultOgImage(locale),

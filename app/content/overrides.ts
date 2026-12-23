@@ -22,6 +22,36 @@ const doc = (...paras: string[]) => ({ type: "doc", content: paras.map((p) => ({
 
 export const OVERRIDES: Overrides = {
 
+  // ---------- Case studies: shorter <title>/description for search results ----------
+  "projects/146-registrations-from-the-advertising-campaign-for-the-ucu-business-school": {
+    _root: {
+      meta_title: { uk: "146 реєстрацій за 21 день: реклама для бізнес-школи УКУ", en: "146 Sign-ups in 21 Days: Ads for UCU Business School" },
+      meta_description: {
+        uk: "Кейс: Google Ads і YouTube для бізнес-школи УКУ. 146 реєстрацій за 21 день і 73% конверсії відеоглядачів. Структура кампаній і що спрацювало.",
+        en: "Case study: Google Ads and YouTube for UCU Business School. 146 registrations in 21 days and 73% video viewer conversion. Campaign setup and what worked.",
+      },
+    },
+  },
+  "projects/creation-of-3d-motion-animation-for-a-jewelry-brand": {
+    _root: {
+      meta_title: { uk: "3D-анімація для ювелірного бренду: кейс | Webrarium", en: "3D Motion Animation for a Jewelry Brand | Webrarium" },
+    },
+  },
+  "projects/ebay-product-monitoring-system-with-telegram-alerts-and-interactive-dashboard": {
+    _root: {
+      meta_title: { uk: "Моніторинг eBay з Telegram-алертами й дашбордом | Webrarium", en: "eBay Monitoring with Telegram Alerts & Dashboard | Webrarium" },
+    },
+  },
+  "projects/website-development-for-the-100-life-clinic-network": {
+    _root: {
+      meta_title: { uk: "4700+ звернень: сайт і реклама для клінік 100% ЖИТТЯ", en: "4,700+ Leads: Website & Ads for 100% LIFE Clinics" },
+      meta_description: {
+        uk: "Кейс: сайт на Webflow, SEO та Google Ads для мережі клінік 100% ЖИТТЯ. 4700+ звернень за 6 місяців, $1.20 за пацієнта, +180% органіки за 3 місяці.",
+        en: "Case study: a Webflow website, SEO and Google Ads for the 100% LIFE clinic network. 4,700+ leads in 6 months, $1.20 per patient, +180% organic in 3 months.",
+      },
+    },
+  },
+
   // ---------- Services: sharper section titles and "why" cards (no generic marketing copy) ----------
   // H2s carry the real queries: "розробка сайтів" (720/міс), "створення сайту" (590), "сайт під ключ"
   "services/company-websites": {
@@ -160,17 +190,17 @@ export const OVERRIDES: Overrides = {
         uk: "Автоматизація бізнес-процесів під ключ: заявки самі потрапляють у CRM, замовлення створюють ТТН Нової пошти, звіти збираються в Google Sheets. Починаємо з процесу, що забирає найбільше годин.",
         en: "Business process automation done for you: leads land in the CRM, orders create shipments, reports build themselves in Google Sheets. We start with the process that eats the most hours.",
       },
-      meta_title: { uk: "Автоматизація бізнесу і бізнес-процесів під ключ: Make, Zapier, n8n | Webrarium", en: "Business Process Automation with Make, Zapier & n8n | Webrarium" },
+      meta_title: { uk: "Автоматизація бізнес-процесів під ключ | Webrarium", en: "Business Process Automation Services | Webrarium" },
       meta_description: {
-        uk: "Автоматизація бізнесу в Make, Zapier і n8n: заявки в CRM, Нова пошта й оплати, документи, звіти та AI-кроки без ручної роботи. Рахуємо вартість і економію годин до старту.",
-        en: "Business process automation in Make, Zapier and n8n: leads into the CRM, shipping and payments, documents, reports and AI steps without manual work. Cost and hours saved estimated up front.",
+        uk: "Автоматизація бізнесу в Make, Zapier і n8n: заявки в CRM, Нова пошта й оплати, документи, звіти та AI-кроки. Рахуємо вартість і економію годин до старту.",
+        en: "Business automation in Make, Zapier and n8n: leads into the CRM, shipping and payments, documents, reports and AI steps. Cost and hours saved estimated upfront.",
       },
     },
   },
   "services/online-store": {
     _root: {
       title: { uk: "Розробка інтернет-магазину під ключ — Shopify і WooCommerce", en: "Turnkey Online Store Development — Shopify & WooCommerce" },
-      meta_title: { uk: "Інтернет-магазин під ключ: розробка на Shopify і WooCommerce | Webrarium", en: "Turnkey Online Store Development on Shopify & WooCommerce | Webrarium" },
+      meta_title: { uk: "Інтернет-магазин під ключ на Shopify і WooCommerce | Webrarium", en: "Online Store Development: Shopify & WooCommerce | Webrarium" },
       meta_description: {
         uk: "Створюємо інтернет-магазини під ключ на Shopify і WooCommerce: дизайн, каталог, онлайн-оплата, Нова пошта, SEO й аналітика. Запуск за 4–8 тижнів.",
         en: "We build turnkey online stores on Shopify and WooCommerce: design, catalogue, online payments, shipping, SEO and analytics. Launch in 4–8 weeks.",
@@ -286,12 +316,12 @@ export const OVERRIDES: Overrides = {
         en: "Website for a human rights project documenting wartime sexual violence through embroidered towels: concept, UX/UI design, interactive development and launch.",
       },
       meta_title: {
-        uk: "Сайт для правозахисної організації — кейс «Вишиті болем» | Webrarium",
-        en: "Website for a Human Rights Organization — Vyshyti Bolem Case | Webrarium",
+        uk: "Сайт для правозахисного проєкту «Вишиті болем» | Webrarium",
+        en: "Human Rights Website: Vyshyti Bolem Case Study | Webrarium",
       },
       meta_description: {
         uk: "Кейс Webrarium: сайт для проєкту, що документує сексуальне насильство під час війни. Делікатна подача, інтерактивні історії, швидкодія на всіх пристроях.",
-        en: "Webrarium case study: a website for a project documenting wartime sexual violence. Careful presentation, interactive stories and fast performance on every device.",
+        en: "Case study: a website for a project documenting wartime sexual violence. Careful presentation, interactive stories and fast loading on every device.",
       },
     },
     project_headline: {

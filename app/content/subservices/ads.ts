@@ -18,9 +18,9 @@ export const ADS_SUBS: Sub[] = [
     slug: "google-ads",
     parent: "digital-advertising",
     h1: p("Налаштування реклами Google Ads", "Google Ads Management"),
-    metaTitle: p("Налаштування й ведення Google Ads: пошук, Performance Max, Shopping | Webrarium", "Google Ads Setup and Management: Search, Performance Max, Shopping | Webrarium"),
+    metaTitle: p("Налаштування й ведення Google Ads | Webrarium", "Google Ads Setup and Management | Webrarium"),
     metaDescription: p(
-      "Налаштовуємо й ведемо Google Ads: пошукові кампанії, Performance Max, Shopping, YouTube і ремаркетинг. Відстеження конверсій до запуску й прозорі звіти про ціну заявки.",
+      "Налаштовуємо й ведемо Google Ads: пошук, Performance Max, Shopping, YouTube і ремаркетинг. Відстеження конверсій до запуску й звіти про ціну заявки.",
       "We set up and manage Google Ads: Search, Performance Max, Shopping, YouTube and remarketing. Conversion tracking before launch and clear cost-per-lead reports."
     ),
     subtitle: p(
@@ -90,9 +90,9 @@ export const ADS_SUBS: Sub[] = [
     slug: "meta-ads",
     parent: "digital-advertising",
     h1: p("Реклама в Facebook та Instagram", "Facebook and Instagram Ads"),
-    metaTitle: p("Таргетована реклама в Facebook та Instagram (Meta Ads) | Webrarium", "Facebook and Instagram Ads (Meta Ads) Management | Webrarium"),
+    metaTitle: p("Реклама в Facebook та Instagram (Meta Ads) | Webrarium", "Facebook and Instagram Ads (Meta Ads) Management | Webrarium"),
     metaDescription: p(
-      "Налаштовуємо таргетовану рекламу в Facebook та Instagram: аудиторії, креативи, лід-форми, каталог товарів, Meta Pixel і Conversions API. Оптимізація під заявки й продажі.",
+      "Таргетована реклама в Facebook та Instagram: аудиторії, креативи, лід-форми, каталог товарів, Meta Pixel і Conversions API. Оптимізуємо під заявки й продажі.",
       "Facebook and Instagram ads: audiences, creatives, lead forms, product catalogue, Meta Pixel and Conversions API. Optimised for leads and sales."
     ),
     subtitle: p(
@@ -220,10 +220,10 @@ export const ADS_SUBS: Sub[] = [
     slug: "ga4-conversion-tracking",
     parent: "digital-advertising",
     h1: p("Налаштування GA4 і відстеження конверсій", "GA4 and Conversion Tracking Setup"),
-    metaTitle: p("Налаштування GA4, GTM і відстеження заявок | Webrarium", "GA4, GTM and Lead Tracking Setup | Webrarium"),
+    metaTitle: p("Налаштування GA4, GTM і відстеження заявок | Webrarium", "GA4, GTM and Lead Tracking Setup for Business | Webrarium"),
     metaDescription: p(
-      "Налаштовуємо Google Analytics 4 і Google Tag Manager: події, заявки з форм і месенджерів, e-commerce, конверсії Google Ads і Meta, Consent Mode, звіти в Looker Studio.",
-      "Google Analytics 4 and Google Tag Manager setup: events, form and messenger leads, e-commerce, Google Ads and Meta conversions, Consent Mode, Looker Studio reports."
+      "Налаштовуємо GA4 і Google Tag Manager: події, заявки з форм і месенджерів, e-commerce, конверсії Google Ads і Meta, Consent Mode, звіти в Looker Studio.",
+      "GA4 and Google Tag Manager setup: events, form and messenger leads, e-commerce, Google Ads and Meta conversions, Consent Mode and Looker Studio reports."
     ),
     subtitle: p(
       "Без правильної аналітики реклама оптимізується наосліп. Налаштовуємо GA4 і GTM так, щоб ви бачили, звідки приходять заявки й продажі, і передаємо ці дані в рекламні кабінети.",

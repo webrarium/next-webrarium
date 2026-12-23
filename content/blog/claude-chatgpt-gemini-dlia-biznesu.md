@@ -1,7 +1,7 @@
 ---
 title: "Claude, ChatGPT чи Gemini: яку AI-модель обрати для бізнесу"
 metaTitle: "Claude, ChatGPT чи Gemini для бізнесу: що обрати | Webrarium"
-description: "Порівнюємо Claude, ChatGPT і Gemini для бізнес-задач: чат-боти, документи, автоматизація, вартість API й безпека даних. Як ми обираємо модель під задачу і чому часто використовуємо кілька."
+description: "Claude, ChatGPT і Gemini для бізнес-задач: чат-боти, документи, автоматизація, вартість API, безпека даних. Як ми обираємо модель і чому часто беремо кілька."
 coverTitle: "Claude, ChatGPT чи Gemini для бізнесу"
 category: ai
 date: 2026-11-28

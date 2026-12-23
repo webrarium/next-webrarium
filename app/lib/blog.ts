@@ -13,43 +13,49 @@ import { Marked } from "marked";
 export type Locale = "uk" | "en";
 export const BLOG_LOCALES: Locale[] = ["uk", "en"];
 
-export type Category = { slug: string; name: string; description: string; service: { name: string; path: string } };
+export type Category = { slug: string; name: string; description: string; metaDescription: string; service: { name: string; path: string } };
 
 const CATEGORIES_UK: Category[] = [
   {
     slug: "ai",
     name: "AI та чат-боти",
     description: "AI-агенти, чат-боти для Telegram, Instagram і сайту, вибір LLM-моделі та впровадження ШІ в бізнес.",
+    metaDescription: "Статті про AI-агентів і чат-ботів для Telegram, Instagram і сайту, вибір між Claude, ChatGPT і Gemini та впровадження ШІ в бізнес, з реальних проєктів.",
     service: { name: "AI-автоматизація для бізнесу", path: "/services/ai-automation" },
   },
   {
     slug: "automation",
     name: "Автоматизація та інтеграції",
     description: "Автоматизація бізнес-процесів, Make, Zapier, n8n, інтеграції Shopify, Нової пошти, Monobank і CRM.",
+    metaDescription: "Як автоматизувати бізнес-процеси в Make, Zapier і n8n: інтеграції Shopify, Нової пошти, Monobank і CRM, приклади сценаріїв і підводні камені з практики.",
     service: { name: "Автоматизація бізнес-процесів", path: "/services/business-automation" },
   },
   {
     slug: "ecommerce",
     name: "E-commerce та Shopify",
     description: "Запуск і міграція інтернет-магазинів, Shopify та WooCommerce для українського ринку.",
+    metaDescription: "Запуск і міграція інтернет-магазинів: Shopify чи WooCommerce, перенесення без втрати SEO, оплати й Нова пошта, дизайн, що продає. Практика для України.",
     service: { name: "Розробка інтернет-магазинів", path: "/services/online-store" },
   },
   {
     slug: "websites",
     name: "Сайти",
     description: "Корпоративні сайти, лендінги та сайти для подій: вартість, структура, запуск.",
+    metaDescription: "Корпоративні сайти й лендінги: скільки коштує сайт, з чого складається ціна, структура, вибір платформи й запуск. Калькулятор вартості та чеклісти.",
     service: { name: "Розробка сайтів", path: "/services/company-websites" },
   },
   {
     slug: "ads",
     name: "Реклама та аналітика",
     description: "Google Ads, Meta Ads, GA4 і відстеження заявок — на реальних кейсах.",
+    metaDescription: "Google Ads, Meta Ads і GA4 на реальних кейсах: структура кампаній, відстеження заявок, передача конверсій і ціна ліда. Що працює для послуг і освіти.",
     service: { name: "Цифрова реклама", path: "/services/digital-advertising" },
   },
   {
     slug: "design",
     name: "UX/UI дизайн",
     description: "UX-аудит, дизайн інтерфейсів і чому сайт не продає.",
+    metaDescription: "UX-аудит і дизайн інтерфейсів: чому сайт не продає, які проблеми ми знаходимо найчастіше і як перевірити рішення на користувачах до розробки.",
     service: { name: "UX/UI дизайн", path: "/services/product-design" },
   },
 ];
@@ -59,36 +65,42 @@ const CATEGORIES_EN: Category[] = [
     slug: "ai",
     name: "AI & chatbots",
     description: "AI agents, chatbots for Telegram, Instagram and websites, choosing an LLM and rolling out AI in a business.",
+    metaDescription: "Articles on AI agents and chatbots for Telegram, Instagram and websites, choosing between Claude, ChatGPT and Gemini, and rolling out AI in a business.",
     service: { name: "AI automation for business", path: "/en/services/ai-automation" },
   },
   {
     slug: "automation",
     name: "Automation & integrations",
     description: "Business process automation with Make, Zapier and n8n; Shopify, Nova Poshta, Monobank and CRM integrations.",
+    metaDescription: "How to automate business processes in Make, Zapier and n8n: Shopify, Nova Poshta, Monobank and CRM integrations, real workflows and lessons from practice.",
     service: { name: "Business process automation", path: "/en/services/business-automation" },
   },
   {
     slug: "ecommerce",
     name: "E-commerce & Shopify",
     description: "Launching and migrating online stores, Shopify and WooCommerce for the Ukrainian market.",
+    metaDescription: "Launching and migrating online stores: Shopify vs WooCommerce, moving without losing SEO, payments and shipping in Ukraine, and store design that sells.",
     service: { name: "Online store development", path: "/en/services/online-store" },
   },
   {
     slug: "websites",
     name: "Websites",
     description: "Company websites, landing pages and event websites: cost, structure, launch.",
+    metaDescription: "Company websites and landing pages: what a website costs and why, structure, choosing a platform and launching. Includes a cost calculator and checklists.",
     service: { name: "Website development", path: "/en/services/company-websites" },
   },
   {
     slug: "ads",
     name: "Ads & analytics",
     description: "Google Ads, Meta Ads, GA4 and lead tracking, based on real projects.",
+    metaDescription: "Google Ads, Meta Ads and GA4 from real projects: campaign structure, lead tracking, sending conversions back and cost per lead for services and education.",
     service: { name: "Digital advertising", path: "/en/services/digital-advertising" },
   },
   {
     slug: "design",
     name: "UX/UI design",
     description: "UX audits, interface design and why a website doesn't sell.",
+    metaDescription: "UX audits and interface design: why a website doesn't sell, the problems we find most often, and how to test solutions with users before development.",
     service: { name: "UX/UI design", path: "/en/services/product-design" },
   },
 ];

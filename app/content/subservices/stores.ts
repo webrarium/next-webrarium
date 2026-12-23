@@ -19,10 +19,10 @@ export const STORE_SUBS: Sub[] = [
     slug: "shopify-store",
     parent: "online-store",
     h1: p("Розробка магазину на Shopify", "Shopify Store Development"),
-    metaTitle: p("Розробка інтернет-магазину на Shopify під ключ | Webrarium", "Shopify Store Development | Webrarium"),
+    metaTitle: p("Розробка інтернет-магазину на Shopify під ключ | Webrarium", "Shopify Store Development for Your Brand | Webrarium"),
     metaDescription: p(
-      "Створюємо інтернет-магазини на Shopify для України й експорту: тема під бренд, каталог, Monobank і LiqPay, Нова пошта, Checkbox, мультивалютність, SEO й аналітика.",
-      "Shopify stores for Ukraine and international sales: brand theme, catalogue, local and global payments, shipping, fiscal receipts, multi-currency, SEO and analytics."
+      "Інтернет-магазини на Shopify для України й експорту: тема під бренд, каталог, Monobank і LiqPay, Нова пошта, Checkbox, мультивалютність, SEO.",
+      "Shopify stores for Ukraine and international sales: brand theme, catalogue, local and global payments, shipping, receipts, multi-currency, SEO and analytics."
     ),
     subtitle: p(
       "Shopify стабільний, безпечний і не потребує підтримки сервера. Налаштовуємо його під український ринок: оплата Monobank чи LiqPay, автоматичні ТТН Нової пошти, чеки Checkbox.",
@@ -84,7 +84,7 @@ export const STORE_SUBS: Sub[] = [
     slug: "woocommerce-store",
     parent: "online-store",
     h1: p("Розробка магазину на WooCommerce", "WooCommerce Store Development"),
-    metaTitle: p("Розробка інтернет-магазину на WooCommerce (WordPress) | Webrarium", "WooCommerce (WordPress) Store Development | Webrarium"),
+    metaTitle: p("Інтернет-магазин на WooCommerce під ключ | Webrarium", "WooCommerce (WordPress) Store Development | Webrarium"),
     metaDescription: p(
       "Створюємо магазини на WooCommerce: тема під бренд, каталог і фільтри, оплата LiqPay і Monobank, Нова пошта, швидкість, безпека й SEO. Підтримка й оновлення.",
       "WooCommerce stores: brand theme, catalogue and filters, local payments and shipping, speed, security and SEO. Ongoing support and updates."
@@ -149,10 +149,10 @@ export const STORE_SUBS: Sub[] = [
     slug: "shopify-migration",
     parent: "online-store",
     h1: p("Перенесення магазину на Shopify", "Migration to Shopify"),
-    metaTitle: p("Міграція інтернет-магазину на Shopify без втрати SEO | Webrarium", "Store Migration to Shopify Without Losing SEO | Webrarium"),
+    metaTitle: p("Міграція магазину на Shopify без втрати SEO | Webrarium", "Store Migration to Shopify Without Losing SEO | Webrarium"),
     metaDescription: p(
-      "Переносимо інтернет-магазини на Shopify з WooCommerce, OpenCart, Prom, Хорошопа чи Tilda: товари, клієнти, замовлення, редиректи 301 і збереження позицій у Google.",
-      "We migrate online stores to Shopify from WooCommerce, OpenCart, Tilda and other platforms: products, customers, orders, 301 redirects and preserved Google rankings."
+      "Переносимо магазини на Shopify з WooCommerce, OpenCart, Prom, Хорошопа чи Tilda: товари, клієнти, замовлення, редиректи 301 і позиції в Google.",
+      "We migrate online stores to Shopify from WooCommerce, OpenCart, Tilda and others: products, customers, orders, 301 redirects and your Google rankings."
     ),
     subtitle: p(
       "Переносимо товари, клієнтів, замовлення й контент на Shopify і налаштовуємо редиректи для кожного старого URL, щоб магазин не втратив пошуковий трафік і продажі.",
@@ -218,10 +218,10 @@ export const STORE_SUBS: Sub[] = [
     slug: "payments-delivery",
     parent: "online-store",
     h1: p("Онлайн-оплата й доставка для магазину", "Payments and Delivery Integration"),
-    metaTitle: p("Підключення онлайн-оплати, Нової пошти й Checkbox до магазину | Webrarium", "Payment, Shipping and Receipt Integration for Online Stores | Webrarium"),
+    metaTitle: p("Оплата, Нова пошта й Checkbox для магазину | Webrarium", "Payments, Shipping and Receipts for Stores | Webrarium"),
     metaDescription: p(
-      "Підключаємо до інтернет-магазину Monobank, LiqPay, WayForPay, Stripe, Нову пошту й Укрпошту, Checkbox ПРРО. Shopify, WooCommerce, Next.js. Автоматичні ТТН і статуси.",
-      "We connect online stores to local and global payment providers, carriers and fiscal receipt services. Shopify, WooCommerce, Next.js. Automatic shipments and statuses."
+      "Підключаємо до магазину Monobank, LiqPay, WayForPay, Stripe, Нову пошту, Укрпошту й Checkbox. Shopify, WooCommerce, Next.js. Автоматичні ТТН і статуси.",
+      "We connect online stores to local and global payment providers, carriers and fiscal receipt services on Shopify, WooCommerce or Next.js, with auto statuses."
     ),
     subtitle: p(
       "Покупець платить зручним способом, отримує чек і номер ТТН автоматично, а менеджер бачить статуси без перемикання між кабінетами.",
@@ -283,9 +283,9 @@ export const STORE_SUBS: Sub[] = [
     slug: "ecommerce-seo",
     parent: "online-store",
     h1: p("SEO для інтернет-магазину", "E-commerce SEO"),
-    metaTitle: p("SEO-просування інтернет-магазину: структура, категорії, товари | Webrarium", "E-commerce SEO: Structure, Categories, Products | Webrarium"),
+    metaTitle: p("SEO-просування інтернет-магазину | Webrarium", "E-commerce SEO: Structure, Categories, Products | Webrarium"),
     metaDescription: p(
-      "SEO для інтернет-магазину на Shopify чи WooCommerce: структура категорій під запити, фільтри без дублікатів, метатеги товарів, schema Product, швидкість і Merchant Center.",
+      "SEO для магазину на Shopify чи WooCommerce: категорії під запити, фільтри без дублікатів, метатеги товарів, schema Product, швидкість, Merchant Center.",
       "SEO for Shopify and WooCommerce stores: query-led category structure, duplicate-free filters, product meta tags, Product schema, speed and Merchant Center."
     ),
     subtitle: p(

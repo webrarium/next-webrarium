@@ -36,10 +36,10 @@ export function generateMetadata({ params: { locale } }: { params: { locale: str
   const og = { url: ogImg(locale), width: 1200, height: 630, alt: T.ogAlt };
   return {
     title: `${T.title} | Webrarium`,
-    description: T.subtitle,
+    description: T.metaDescription,
     alternates: { canonical: path, languages: { uk: "/projects/nic-medical", en: "/en/projects/nic-medical", "x-default": "/projects/nic-medical" } },
-    openGraph: { type: "article", url: path, siteName: "Webrarium", locale: en ? "en_US" : "uk_UA", title: T.ogTitle, description: T.subtitle, images: [og] },
-    twitter: { card: "summary_large_image", title: T.ogTitle, description: T.subtitle, images: [og] },
+    openGraph: { type: "article", url: path, siteName: "Webrarium", locale: en ? "en_US" : "uk_UA", title: T.ogTitle, description: T.metaDescription, images: [og] },
+    twitter: { card: "summary_large_image", title: T.ogTitle, description: T.metaDescription, images: [og] },
     robots: { index: true, follow: true },
   };
 }
