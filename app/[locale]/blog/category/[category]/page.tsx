@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import styles from "@/app/components/Blog/Blog.module.css";
 import ArticleCard from "@/app/components/Blog/ArticleCard";
 import { BLOG_LOCALES, BLOG_T, asLocale, blogPath, getArticles, getCategories, getCategory } from "@/app/lib/blog";
-import { blogAlternates, crumbs } from "@/app/lib/blog-seo";
+import { blogAlternates, blogUrl, crumbs } from "@/app/lib/blog-seo";
 import { ldJson } from "@/app/lib/seo";
 
 export const dynamicParams = false;
@@ -37,13 +37,31 @@ export default function CategoryPage({ params }: { params: { locale: string; cat
     <main className="container">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={ldJson(
+        dangerouslySetInnerHTML={ldJson([
           crumbs([
             { name: t.home, path: locale === "en" ? "/en" : "/" },
             { name: t.blog, path: blogPath(locale, "/blog") },
             { name: c.name, path: blogPath(locale, `/blog/category/${c.slug}`) },
-          ])
-        )}
+          ]),
+          {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            name: c.name,
+            description: c.metaDescription,
+            url: blogUrl(blogPath(locale, `/blog/category/${c.slug}`)),
+            inLanguage: locale,
+            isPartOf: { "@type": "Blog", name: t.blogName, url: blogUrl(blogPath(locale, "/blog")) },
+            mainEntity: {
+              "@type": "ItemList",
+              itemListElement: articles.map((a, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                url: blogUrl(blogPath(locale, `/blog/${a.slug}`)),
+                name: a.title,
+              })),
+            },
+          },
+        ])}
       />
       <div className={styles.wrp}>
         <div className="breadcrumbs">
