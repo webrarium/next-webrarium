@@ -23,6 +23,11 @@ const doc = (...paras: string[]) => ({ type: "doc", content: paras.map((p) => ({
 export const OVERRIDES: Overrides = {
 
   // ---------- Case studies: shorter <title>/description for search results ----------
+  "projects/creating-a-personal-online-store-for-an-artist": {
+    _root: {
+      meta_title: { uk: "Shopify-магазин для художника: продажі ×4 | Webrarium", en: "Shopify Store for an Artist: 4x Growth in Art Sales | Webrarium" },
+    },
+  },
   "projects/146-registrations-from-the-advertising-campaign-for-the-ucu-business-school": {
     _root: {
       meta_title: { uk: "146 реєстрацій за 21 день: реклама для бізнес-школи УКУ", en: "146 Sign-ups in 21 Days: Ads for UCU Business School" },
@@ -278,7 +283,7 @@ export const OVERRIDES: Overrides = {
         en: "Shopify Jewellery Store Case Study: Tobi Mozhna | Webrarium",
       },
       meta_description: {
-        uk: "Як ми створили інтернет-магазин ювелірних прикрас на Shopify: тема під бренд, каталог за типами прикрас, покупка в 1 клік, Нова пошта й Monobank, SEO та аналітика.",
+        uk: "Як ми створили магазин ювелірних прикрас на Shopify: тема під бренд, каталог за типами прикрас, покупка в 1 клік, Нова пошта, Monobank, SEO та аналітика.",
         en: "How we built a Shopify jewellery store: brand theme, catalogue by jewellery type, one-click purchase, Nova Poshta and Monobank, SEO and analytics.",
       },
     },

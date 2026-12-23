@@ -139,7 +139,7 @@ export const HOME_META = {
   uk: {
     title: "Webrarium — AI-автоматизація, чат-боти та сайти для бізнесу",
     description:
-      "Автоматизуйте нудне. Розвивайте решту! Чат-боти й AI-агенти, автоматизація процесів у Make, Zapier і n8n, сайти та інтернет-магазини на Shopify. Студія з України.",
+      "Автоматизуйте нудне. Розвивайте решту! Чат-боти й AI-агенти, автоматизація в Make, Zapier і n8n, сайти та магазини на Shopify. Студія з України.",
   },
   en: {
     title: "Webrarium — AI Automation, Chatbots & Websites for Business",
