@@ -45,6 +45,11 @@ const nextConfig = {
       source: "/api/blog-cover/:path*",
       headers: [{ key: "X-Robots-Tag", value: "noindex" }],
     },
+    // Demo landings for prospects are not part of the site
+    {
+      source: "/demo/:path*",
+      headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+    },
   ],
   redirects: () => {
     return [
