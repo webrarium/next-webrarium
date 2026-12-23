@@ -1,7 +1,8 @@
 ---
+slug: "how-to-create-a-telegram-bot-for-business"
 title: "How to create a Telegram bot for business: builder, code or AI"
-metaTitle: "How to create a Telegram bot for business: options and timelines | Webrarium"
-description: "Three ways to create a Telegram bot (a no-code builder, custom development and an AI bot) with their real limitations, timelines and what to prepare before you start."
+metaTitle: "How to create a Telegram bot for business | Webrarium"
+description: "Three ways to build a Telegram bot for business (no-code, custom or AI) with their real limits, timelines and what to prepare before you start."
 coverTitle: "How to create a Telegram bot for business"
 category: ai
 date: 2026-11-28

@@ -1,7 +1,8 @@
 ---
+slug: "nova-poshta-telegram-bot"
 title: "A Telegram bot for tracking Nova Poshta parcels: how it works"
-metaTitle: "Nova Poshta Telegram bot: automatic tracking status | Webrarium"
-description: "How to build a Telegram bot that answers \"where's my parcel?\" on its own: the Nova Poshta API, finding orders by phone number, arrival notifications and common integration mistakes."
+metaTitle: "Nova Poshta Telegram bot for parcel tracking | Webrarium"
+description: "A Telegram bot that answers \"where's my parcel?\" on its own: the Nova Poshta API, lookup by phone, arrival alerts and common integration mistakes."
 coverTitle: "A Telegram bot for Nova Poshta tracking"
 category: ai
 date: 2026-11-28
@@ -66,7 +67,7 @@ For the bot to find a parcel by phone number, it needs access to orders:
   Search orders by the customer's phone through the Admin API and take the tracking number from the fulfilment's tracking field.
 - **WooCommerce**  
   Through the REST API and the meta field where the delivery plugin stores the tracking number.
-- Your **CRM**, for example KeyCRM or SalesDrive, through its API. We don't integrate Bitrix24 ([a Russian service](/en/blog/chomu-vidmovytysia-vid-bitrix24)).
+- Your **CRM**, for example KeyCRM or SalesDrive, through its API. We don't integrate Bitrix24 ([a Russian service](/en/blog/bitrix24-alternatives)).
 
 If your shipments are created automatically on payment, as in our Shopify → Nova Poshta integrations, the number is written to the order immediately and the bot always has fresh data.
 

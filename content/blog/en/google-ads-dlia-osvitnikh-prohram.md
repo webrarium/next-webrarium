@@ -1,7 +1,8 @@
 ---
+slug: "google-ads-for-education"
 title: "Google Ads for education programs: how we got 146 registrations in 21 days"
 metaTitle: "Google Ads for education: 146 sign-ups in 21 days | Webrarium"
-description: "A breakdown of a Google Ads campaign for the UCU Business School: campaign structure, keywords, landing pages, registration tracking and what you can repeat for your own courses and programs."
+description: "How a Google Ads campaign brought UCU Business School 146 sign-ups in 21 days: structure, keywords, landing pages and tracking you can reuse for your courses."
 coverTitle: "Google Ads for education programs: 146 registrations in 21 days"
 category: ads
 date: 2026-11-28
@@ -68,7 +69,7 @@ Google Ads automated bidding optimises for the conversions you send it. So:
 - registrations at different steps (webinar, consultation, application) are separate conversions with different values;
 - check that conversions aren't duplicated and only fire after a successful submission.
 
-Step by step in our article [on lead tracking in GA4](/en/blog/vidstezhennia-zaiavok-ga4).
+Step by step in our article [on lead tracking in GA4](/en/blog/ga4-lead-tracking).
 
 ## Ads plus community
 

@@ -1,7 +1,8 @@
 ---
+slug: "event-website-checklist"
 title: "A website for a conference or festival: what it needs to sell tickets"
-metaTitle: "Conference, festival and event website: a checklist | Webrarium"
-description: "An event website checklist: agenda, speakers, registration and tickets, multiple languages, traffic peaks, Event markup for Google and what to do with the site after the event."
+metaTitle: "Event and conference website checklist | Webrarium"
+description: "An event website checklist: agenda, speakers, registration and tickets, languages, traffic peaks, Event schema for Google and what to do after the event."
 coverTitle: "A website for a conference or festival"
 category: websites
 date: 2026-11-28
@@ -79,7 +80,7 @@ Google shows events in dedicated search features if the site has **Event** struc
 
 ## Analytics: what to measure
 
-Track every step: viewing ticket tiers → starting registration → payment. That shows where people drop off and which ads bring buyers rather than just visitors. More in our article [on lead tracking in GA4](/en/blog/vidstezhennia-zaiavok-ga4).
+Track every step: viewing ticket tiers → starting registration → payment. That shows where people drop off and which ads bring buyers rather than just visitors. More in our article [on lead tracking in GA4](/en/blog/ga4-lead-tracking).
 
 ## The site after the event
 

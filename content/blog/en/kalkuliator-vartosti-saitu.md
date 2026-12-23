@@ -1,7 +1,8 @@
 ---
+slug: "website-cost-calculator"
 title: "Website cost calculator: what owning a site costs and when it pays off"
-metaTitle: "Website cost calculator — yearly costs and payback | Webrarium"
-description: "An interactive calculator: pick a platform (Webflow, Framer, Shopify, WordPress or Next.js) and work out what the site costs per year, the cost per lead and how many months development takes to pay off."
+metaTitle: "Website cost calculator: yearly cost and payback | Webrarium"
+description: "Pick Webflow, Framer, Shopify, WordPress or Next.js and see what the website costs per year, your cost per lead and how many months it takes to pay off."
 coverTitle: "Website cost calculator"
 category: websites
 date: 2026-11-29
@@ -19,7 +20,7 @@ faq:
     a: "It depends on the niche and the traffic source, so your own analytics data is the most accurate. If you don't have it, start with a cautious estimate and refine it after the site's first month with lead tracking set up."
 ---
 
-We've covered [what makes up the price of a website](/en/blog/skilky-koshtuie-sait-dlia-biznesu). But development is only part of the cost. A website costs money every year: the platform plan, the domain, apps, support. And the main question for a business is **whether it pays off**. This calculator works out both.
+We've covered [what makes up the price of a website](/en/blog/website-cost). But development is only part of the cost. A website costs money every year: the platform plan, the domain, apps, support. And the main question for a business is **whether it pays off**. This calculator works out both.
 
 > How to use it: pick a platform and enter your paid apps and monthly support hours. In the second block enter your own analytics data: visitors, conversion, average order. If you don't have data, start with cautious estimates.
 
@@ -53,7 +54,7 @@ Separately, the calculator shows the **cost per lead**: what the site costs per 
 
 ## How not to fool yourself
 
-- Use **real analytics data**, not market averages. We explained how to set up lead tracking [in our GA4 article](/en/blog/vidstezhennia-zaiavok-ga4).
+- Use **real analytics data**, not market averages. We explained how to set up lead tracking [in our GA4 article](/en/blog/ga4-lead-tracking).
 - Count **margin**, not revenue. A site pays off with profit, not turnover.
 - Compare platforms **over 2–3 years**, not the first month.
 - Remember that **a site without traffic won't pay off** whatever the numbers. Put SEO or ads in the plan from the start.

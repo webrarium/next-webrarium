@@ -5,7 +5,9 @@ import { Marked } from "marked";
 
 /**
  * Blog — Ukrainian articles live in /content/blog/*.md, English translations in
- * /content/blog/en/*.md under the same slug. Frontmatter + Markdown.
+ * /content/blog/en/*.md under the same file name. The file name is the article's
+ * id (and its Ukrainian URL); an English file can set `slug:` in frontmatter for an
+ * English URL. Old /en/blog/<id> URLs redirect to it (see next.config.mjs).
  */
 
 export type Locale = "uk" | "en";
@@ -111,7 +113,8 @@ export type Faq = { q: string; a: string };
 export type Heading = { id: string; text: string };
 
 export type Article = {
-  slug: string;
+  id: string; // file name, shared by both language versions
+  slug: string; // public URL slug in this locale
   locale: Locale;
   title: string; // H1
   metaTitle: string;
@@ -204,7 +207,8 @@ export function getArticles(locale: Locale = "uk"): Article[] {
       const { html, headings } = render(content);
       const words = content.split(/\s+/).length;
       return {
-        slug: file.replace(/\.md$/, ""),
+        id: file.replace(/\.md$/, ""),
+        slug: (locale === "en" && data.slug) || file.replace(/\.md$/, ""),
         locale,
         title: data.title,
         metaTitle: data.metaTitle || data.title,
@@ -227,13 +231,25 @@ export function getArticles(locale: Locale = "uk"): Article[] {
   return list;
 }
 
+/** Find an article by its public URL slug in that locale. */
 export function getArticle(slug: string, locale: Locale = "uk") {
   return getArticles(locale).find((a) => a.slug === slug);
 }
 
-/** Which locales an article exists in. */
-export function articleLocales(slug: string) {
-  return { uk: !!getArticle(slug, "uk"), en: !!getArticle(slug, "en") };
+/** Find an article by its id (file name), e.g. from `related:` lists. */
+export function getArticleById(id: string, locale: Locale = "uk") {
+  return getArticles(locale).find((a) => a.id === id);
+}
+
+/** URL path of an article in a locale, by id (null if there is no such version). */
+export function articlePath(id: string, locale: Locale) {
+  const a = getArticleById(id, locale);
+  return a ? blogPath(locale, `/blog/${a.slug}`) : null;
+}
+
+/** Which locales an article exists in, by id. */
+export function articleLocales(id: string) {
+  return { uk: !!getArticleById(id, "uk"), en: !!getArticleById(id, "en") };
 }
 
 export function getCategory(slug: string, locale: Locale = "uk") {

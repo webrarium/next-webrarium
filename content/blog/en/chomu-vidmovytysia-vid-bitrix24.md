@@ -1,7 +1,8 @@
 ---
+slug: "bitrix24-alternatives"
 title: "Why we don't work with Bitrix24: a Russian CRM, sanctions and what to use instead"
-metaTitle: "Why drop Bitrix24: CRM alternatives in 2026 | Webrarium"
-description: "Bitrix24 is a product of the Russian company 1C-Bitrix and has been under Ukrainian sanctions since 2023. Why we don't implement or integrate this CRM, what the alternatives are and how to move your data without losses."
+metaTitle: "Bitrix24 alternatives in 2026 and how to switch | Webrarium"
+description: "Bitrix24 is made by a Russian company under Ukrainian sanctions. Why we don't integrate it, the best CRM alternatives and how to move your data safely."
 coverTitle: "Why we don't work with Bitrix24"
 category: automation
 date: 2026-11-29
@@ -82,7 +83,7 @@ There's no single "best replacement". Choose based on how your sales actually wo
 
 ### If you sell products online
 
-Go with **KeyCRM** or **SalesDrive**. Both are Ukrainian, work with Nova Poshta out of the box, and collect orders from your website, Instagram and messengers in one window. For a Shopify store some processes can be covered even more simply: we described how we automate [Shopify, Nova Poshta and monobank together](/en/blog/shopify-nova-poshta-monobank-avtomatyzatsiia) in a separate article.
+Go with **KeyCRM** or **SalesDrive**. Both are Ukrainian, work with Nova Poshta out of the box, and collect orders from your website, Instagram and messengers in one window. For a Shopify store some processes can be covered even more simply: we described how we automate [Shopify, Nova Poshta and monobank together](/en/blog/shopify-nova-poshta-monobank-integration) in a separate article.
 
 ### If you sell B2B with long deals
 
@@ -94,7 +95,7 @@ Many companies used Bitrix not as a CRM but as an intranet with tasks. In that c
 
 ### If your processes are non-standard
 
-When no off-the-shelf CRM fits your processes, we connect several services through **n8n or Make** or build a small custom system. To pick an automation platform, see our comparison of [Make, Zapier and n8n](/en/blog/make-zapier-n8n-shcho-obraty).
+When no off-the-shelf CRM fits your processes, we connect several services through **n8n or Make** or build a small custom system. To pick an automation platform, see our comparison of [Make, Zapier and n8n](/en/blog/make-vs-zapier-vs-n8n).
 
 ## How to leave Bitrix24 without losing data
 
@@ -106,10 +107,10 @@ When no off-the-shelf CRM fits your processes, we connect several services throu
 6. **Reconnect integrations**: website forms, telephony, Instagram, Telegram, email and analytics. Check that every lead arrives.
 7. **Run both systems in parallel** for a week or two, train your managers, and only then switch off the old one.
 
-The main mistake in a migration is moving the mess as it is. It's a good moment to remove unnecessary stages and fields and to hand routine like creating waybills or customer reminders over to automation. What to automate first is covered in our article on [automating business processes with AI](/en/blog/avtomatyzatsiia-biznes-protsesiv-za-dopomohoiu-shi).
+The main mistake in a migration is moving the mess as it is. It's a good moment to remove unnecessary stages and fields and to hand routine like creating waybills or customer reminders over to automation. What to automate first is covered in our article on [automating business processes with AI](/en/blog/ai-business-process-automation).
 
 ## In short
 
-Bitrix24 is a Russian product under Ukrainian sanctions that has already switched off Ukrainian users once, together with their data. We don't work with it or with other Russian software on principle, just as with [the Tilda website builder](/en/blog/chomu-vidmovytysia-vid-tilda). Ukrainian and Western CRMs cover the same tasks, and for a small business the move takes weeks, not months.
+Bitrix24 is a Russian product under Ukrainian sanctions that has already switched off Ukrainian users once, together with their data. We don't work with it or with other Russian software on principle, just as with [the Tilda website builder](/en/blog/tilda-alternatives). Ukrainian and Western CRMs cover the same tasks, and for a small business the move takes weeks, not months.
 
 Want to move off Bitrix24? [Get in touch](/en/services/business-automation): we'll go through your processes, pick a CRM, move your data and set up automations so your sales don't stop for a single day.

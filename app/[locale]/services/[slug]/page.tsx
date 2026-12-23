@@ -232,7 +232,7 @@ function RelatedArticles({ locale, slug }: { locale: string; slug: string }) {
   const sub = SUB_BY_SLUG[slug];
   if (sub?.articles?.length) {
     const all = getArticles(l);
-    const picked = sub.articles.map((s) => all.find((a) => a.slug === s)).filter(Boolean) as any[];
+    const picked = sub.articles.map((s) => all.find((a) => a.id === s)).filter(Boolean) as any[];
     if (picked.length) {
       return (
         <section>

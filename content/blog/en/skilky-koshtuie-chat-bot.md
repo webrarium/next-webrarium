@@ -1,4 +1,5 @@
 ---
+slug: "chatbot-cost"
 title: "How much does a chatbot for business cost: what makes up the price"
 metaTitle: "How much does a business chatbot cost in 2026 | Webrarium"
 description: "We break down chatbot costs by component: development, integrations, AI model fees and support. How to calculate payback and where not to cut corners."
@@ -70,7 +71,7 @@ A simple formula we use in audits:
 3. **What share will the bot close?** Realistically, most typical questions; complex ones will still go to a human.
 4. **The cost of a manager's hour.**
 
-Example: 1,200 requests × 3 minutes = 60 hours a month. If the bot closes two-thirds, that's 40 hours of a manager's time every month. Compare that with the development cost and monthly expenses, and you get the payback period. Our [chatbot cost calculator](/en/blog/kalkuliator-vartosti-chat-bota) does the same with your numbers.
+Example: 1,200 requests × 3 minutes = 60 hours a month. If the bot closes two-thirds, that's 40 hours of a manager's time every month. Compare that with the development cost and monthly expenses, and you get the payback period. Our [chatbot cost calculator](/en/blog/chatbot-cost-calculator) does the same with your numbers.
 
 Also count what's hard to measure directly: replies at night and on weekends when no manager is around, and customers who don't wait until morning and go to a competitor instead.
 

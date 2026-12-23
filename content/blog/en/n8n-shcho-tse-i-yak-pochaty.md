@@ -1,7 +1,8 @@
 ---
+slug: "what-is-n8n"
 title: "n8n: what it is, what it costs and how to get started"
-metaTitle: "n8n Guide: What It Is, Pricing, Install and First Workflow | Webrarium"
-description: "A practical n8n guide: how it works, Community Edition vs n8n Cloud, installing with Docker, building a first workflow, connecting any API with HTTP Request and adding an AI agent."
+metaTitle: "What is n8n: pricing, setup and first workflow | Webrarium"
+description: "A practical n8n guide: how it works, Community Edition vs Cloud, Docker install, your first workflow, any API via HTTP Request and adding an AI agent."
 coverTitle: "n8n: what it is and how to start"
 category: automation
 date: 2026-12-07
@@ -105,7 +106,7 @@ Take Nova Poshta, Ukraine's largest carrier. Its API accepts POST requests at a 
 
 Keep the API key in **Credentials** rather than in the request body, so it doesn't end up in screenshots or workflow exports. The JSON response gives you the status, which you can use, for example, to answer "Where's my parcel?" in a Telegram bot.
 
-We connect Shopify with shipping and payments the same way. More on that setup in our article on [Shopify, Nova Poshta and Monobank automation](/en/blog/shopify-nova-poshta-monobank-avtomatyzatsiia).
+We connect Shopify with shipping and payments the same way. More on that setup in our article on [Shopify, Nova Poshta and Monobank automation](/en/blog/shopify-nova-poshta-monobank-integration).
 
 ## n8n AI agent: adding AI to a workflow
 
@@ -129,7 +130,7 @@ Two things to know up front. **AI usage** is billed separately by the model prov
 
 ## When n8n isn't the best choice
 
-n8n is flexible but not universal. If you need a couple of simple connections managed by a marketer without a technical background, **Zapier** is a faster start. If an integration is business-critical, handles hundreds of thousands of events and has to live for years, a **dedicated service in code** is sometimes better. A detailed comparison is in [Make vs Zapier vs n8n](/en/blog/make-zapier-n8n-shcho-obraty).
+n8n is flexible but not universal. If you need a couple of simple connections managed by a marketer without a technical background, **Zapier** is a faster start. If an integration is business-critical, handles hundreds of thousands of events and has to live for years, a **dedicated service in code** is sometimes better. A detailed comparison is in [Make vs Zapier vs n8n](/en/blog/make-vs-zapier-vs-n8n).
 
 ## The bottom line
 

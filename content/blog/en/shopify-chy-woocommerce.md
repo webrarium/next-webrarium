@@ -1,7 +1,8 @@
 ---
+slug: "shopify-vs-woocommerce"
 title: "Shopify or WooCommerce: which to choose for a Ukrainian online store"
 metaTitle: "Shopify vs WooCommerce for a store in Ukraine | Webrarium"
-description: "We compare Shopify and WooCommerce for a store in Ukraine: payments, Nova Poshta, total cost of ownership, speed, SEO and maintenance. When each platform wins, based on our migration experience."
+description: "Shopify vs WooCommerce for selling in Ukraine: payments, Nova Poshta, total cost, speed, SEO and upkeep. When each one wins, from our migration projects."
 coverTitle: "Shopify or WooCommerce for a Ukrainian store"
 category: ecommerce
 date: 2026-11-28
@@ -61,7 +62,7 @@ Essentially, it's a choice between **"renting a ready-made store"** and **"build
 1. **Payments**  
    Built-in Shopify Payments isn't available for Ukraine. Payments are connected through third-party gateways or a custom integration; for example, we create an invoice through Monobank acquiring with a payment link. Keep in mind that Shopify may charge an extra fee for third-party gateways, depending on the plan.
 2. **Nova Poshta**  
-   Branch selection at checkout and shipment creation go through apps or a [custom integration](/en/blog/shopify-nova-poshta-monobank-avtomatyzatsiia).
+   Branch selection at checkout and shipment creation go through apps or a [custom integration](/en/blog/shopify-nova-poshta-monobank-integration).
 3. **Fiscal receipts**  
    If you need fiscal receipts (for example, through Checkbox), that's a separate integration.
 4. **Admin and email language**  
@@ -89,7 +90,7 @@ For small and medium stores without complex logic, Shopify often turns out cheap
 
 ## From our migration experience
 
-Most stores that come to us move from WooCommerce to Shopify for the same reasons: the site is slow, updates break features, and maintenance takes more time than growth. The key in a move is not losing SEO and history, which we cover separately in our article [on migrating to Shopify](/en/blog/mihratsiia-na-shopify-bez-vtraty-seo).
+Most stores that come to us move from WooCommerce to Shopify for the same reasons: the site is slow, updates break features, and maintenance takes more time than growth. The key in a move is not losing SEO and history, which we cover separately in our article [on migrating to Shopify](/en/blog/shopify-migration-without-losing-seo).
 
 ## In short
 

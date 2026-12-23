@@ -28,7 +28,7 @@ export function renderCover(slug: string, locale: Locale) {
   const a = getArticle(slug, locale);
   const cat = a ? getCategory(a.category, locale) : undefined;
   const title = a?.coverTitle || a?.title || "Webrarium";
-  const tools = a ? articleTools(a.slug, a.tools).slice(0, 5) : [];
+  const tools = a ? articleTools(a.id, a.tools).slice(0, 5) : [];
   return new ImageResponse(
     (
       <div

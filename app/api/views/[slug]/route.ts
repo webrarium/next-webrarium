@@ -12,8 +12,10 @@ function client() {
 
 function pathFor(slug: string, locale: string) {
   const loc = locale === "en" ? "en" : "uk";
-  if (!/^[a-z0-9-]+$/.test(slug) || !getArticle(slug, loc)) return null;
-  return loc === "en" ? `/en/blog/${slug}` : `/blog/${slug}`;
+  const a = /^[a-z0-9-]+$/.test(slug) ? getArticle(slug, loc) : undefined;
+  if (!a) return null;
+  // counts are stored by the article id path, so they survive English slug changes
+  return loc === "en" ? `/en/blog/${a.id}` : `/blog/${a.id}`;
 }
 
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|headless|lighthouse/i;

@@ -1,7 +1,8 @@
 ---
+slug: "website-cost"
 title: "How much does a business website cost: what drives the price of development"
 metaTitle: "How much does a business website cost in 2026 | Webrarium"
-description: "What makes up the cost of a website: a builder or custom development, design, number of pages, CMS, integrations, SEO and support. How to read proposals and avoid overpaying."
+description: "What a business website costs: builder or custom build, design, pages, CMS, integrations, SEO and support. How to compare quotes and avoid overpaying."
 coverTitle: "How much does a business website cost"
 category: websites
 date: 2026-11-28
@@ -45,7 +46,7 @@ faq:
 - **A CMS** (WordPress; Shopify for stores): a balance of flexibility and easy editing.
 - **A framework + headless CMS** (Next.js + Storyblok, like this website): maximum speed and design freedom, more expensive at the start.
 
-> \* Tilda is built and developed by a Russian team. We advise against building a website on it: the money goes into a Russian product, and the business faces real risks with payments, availability and reputation. Why, and what to replace it with, in our article ["Why you should drop Tilda"](/en/blog/chomu-vidmovytysia-vid-tilda).
+> \* Tilda is built and developed by a Russian team. We advise against building a website on it: the money goes into a Russian product, and the business faces real risks with payments, availability and reputation. Why, and what to replace it with, in our article ["Why you should drop Tilda"](/en/blog/tilda-alternatives).
 
 ### Design: template or custom
 
@@ -93,7 +94,7 @@ If one proposal spells all this out and another only says "turnkey website", com
 - **The mobile version**  
   Most visitors come from smartphones, so design should start with mobile.
 - **Analytics and lead tracking**  
-  Without them, you won't know whether the website and ads pay off. How to set it up: our article [on lead tracking in GA4](/en/blog/vidstezhennia-zaiavok-ga4).
+  Without them, you won't know whether the website and ads pay off. How to set it up: our article [on lead tracking in GA4](/en/blog/ga4-lead-tracking).
 - **Speed**  
   A slow site loses both visitors and rankings.
 
@@ -123,7 +124,7 @@ Development is a one-off payment. But a website costs money every year, and thes
 
 Prices are from the official pricing pages as of November 2026, excluding VAT. On top of the plan, add the **domain**, **paid apps** (forms, translation, booking, reviews) and **support hours** for small edits, updates and new pages.
 
-The cheapest platform at the start isn't always the cheapest over three years. A builder needs no maintenance, but the fee grows with the number of pages and editors. WordPress has no fee but needs regular updates, or the site becomes vulnerable. Work out your own case in the [website cost calculator](/en/blog/kalkuliator-vartosti-saitu).
+The cheapest platform at the start isn't always the cheapest over three years. A builder needs no maintenance, but the fee grows with the number of pages and editors. WordPress has no fee but needs regular updates, or the site becomes vulnerable. Work out your own case in the [website cost calculator](/en/blog/website-cost-calculator).
 
 ## How long website development takes
 
@@ -155,9 +156,9 @@ These answers cut the brief from several meetings to one and make the estimate m
 
 A business website is a sales tool, so treat it as an investment. The key number is the **cost per lead**: everything you spend on the site and ads in a month, divided by the number of leads.
 
-A hypothetical example. The site gets 3,000 visitors a month and 2% leave a request, so that's 60 leads. One in five becomes a customer, which makes 12 sales. With an average order of $120 and a 30% margin, the site brings about $430 of profit a month. Knowing that figure and the development cost, it's easy to see how many months the site takes to pay off. Plug in your numbers in the [calculator](/en/blog/kalkuliator-vartosti-saitu).
+A hypothetical example. The site gets 3,000 visitors a month and 2% leave a request, so that's 60 leads. One in five becomes a customer, which makes 12 sales. With an average order of $120 and a 30% margin, the site brings about $430 of profit a month. Knowing that figure and the development cost, it's easy to see how many months the site takes to pay off. Plug in your numbers in the [calculator](/en/blog/website-cost-calculator).
 
-To count rather than guess, set up **lead tracking** before you launch ads. We explained how in our article on [lead tracking in GA4](/en/blog/vidstezhennia-zaiavok-ga4).
+To count rather than guess, set up **lead tracking** before you launch ads. We explained how in our article on [lead tracking in GA4](/en/blog/ga4-lead-tracking).
 
 ## Common mistakes when ordering a website
 
@@ -168,7 +169,7 @@ To count rather than guess, set up **lead tracking** before you launch ads. We e
 - **Leaving the copy for later**  
   A site without copy doesn't launch, and "temporary" copy stays for years.
 - **Moving an old site without redirects**  
-  That's how rankings built over years get lost. See our article on [migrating without losing SEO](/en/blog/mihratsiia-na-shopify-bez-vtraty-seo).
+  That's how rankings built over years get lost. See our article on [migrating without losing SEO](/en/blog/shopify-migration-without-losing-seo).
 - **Forgetting about support**  
   A site without updates and edits goes stale in a year or two, even if it was perfect at launch.
 
