@@ -63,7 +63,6 @@ const Contact = ({ blok }: { blok: any }) => {
     <section {...storyblokEditable(blok)} id="contact">
       <div className="container">
         <h2 className={styles.form_title}>{blok.title}</h2>
-        <p className={styles.form_subtitle}>{blok.description}</p>
         <div className={styles.form_wrp}>
           <div className={styles.form_left}>
             <form
