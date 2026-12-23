@@ -24,6 +24,12 @@ export function middleware(request: NextRequest) {
   // language cookie (otherwise the router would bounce English visitors to /en/blog).
   const { pathname } = request.nextUrl;
   // Demo landing pages for prospects: static files in public/demo/<slug>/index.html
+  // Instagram link-in-bio page: static file public/links/index.html
+  if (pathname === "/links" || pathname === "/links/") {
+    const url = request.nextUrl.clone();
+    url.pathname = "/links/index.html";
+    return NextResponse.rewrite(url);
+  }
   if (pathname.startsWith("/demo/")) {
     const url = request.nextUrl.clone();
     url.pathname = `${pathname.replace(/\/$/, "")}/index.html`;
