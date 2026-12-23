@@ -11,6 +11,8 @@ import blogStyles from "@/app/components/Blog/Blog.module.css";
 import { asLocale, blogPath, getArticles, getCategories } from "@/app/lib/blog";
 import Link from "next/link";
 import CalcBanner from "@/app/components/Blog/CalcBanner";
+import { PromoBar, PromoSection, promoOffer } from "@/app/components/PromoPrice/PromoPrice";
+import { PROMO } from "@/app/components/PromoPrice/promo";
 import { Metadata } from "next";
 import {
   LABELS,
@@ -143,6 +145,8 @@ export default async function ServicePage({ params: { locale, slug } }: any) {
     const name = content.title;
     const path = `/services/${slug}`;
     const L = locale === "en" ? LABELS.en : LABELS.uk;
+    const isPromo = slug === PROMO.slug;
+    const offers = isPromo ? await promoOffer() : undefined;
     return (
       <>
         <script
@@ -155,6 +159,7 @@ export default async function ServicePage({ params: { locale, slug } }: any) {
               path,
               locale,
               minPrice: PRICES[slug]?.min,
+              offers,
             }),
             breadcrumbLd(
               [
@@ -180,7 +185,9 @@ export default async function ServicePage({ params: { locale, slug } }: any) {
               : []),
           ])}
         />
+        {isPromo && <PromoBar locale={locale} />}
         <StoryblokStory story={data.story} />
+        {isPromo && <PromoSection locale={locale} />}
         {calcKind(slug) && (
           <div className="container">
             <CalcBanner locale={asLocale(locale) || "uk"} kind={calcKind(slug)!} />
