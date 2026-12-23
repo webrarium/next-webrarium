@@ -688,7 +688,7 @@ export const WEBSITE_SUBS: Sub[] = [
       c("Google Карти", "розмітка LocalBusiness і зв'язка з профілем", "Google Maps", "LocalBusiness markup and profile link"),
       c("Онлайн-запис", "у вашу систему чи Telegram", "Online booking", "to your system or Telegram"),
       c("Мобільна версія", "більшість клієнтів заходить з телефону", "Mobile version", "most visitors come from phones"),
-      c("Сам редагуєте", "тексти, ціни й фото", "You edit it", "copy, prices and photos"),
+      c("Можете редагувати власноруч", "тексти, ціни й фото", "You edit it", "copy, prices and photos"),
       c("Ваші доступи", "домен і хостинг на вас", "Your access", "domain and hosting in your name"),
     ],
     stack: [PLATFORMS, DESIGN, ANALYTICS],
