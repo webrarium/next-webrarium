@@ -72,7 +72,7 @@ export const WEBSITE_SUBS: Sub[] = [
         "Who writes the copy?", "We can write it: structure the information, write for search queries and agree it with you. Or we lay out your own copy."),
     ],
     pins: ["webflow", "wordpress", "nextdotjs", "figma", "googleanalytics"],
-    articles: ["skilky-koshtuie-sait-dlia-biznesu", "kalkuliator-vartosti-saitu", "chomu-vidmovytysia-vid-tilda"],
+    articles: ["etapy-stvorennia-saitu", "skilky-koshtuie-sait-dlia-biznesu", "kalkuliator-vartosti-saitu"],
     projects: ["projects/website-development-for-the-100-life-clinic-network", "projects/website-development-for-a-nonprofit-organization"],
     calc: "site",
   },
@@ -669,7 +669,7 @@ export const WEBSITE_SUBS: Sub[] = [
         "How much do domain and hosting cost?", "A domain costs a few dollars a year. Hosting depends on the platform, from a free plan to a few tens of dollars a month. We suggest the best value option."),
     ],
     pins: ["webflow", "framer", "wordpress", "figma", "googleanalytics"],
-    articles: ["skilky-koshtuie-sait-dlia-biznesu", "kalkuliator-vartosti-saitu", "chomu-vidmovytysia-vid-tilda"],
+    articles: ["platformy-dlia-stvorennia-saitu", "etapy-stvorennia-saitu", "skilky-koshtuie-sait-dlia-biznesu"],
     calc: "site",
   },
   {
