@@ -153,9 +153,11 @@ export const AI_SUBS: Sub[] = [
         "Where do the answers come from?", "From a knowledge base: site pages, documents, price lists and FAQs. We structure them and set up search so every answer is grounded in your data."),
       q("Чи можна змінити дизайн віджета?", "Так, віджет робимо в стилі сайту: кольори, шрифти, аватар, привітання й кнопки швидких питань.",
         "Can the widget match our design?", "Yes, it follows your site style: colours, fonts, avatar, greeting and quick-question buttons."),
+      q("Скільки коштує чат-бот для сайту?", "Залежить від обсягу бази знань, інтеграцій із CRM і календарем та кількості діалогів, від якої залежить щомісячна оплата AI. Орієнтовну суму покаже калькулятор вартості чат-бота, точну даємо після розбору задачі.",
+        "How much does a website chatbot cost?", "It depends on the size of the knowledge base, CRM and calendar integrations, and the number of conversations, which sets the monthly AI bill. The chatbot cost calculator gives a rough figure; we give an exact one after reviewing the task."),
     ],
     pins: ["claude", "chatgpt", "webflow", "wordpress", "shopify"],
-    articles: ["ai-agent-vs-chatbot", "skilky-koshtuie-chat-bot", "claude-chatgpt-gemini-dlia-biznesu"],
+    articles: ["chat-bot-dlia-biznesu", "ai-agent-vs-chatbot", "skilky-koshtuie-chat-bot"],
     calc: "chatbot",
   },
   {

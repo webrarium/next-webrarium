@@ -474,6 +474,8 @@ export const WEBSITE_SUBS: Sub[] = [
         "Will you help with Google Maps and local search?", "Yes. We add LocalBusiness markup and city or district pages, advise on your Google Business Profile, and make sure your name, address and phone match everywhere."),
       q("Що, якщо сайт уже є, але не приносить заявок?", "Почнемо з аудиту: швидкість, SEO, структура, тексти й шлях до заявки. Часто вистачає редизайну ключових сторінок і налаштованої аналітики, а не нового сайту з нуля.",
         "What if we already have a site that brings no leads?", "We start with an audit: speed, SEO, structure, copy and the path to a request. Often a redesign of key pages and proper analytics is enough, not a new site from scratch."),
+      q("Чи зможу я сам редагувати сайт після запуску?", "Так. Обираємо платформу з адмінкою (Webflow, WordPress або CMS для Next.js), передаємо всі доступи й показуємо, як змінювати тексти, фото, ціни та додавати сторінки.",
+        "Can I edit the site myself after launch?", "Yes. We pick a platform with an admin (Webflow, WordPress or a CMS for Next.js), hand over all access and show you how to change text, photos and prices and add pages."),
     ],
     pins: ["webflow", "wordpress", "nextdotjs", "shopify", "googleanalytics"],
     articles: ["skilky-koshtuie-sait-dlia-biznesu", "kalkuliator-vartosti-saitu", "chomu-vidmovytysia-vid-tilda"],
