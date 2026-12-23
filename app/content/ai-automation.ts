@@ -262,8 +262,8 @@ export const AI_FAQ: { q: T; a: T }[] = [
   {
     q: { uk: "Скільки коштує і скільки триває впровадження?", en: "How much does it cost and how long does it take?" },
     a: {
-      uk: "Разова розробка плюс щомісячна плата за API моделі, яка залежить від обсягу запитів. Термін залежить від кількості сценаріїв та інтеграцій. Точний кошторис і терміни даємо після аудиту.",
-      en: "A one-off build plus a monthly model API fee that depends on volume. Timing depends on the number of flows and integrations. We give an exact estimate and timeline after the audit.",
+      uk: "Чат-бот від $600, сценарій автоматизації від $250. Разова розробка плюс щомісячна плата за API моделі, яка залежить від обсягу запитів. Термін залежить від кількості сценаріїв та інтеграцій. Точний кошторис і терміни даємо після аудиту.",
+      en: "A chatbot from $600, an automation scenario from $250. A one-off build plus a monthly model API fee that depends on volume. Timing depends on the number of flows and integrations. We give an exact estimate and timeline after the audit.",
     },
   },
   {

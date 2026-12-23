@@ -9,8 +9,8 @@ const ANALYTICS = s("Аналітика й SEO", "Analytics and SEO", "GA4 і Go
 const PLATFORMS = s("Платформи", "Platforms", "Webflow для маркетингових сайтів, WordPress для контентних, Next.js для швидких і нестандартних, Framer для простих лендінгів.",
   "Webflow for marketing sites, WordPress for content-heavy ones, Next.js for fast custom builds, Framer for simple landing pages.",
   ["webflow", "wordpress", "nextjs", "framer"]);
-const SITE_FAQ_COST = q("Скільки коштує розробка?", "Ціна залежить від кількості сторінок, дизайну, платформи й інтеграцій. Орієнтовну суму можна порахувати в калькуляторі вартості сайту, точну даємо після брифу.",
-  "How much does it cost?", "It depends on the number of pages, design, platform and integrations. The website cost calculator gives a rough figure; we give an exact one after the brief.");
+const SITE_FAQ_COST = q("Скільки коштує розробка?", "Лендінг від $300, корпоративний сайт від $1 000. Підсумок залежить від кількості сторінок, дизайну, платформи й інтеграцій. Орієнтовну суму можна порахувати в калькуляторі вартості сайту, точну даємо після брифу.",
+  "How much does it cost?", "A landing page from $300, a corporate website from $1,000. The total depends on the number of pages, design, platform and integrations. The website cost calculator gives a rough figure; we give an exact one after the brief.");
 
 export const WEBSITE_SUBS: Sub[] = [
   {
