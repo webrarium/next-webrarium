@@ -83,11 +83,11 @@ export const SERVICES_PAGE = {
     en: "Automate the boring. Grow the rest! Six directions and over thirty specific services, from a Telegram bot to a turnkey online store. Pick what you need, or message us and we'll suggest where to start.",
   },
   metaTitle: {
-    uk: "Послуги Webrarium: чат-боти, AI-автоматизація, сайти та інтернет-магазини",
-    en: "Webrarium Services: Chatbots, AI Automation, Websites & Online Stores",
+    uk: "Послуги Webrarium: AI-автоматизація, чат-боти, сайти",
+    en: "Webrarium Services: AI Automation, Chatbots, Websites",
   },
   metaDescription: {
-    uk: "Розробка Telegram-ботів і AI-агентів, автоматизація бізнес-процесів у Make, Zapier і n8n, сайти, інтернет-магазини на Shopify і WooCommerce, реклама та UX/UI-дизайн.",
+    uk: "Telegram-боти й AI-агенти, автоматизація процесів у Make, Zapier і n8n, сайти, магазини на Shopify і WooCommerce, реклама та UX/UI-дизайн.",
     en: "Telegram bots and AI agents, business process automation in Make, Zapier and n8n, websites, Shopify and WooCommerce stores, advertising and UX/UI design.",
   },
 };
