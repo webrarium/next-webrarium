@@ -681,7 +681,7 @@ export const WEBSITE_SUBS: Sub[] = [
       lc("Чат-бот для Instagram", "Відповідає в директ і записує клієнтів цілодобово.", "Instagram chatbot", "Replies in DMs and books customers 24/7.", "/services/instagram-chatbot"),
       lc("Таргетована реклама", "Реклама в Instagram і Facebook з відстеженням записів.", "Social ads", "Instagram and Facebook ads with booking tracking.", "/services/meta-ads"),
       lc("Просування у Львові", "Сторінки під запити району й робота з Google Картами.", "Local SEO in Lviv", "Pages for local searches and Google Maps work.", "/services/seo-promotion-lviv"),
-      lc("Сайт для галузі", "Рішення для клінік, юристів, шкіл і ресторанів.", "Industry websites", "Solutions for clinics, lawyers, schools and restaurants.", "/services/industry-websites"),
+      lc("Швидка поява в Google", "Подаємо сайт у Search Console з картою сайту й запитом на індексацію, щоб він з'явився в пошуку за кілька днів, а не тижнів.", "Fast Google indexing", "We submit the site to Search Console with a sitemap and an indexing request so it shows up in search within days, not weeks."),
     ],
     results: [
       c("До тижня", "від брифу до запуску", "Within a week", "from brief to launch"),
