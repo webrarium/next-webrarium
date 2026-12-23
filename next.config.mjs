@@ -49,6 +49,9 @@ const nextConfig = {
   redirects: () => {
     return [
       ...blogSlugRedirects(),
+      // a typo'd case URL that still gets requests
+      { source: "/projects/creating-apersonal-online-store-for-an-artist", destination: "/projects/creating-a-personal-online-store-for-an-artist", permanent: true },
+      { source: "/en/projects/creating-apersonal-online-store-for-an-artist", destination: "/en/projects/creating-a-personal-online-store-for-an-artist", permanent: true },
       {
         source: "/ua",
         destination: "/uk",
