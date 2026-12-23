@@ -1,4 +1,4 @@
-import { c, p, q, s, type Sub } from "./types";
+import { c, lc, p, q, s, type Sub } from "./types";
 
 const DESIGN = s("Дизайн", "Design", "Прототипи й макети у Figma, ілюстрації та графіка в Illustrator і Photoshop, інтерактив у Spline.",
   "Wireframes and layouts in Figma, illustrations and graphics in Illustrator and Photoshop, interactive bits in Spline.",
@@ -50,6 +50,17 @@ export const WEBSITE_SUBS: Sub[] = [
         "Blog and news", "A section for expert articles that bring search traffic."),
       c("Зручна CMS", "Тексти, кейси й вакансії команда оновлює сама.",
         "Easy CMS", "The team updates copy, cases and vacancies on their own."),
+    ],
+    extrasTitle: p("Сайти для міст і галузей", "Websites for cities and industries"),
+    extras: [
+      lc("Сайти у Львові", "Наша студія у Львові: локальне SEO, Google Карти й особисті зустрічі за потреби.",
+        "Websites in Lviv", "Our studio is in Lviv: local SEO, Google Maps and in-person meetings if needed.", "/services/website-development-lviv"),
+      lc("Сайти у Києві", "Працюємо з київським бізнесом онлайн: від брифу до запуску й підтримки.",
+        "Websites in Kyiv", "We work with Kyiv businesses online, from brief to launch and support.", "/services/website-development-kyiv"),
+      lc("Сайти для галузей", "Клініки, юристи, психологи, школи й ресторани: сайт разом із записом, CRM і ботами.",
+        "Websites by industry", "Clinics, lawyers, psychologists, schools and restaurants: a site plus booking, CRM and bots.", "/services/industry-websites"),
+      lc("Аудит сайту", "Якщо сайт уже є: перевіримо SEO, швидкість, UX і аналітику та дамо список правок.",
+        "Website audit", "If you already have a site: we check SEO, speed, UX and analytics and give a list of fixes.", "/services/website-audit"),
     ],
     results: [
       c("Швидкість", "оптимізовані Core Web Vitals", "Speed", "optimised Core Web Vitals"),

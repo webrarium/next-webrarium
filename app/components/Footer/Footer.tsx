@@ -40,20 +40,6 @@ export default async function Footer({ locale }: { locale: string }) {
               <Link href={locale === "en" ? "/en/blog" : "/blog"}>{locale === "en" ? "blog" : "блог"}</Link>
             </li>
             <li>
-              <Link href={locale === "en" ? "/en/services/website-development-lviv" : "/services/website-development-lviv"}>
-                {locale === "en" ? "websites in Lviv" : "сайти у Львові"}
-              </Link>
-            </li>
-            {[
-              ["website-development-kyiv", "websites in Kyiv", "сайти у Києві"],
-              ["industry-websites", "websites by industry", "сайти для галузей"],
-              ["website-audit", "website audit", "аудит сайту"],
-            ].map(([slug, en, uk]) => (
-              <li key={slug}>
-                <Link href={`${locale === "en" ? "/en" : ""}/services/${slug}`}>{locale === "en" ? en : uk}</Link>
-              </li>
-            ))}
-            <li>
               <Link href={locale === "en" ? "/en/uikit" : "/uikit"}>ui/ux kit</Link>
             </li>
           </ul>
