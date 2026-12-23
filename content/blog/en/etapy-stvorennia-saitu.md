@@ -1,8 +1,8 @@
 ---
 slug: "website-development-stages"
 title: "Website development stages: from brief to launch and support"
-metaTitle: "Website Development Stages: 8 Steps from Brief to Launch | Webrarium"
-description: "How building a website works in practice: brief, structure, copy, design, development, content, testing and launch. What the studio does and what we need from you."
+metaTitle: "Website Development Stages: 8 Steps to Launch | Webrarium"
+description: "How building a website works in practice: brief, structure, copy, design, development, testing and launch, and what we need from you."
 coverTitle: "Website development stages"
 category: websites
 date: 2026-12-23

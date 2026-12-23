@@ -123,9 +123,9 @@ export const PROMOTION_SUBS: Sub[] = [
     slug: "seo-promotion",
     parent: "company-websites",
     h1: p("SEO-просування сайту", "SEO Services"),
-    metaTitle: p("SEO-просування сайту в Google: ціна від $300/міс | Webrarium", "SEO Services: Search Engine Optimisation from $300/mo | Webrarium"),
+    metaTitle: p("SEO-просування сайту в Google: ціна від $300/міс | Webrarium", "SEO Services for Business from $300/mo | Webrarium"),
     metaDescription: p(
-      "Комплексне SEO-просування сайтів у Google: аудит, семантичне ядро, технічне SEO, нові сторінки й контент, розмітка schema.org і щомісячні звіти. Від $300 на місяць.",
+      "Комплексне SEO-просування сайтів у Google: аудит, семантика, технічне SEO, нові сторінки й контент, щомісячні звіти. Від $300 на місяць.",
       "Full SEO for websites in Google: audit, keyword research, technical SEO, new pages and content, schema.org markup and monthly reports. From $300 a month."
     ),
     subtitle: p(
@@ -188,8 +188,8 @@ export const PROMOTION_SUBS: Sub[] = [
     h1: p("CRM для інтернет-магазину", "CRM for Online Stores"),
     metaTitle: p("CRM для інтернет-магазину: вибір і впровадження | Webrarium", "CRM for Online Stores: Choice and Setup | Webrarium"),
     metaDescription: p(
-      "Підбираємо й впроваджуємо CRM для інтернет-магазину: KeyCRM, SalesDrive, HubSpot чи Google Sheets. Замовлення з Shopify і WooCommerce, Нова пошта, оплати й сповіщення в Telegram.",
-      "We choose and set up a CRM for your online store: KeyCRM, SalesDrive, HubSpot or Google Sheets. Orders from Shopify and WooCommerce, shipping, payments and Telegram alerts."
+      "Впроваджуємо CRM для інтернет-магазину: KeyCRM, SalesDrive чи HubSpot. Замовлення з Shopify і WooCommerce, Нова пошта, оплати й Telegram.",
+      "We set up a CRM for your online store: KeyCRM, SalesDrive or HubSpot. Orders from Shopify and WooCommerce, shipping, payments and Telegram alerts."
     ),
     subtitle: p(
       "Замовлення з сайту, Instagram і телефону потрапляють в одну систему, ТТН створюються автоматично, а менеджер бачить статус оплати й доставки без перемикання між вкладками.",
@@ -271,9 +271,9 @@ export const PROMOTION_SUBS: Sub[] = [
     slug: "internet-marketing",
     parent: "digital-advertising",
     h1: p("Комплексний інтернет-маркетинг", "Digital Marketing Services"),
-    metaTitle: p("Інтернет-маркетинг для бізнесу: реклама, SEO, аналітика | Webrarium", "Digital Marketing for Business: Ads, SEO, Analytics | Webrarium"),
+    metaTitle: p("Інтернет-маркетинг: реклама, SEO й аналітика | Webrarium", "Digital Marketing: Ads, SEO and Analytics | Webrarium"),
     metaDescription: p(
-      "Агентство інтернет-маркетингу Webrarium: контекстна й таргетована реклама, SEO-просування, аналітика GA4 і автоматизація заявок в одній команді. Звіти про ціну клієнта.",
+      "Агентство інтернет-маркетингу: контекстна й таргетована реклама, SEO, аналітика GA4 і автоматизація заявок однією командою.",
       "Webrarium digital marketing agency: Google and Meta ads, SEO, GA4 analytics and lead automation in one team. Reports on cost per customer."
     ),
     subtitle: p(

@@ -18,9 +18,9 @@ export const ADS_SUBS: Sub[] = [
     slug: "google-ads",
     parent: "digital-advertising",
     h1: p("Контекстна реклама Google Ads", "Google Ads Management"),
-    metaTitle: p("Контекстна реклама Google Ads: налаштування й ведення | Webrarium", "Google Ads Setup and Management | Webrarium"),
+    metaTitle: p("Контекстна реклама Google Ads: налаштування | Webrarium", "Google Ads Setup and Management | Webrarium"),
     metaDescription: p(
-      "Налаштування й ведення контекстної реклами Google Ads: пошук, Performance Max, Shopping, YouTube і ремаркетинг. Відстеження конверсій до запуску й звіти про ціну заявки.",
+      "Налаштування й ведення контекстної реклами Google Ads: пошук, Performance Max, Shopping і ремаркетинг. Звіти про ціну заявки.",
       "We set up and manage Google Ads: Search, Performance Max, Shopping, YouTube and remarketing. Conversion tracking before launch and clear cost-per-lead reports."
     ),
     subtitle: p(

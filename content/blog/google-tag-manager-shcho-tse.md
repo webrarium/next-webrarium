@@ -1,7 +1,7 @@
 ---
 title: "Google Tag Manager: що це, навіщо він сайту і як його налаштувати"
 metaTitle: "Google Tag Manager: що це і як налаштувати | Webrarium"
-description: "Що таке Google Tag Manager (GTM) простими словами, чим він відрізняється від GA4, як встановити GTM на сайт і налаштувати відстеження заявок, дзвінків і покупок."
+description: "Що таке Google Tag Manager простими словами, чим він відрізняється від GA4, як встановити GTM і налаштувати відстеження заявок і покупок."
 coverTitle: "Google Tag Manager простими словами"
 category: ads
 date: 2026-12-23

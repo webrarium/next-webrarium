@@ -18,7 +18,7 @@ export const AI_SUBS: Sub[] = [
     slug: "instagram-chatbot",
     parent: "ai-automation",
     h1: p("Чат-бот для Instagram", "Instagram Chatbot Development"),
-    metaTitle: p("Чат-бот для Instagram: Direct і коментарі | Webrarium", "Instagram Chatbot: Direct and Comment Auto-Replies | Webrarium"),
+    metaTitle: p("Чат-бот для Instagram: Direct і коментарі | Webrarium", "Instagram Chatbot: Direct and Comment Replies | Webrarium"),
     metaDescription: p(
       "Розробка чат-бота для Instagram: відповіді в Direct 24/7, автовідповіді на коментарі, збір заявок і передача в CRM. Офіційний API Meta, AI на Claude чи ChatGPT.",
       "Instagram chatbot development: 24/7 Direct replies, comment auto-replies, lead capture and CRM hand-off. Official Meta API, AI on Claude or ChatGPT."

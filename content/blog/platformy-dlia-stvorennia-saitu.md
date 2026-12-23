@@ -1,7 +1,7 @@
 ---
 title: "Платформи для створення сайту: WordPress, Webflow, Wix, Framer, Shopify чи код"
 metaTitle: "Платформи для створення сайту у 2026: що обрати | Webrarium"
-description: "Порівнюємо платформи для створення сайту: WordPress, Webflow, Wix, Framer, Shopify і Next.js. Що підходить для візитки, корпоративного сайту й магазину, чи можна безкоштовно і чи допоможе ШІ."
+description: "Порівнюємо WordPress, Webflow, Wix, Framer, Shopify і Next.js: що обрати для візитки, корпоративного сайту й магазину і чи можна безкоштовно."
 coverTitle: "Яку платформу обрати для сайту"
 category: websites
 date: 2026-12-23

@@ -1,7 +1,7 @@
 ---
 title: "CRM-система: що це простими словами і як обрати її для бізнесу"
 metaTitle: "CRM-система: що це простими словами і як обрати | Webrarium"
-description: "Що таке CRM-система, навіщо вона малому бізнесу й інтернет-магазину, які є українські CRM (KeyCRM, SalesDrive, Plektan, NetHunt) і як пройти впровадження без хаосу."
+description: "Що таке CRM-система, навіщо вона малому бізнесу й магазину, які є українські CRM (KeyCRM, SalesDrive, Plektan) і як її впровадити."
 coverTitle: "CRM-система простими словами"
 category: automation
 date: 2026-12-23

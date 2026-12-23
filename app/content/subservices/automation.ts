@@ -242,7 +242,7 @@ export const AUTOMATION_SUBS: Sub[] = [
     slug: "google-sheets-reports",
     parent: "business-automation",
     h1: p("Автоматичні звіти в Google Sheets", "Automated Reports in Google Sheets"),
-    metaTitle: p("Автоматичні звіти в Google Sheets | Webrarium", "Automated Google Sheets Reports: Sales, Ads, Leads | Webrarium"),
+    metaTitle: p("Автоматичні звіти в Google Sheets | Webrarium", "Automated Google Sheets Reports for Business | Webrarium"),
     metaDescription: p(
       "Налаштуємо автоматичні звіти в Google Sheets і Looker Studio: продажі з Shopify чи CRM, витрати на рекламу Google та Meta, ліди й щоденні зведення в Telegram.",
       "Automated reports in Google Sheets and Looker Studio: sales from Shopify or your CRM, Google and Meta ad spend, leads and daily summaries in Telegram."

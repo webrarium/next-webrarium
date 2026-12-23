@@ -1,8 +1,8 @@
 ---
 slug: "website-building-platforms"
 title: "Website building platforms: WordPress, Webflow, Wix, Framer, Shopify or code"
-metaTitle: "Website Building Platforms Compared: What to Choose | Webrarium"
-description: "We compare platforms for building a website: WordPress, Webflow, Wix, Framer, Shopify and Next.js. What suits a business card site, a corporate site and a store, whether you can do it for free and whether AI helps."
+metaTitle: "Website Building Platforms Compared | Webrarium"
+description: "We compare WordPress, Webflow, Wix, Framer, Shopify and Next.js: what suits a business card site, a corporate site and a store."
 coverTitle: "Which platform to build your site on"
 category: websites
 date: 2026-12-23
