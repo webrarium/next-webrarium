@@ -14,7 +14,7 @@ export const DESIGN_SUBS: Sub[] = [
     slug: "website-ux-ui-design",
     parent: "product-design",
     h1: p("UX/UI-дизайн сайту", "Website UX/UI Design"),
-    metaTitle: p("UX/UI-дизайн сайтів у Figma: прототип, макети, адаптиви | Webrarium", "Website UX/UI Design in Figma: Prototypes, Layouts, Responsive | Webrarium"),
+    metaTitle: p("UX/UI-дизайн сайтів у Figma | Webrarium", "Website UX/UI Design in Figma | Webrarium"),
     metaDescription: p(
       "Проєктуємо UX/UI-дизайн сайтів і інтернет-магазинів у Figma: дослідження, структура, прототип, макети для всіх екранів, UI-кіт і передача в розробку.",
       "UX/UI design for websites and online stores in Figma: research, structure, prototype, layouts for every screen, a UI kit and developer handoff."
@@ -76,7 +76,7 @@ export const DESIGN_SUBS: Sub[] = [
     h1: p("Дизайн мобільного застосунку", "Mobile App Design"),
     metaTitle: p("UX/UI-дизайн мобільних застосунків iOS і Android | Webrarium", "Mobile App UX/UI Design for iOS and Android | Webrarium"),
     metaDescription: p(
-      "Проєктуємо дизайн мобільних застосунків для iOS і Android у Figma: дослідження, user flow, прототипи, UI з урахуванням Human Interface Guidelines і Material Design.",
+      "Дизайн мобільних застосунків для iOS і Android у Figma: дослідження, user flow, прототипи й UI за Human Interface Guidelines і Material Design.",
       "Mobile app design for iOS and Android in Figma: research, user flows, prototypes and UI following Human Interface Guidelines and Material Design."
     ),
     subtitle: p(
@@ -192,7 +192,7 @@ export const DESIGN_SUBS: Sub[] = [
     slug: "ux-audit",
     parent: "product-design",
     h1: p("UX-аудит і прототипування", "UX Audit and Prototyping"),
-    metaTitle: p("UX-аудит сайту чи застосунку: чому немає конверсій | Webrarium", "UX Audit for Websites and Apps: Why Conversions Lag | Webrarium"),
+    metaTitle: p("UX-аудит сайту чи застосунку: чому немає конверсій | Webrarium", "UX Audit for Websites and Apps | Webrarium"),
     metaDescription: p(
       "Проводимо UX-аудит сайтів, магазинів і застосунків: аналіз GA4 і Hotjar, евристики, юзабіліті-тести, список проблем з пріоритетами й прототип рішень у Figma.",
       "UX audits for websites, stores and apps: GA4 and Hotjar analysis, heuristics, usability tests, a prioritised issue list and Figma prototypes of solutions."
@@ -252,7 +252,7 @@ export const DESIGN_SUBS: Sub[] = [
     slug: "3d-motion-animation",
     parent: "product-design",
     h1: p("3D і motion-анімація продукту", "3D and Motion Product Animation"),
-    metaTitle: p("3D-анімація й motion-дизайн для продуктів і брендів | Webrarium", "3D Product Animation and Motion Design | Webrarium"),
+    metaTitle: p("3D-анімація й motion-дизайн для брендів | Webrarium", "3D Product Animation and Motion Design | Webrarium"),
     metaDescription: p(
       "Створюємо 3D-анімацію й motion-дизайн для продуктів, ювелірних брендів і e-commerce: відео для сайту, реклами й соцмереж, інтерактивний 3D на сайті.",
       "3D animation and motion design for products, jewellery brands and e-commerce: videos for your site, ads and social media, plus interactive 3D on the web."

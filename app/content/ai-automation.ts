@@ -45,8 +45,8 @@ const C = {
     en: "Chatbot Development & AI Automation for Business | Webrarium",
   },
   metaDescription: {
-    uk: "Розробка чат-ботів для бізнесу в Telegram, Instagram і на сайті та AI-автоматизація процесів: AI-агенти відповідають клієнтам 24/7, приймають заявки й працюють з вашою CRM. Ціни, терміни, кейси.",
-    en: "Chatbot development for Telegram, Instagram and websites plus AI automation: AI agents answer customers 24/7, take requests and work with your CRM. Prices, timelines, cases.",
+    uk: "Чат-боти для Telegram, Instagram і сайту та AI-автоматизація: AI-агенти відповідають клієнтам 24/7, приймають заявки й працюють з CRM. Ціни, кейси.",
+    en: "Chatbots for Telegram, Instagram and websites plus AI automation: AI agents answer customers 24/7, take requests and work with your CRM. Prices and cases.",
   },
   card: {
     uk: "AI-агенти й чат-боти на Claude та ChatGPT для Telegram, Instagram і Viber: відповідають клієнтам, розбирають заявки й документи, працюють з вашою CRM і магазином.",

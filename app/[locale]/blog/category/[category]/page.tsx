@@ -20,10 +20,10 @@ export function generateMetadata({ params }: { params: { locale: string; categor
   const title = `${c.name} — ${t.categorySuffix}`;
   return {
     title,
-    description: c.description,
+    description: c.metaDescription,
     alternates: blogAlternates(`/blog/category/${c.slug}`, locale),
-    openGraph: { title, description: c.description, type: "website", locale: t.ogLocale, siteName: "Webrarium", images: t.ogImage },
-    twitter: { card: "summary_large_image", title, description: c.description, images: t.ogImage },
+    openGraph: { title, description: c.metaDescription, type: "website", locale: t.ogLocale, siteName: "Webrarium", images: t.ogImage },
+    twitter: { card: "summary_large_image", title, description: c.metaDescription, images: t.ogImage },
   };
 }
 

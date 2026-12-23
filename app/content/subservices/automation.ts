@@ -17,10 +17,10 @@ const platform = (name: string, slug: string, logo: string, ukWhy: string, enWhy
   slug,
   parent: "business-automation",
   h1: p(`Автоматизація бізнесу в ${name}`, `${name} Automation for Business`),
-  metaTitle: p(`Автоматизація в ${name}: налаштування сценаріїв під ключ | Webrarium`, `${name} Automation Services: Scenarios Built for You | Webrarium`),
+  metaTitle: p(`Автоматизація в ${name} під ключ | Webrarium`, `${name} Automation Services for Business | Webrarium`),
   metaDescription: p(
-    `Налаштуємо автоматизацію в ${name}: зв'язок CRM, магазину, таблиць, пошти й месенджерів, обробка помилок і моніторинг. ${ukWhy}`,
-    `We build ${name} automations: connecting your CRM, store, sheets, email and messengers, with error handling and monitoring. ${enWhy}`
+    `Налаштуємо автоматизацію в ${name} під ключ: зв'язок CRM, магазину, таблиць, пошти й месенджерів, з обробкою помилок, моніторингом і підтримкою.`,
+    `We build ${name} automations for business: connecting your CRM, store, sheets, email and messengers, with error handling, monitoring and support.`
   ),
   subtitle: p(
     `Будуємо сценарії в ${name}, які прибирають ручну роботу: заявки йдуть у CRM, оплати в облік, замовлення в доставку, звіти в Telegram. З обробкою помилок і сповіщеннями.`,
@@ -98,7 +98,7 @@ export const AUTOMATION_SUBS: Sub[] = [
     slug: "crm-integration",
     parent: "business-automation",
     h1: p("Інтеграція CRM", "CRM Integration"),
-    metaTitle: p("Інтеграція CRM з сайтом, магазином і месенджерами | Webrarium", "CRM Integration with Your Website, Store and Messengers | Webrarium"),
+    metaTitle: p("Інтеграція CRM з сайтом, магазином і месенджерами | Webrarium", "CRM Integration: Website, Store, Messengers | Webrarium"),
     metaDescription: p(
       "Інтеграція CRM з сайтом, формами, рекламою, Instagram, Telegram, телефонією й обліком. HubSpot, KeyCRM, Pipedrive, Salesforce, міграція з Bitrix24.",
       "CRM integration with your website, forms, ads, Instagram, Telegram, telephony and accounting. HubSpot, KeyCRM, Pipedrive, Salesforce, migration from Bitrix24."
@@ -166,10 +166,10 @@ export const AUTOMATION_SUBS: Sub[] = [
     slug: "shopify-nova-poshta-automation",
     parent: "business-automation",
     h1: p("Автоматизація Shopify і Нової пошти", "Shopify Shipping and Payment Automation"),
-    metaTitle: p("Shopify і Нова пошта: автоматичне створення ТТН | Webrarium", "Shopify Shipping Automation: Auto-Created Shipments | Webrarium"),
+    metaTitle: p("Shopify і Нова пошта: автоматичне створення ТТН | Webrarium", "Shopify Shipping Automation for Ukraine | Webrarium"),
     metaDescription: p(
       "Автоматизація Shopify для України: ТТН Нової пошти створюється автоматично, трекінг повертається клієнту, оплата Monobank змінює статус, Checkbox видає чек.",
-      "Shopify automation for Ukrainian stores: Nova Poshta shipments created automatically, tracking sent to the customer, payments update statuses, fiscal receipts issued."
+      "Shopify automation for Ukrainian stores: Nova Poshta shipments created automatically, tracking sent to customers, payments update statuses, receipts issued."
     ),
     subtitle: p(
       "Замовлення в Shopify саме створює ТТН Нової пошти, номер відправлення потрапляє в замовлення й клієнту, а оплата через Monobank і чек Checkbox проходять без менеджера.",
@@ -233,7 +233,7 @@ export const AUTOMATION_SUBS: Sub[] = [
     slug: "google-sheets-reports",
     parent: "business-automation",
     h1: p("Автоматичні звіти в Google Sheets", "Automated Reports in Google Sheets"),
-    metaTitle: p("Автоматичні звіти в Google Sheets: продажі, реклама, ліди | Webrarium", "Automated Google Sheets Reports: Sales, Ads, Leads | Webrarium"),
+    metaTitle: p("Автоматичні звіти в Google Sheets | Webrarium", "Automated Google Sheets Reports: Sales, Ads, Leads | Webrarium"),
     metaDescription: p(
       "Налаштуємо автоматичні звіти в Google Sheets і Looker Studio: продажі з Shopify чи CRM, витрати на рекламу Google та Meta, ліди й щоденні зведення в Telegram.",
       "Automated reports in Google Sheets and Looker Studio: sales from Shopify or your CRM, Google and Meta ad spend, leads and daily summaries in Telegram."

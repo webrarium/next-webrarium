@@ -1,7 +1,7 @@
 ---
 title: "Міграція на Shopify без втрати SEO: покроковий чекліст"
 metaTitle: "Міграція на Shopify без втрати SEO: чекліст | Webrarium"
-description: "Як перенести інтернет-магазин з WooCommerce, OpenCart чи Хорошоп на Shopify й не втратити позиції: карта URL, 301-редиректи, метадані, перенесення даних і моніторинг після запуску."
+description: "Як перенести магазин з WooCommerce, OpenCart чи Хорошопу на Shopify без втрати позицій: карта URL, 301-редиректи, метадані, дані й перевірки після запуску."
 coverTitle: "Міграція на Shopify без втрати SEO"
 category: ecommerce
 date: 2026-11-28

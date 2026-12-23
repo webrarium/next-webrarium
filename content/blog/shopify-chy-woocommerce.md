@@ -1,7 +1,7 @@
 ---
 title: "Shopify чи WooCommerce: що обрати для українського інтернет-магазину"
 metaTitle: "Shopify чи WooCommerce для українського магазину | Webrarium"
-description: "Порівнюємо Shopify і WooCommerce для магазину в Україні: оплати, Нова пошта, вартість володіння, швидкість, SEO і підтримка. Коли кожна платформа виграє — з досвіду міграцій."
+description: "Shopify чи WooCommerce для магазину в Україні: оплати, Нова пошта, вартість володіння, швидкість, SEO і підтримка. Коли кожна платформа виграє, з досвіду."
 coverTitle: "Shopify чи WooCommerce для українського магазину"
 category: ecommerce
 date: 2026-11-28

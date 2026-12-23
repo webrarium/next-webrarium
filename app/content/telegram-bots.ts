@@ -30,8 +30,8 @@ const C = {
     en: "Telegram Bot Development for Business | Webrarium",
   },
   metaDescription: {
-    uk: "Розробка телеграм-ботів під ключ: заявки, оплата, запис, статус Нової пошти, AI-консультант. Інтеграція з CRM, Shopify і Google Sheets. Бот і код залишаються у вас.",
-    en: "Turnkey Telegram bot development: requests, payments, bookings, order tracking and an AI assistant, integrated with your CRM, Shopify and Google Sheets. You own the bot and the code.",
+    uk: "Розробка телеграм-ботів під ключ: заявки, оплата, запис, статус Нової пошти, AI-консультант. Інтеграція з CRM, Shopify і Google Sheets. Код ваш.",
+    en: "Telegram bot development for business: requests, payments, bookings, order tracking and an AI assistant, connected to your CRM, Shopify and Google Sheets.",
   },
   card: {
     uk: "Боти для заявок, оплат, запису й підтримки з інтеграцією CRM та AI.",

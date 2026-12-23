@@ -11,16 +11,8 @@ export async function generateMetadata({ params: { locale } }: any) {
   const seoData = await rawSeoData.json();
 
   const Metadata: Metadata = {
-    title:
-      seoData.story.content.title ||
-      (locale === "en"
-        ? "Webrarium | We create digital solutions"
-        : "Webrarium | Створюємо цифрові рішення"),
-    description:
-      seoData.story.content.description ||
-      (locale === "en"
-        ? "Website development, chatbot development, marketing automation, product design, digital advertising."
-        : "Створення сайтів, розробка чат-ботів, автоматизація маркетингу, продуктовий дизайн, цифрова реклама"),
+    title: locale === "en" ? "Privacy Policy | Webrarium" : "Політика конфіденційності | Webrarium",
+    description: locale === "en" ? "How Webrarium collects, uses and protects the personal data you leave on our website: request forms, analytics, cookies and your rights over your data." : "Як Webrarium збирає, використовує та захищає персональні дані, які ви залишаєте на сайті: форми заявок, аналітика, cookies і ваші права щодо даних.",
     openGraph: {
       ...ogLocale(locale),
       images:

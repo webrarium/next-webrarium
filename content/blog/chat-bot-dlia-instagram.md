@@ -1,7 +1,7 @@
 ---
 title: "Чат-бот для Instagram: як автоматизувати Direct і не отримати бан"
-metaTitle: "Чат-бот для Instagram: автоматизація Direct без бану | Webrarium"
-description: "Що реально можна автоматизувати в Instagram Direct, як працює правило 24 годин, коментар → повідомлення і AI-відповіді, і чому неофіційні боти — ризик для акаунта."
+metaTitle: "Чат-бот для Instagram: Direct без бану | Webrarium"
+description: "Що реально автоматизувати в Instagram Direct: правило 24 годин, коментар → повідомлення, AI-відповіді, і чому неофіційні боти ризикують акаунтом."
 coverTitle: "Чат-бот для Instagram: автоматизація Direct"
 category: ai
 date: 2026-11-28

@@ -1,7 +1,7 @@
 ---
 title: "n8n: що це, скільки коштує і як почати — гайд українською"
-metaTitle: "n8n українською: що це, ціна, встановлення і перший сценарій | Webrarium"
-description: "Практичний гайд по n8n: як він працює, чим Community Edition відрізняється від n8n Cloud, як встановити через Docker, зібрати перший сценарій, підключити Нову пошту через HTTP Request і зробити AI-агента."
+metaTitle: "n8n: що це, ціна, встановлення і перший сценарій | Webrarium"
+description: "Практичний гайд по n8n: Community Edition чи Cloud, встановлення через Docker, перший сценарій, Нова пошта через HTTP Request і власний AI-агент."
 coverTitle: "n8n: що це і як почати"
 category: automation
 date: 2026-12-07

@@ -6,6 +6,7 @@ export const UK = {
   subtitle:
     "Власна система онлайн-запису на сайті клініки: розклад лікарів, кабінет реєстратури, застосунок для лікарів, база з 2 160 пацієнтів і сповіщення в Telegram.",
   ogTitle: "Кейс: Онлайн-запис і CRM для медичного центру Нік Медікал",
+  metaDescription: "Кейс: власна система онлайн-запису для клініки Нік Медікал. Розклад лікарів, кабінет реєстратури, застосунок для лікарів, 2 160 пацієнтів і Telegram.",
   ogAlt: "Онлайн-запис і CRM для медичного центру Нік Медікал: календар записів",
   keywords: "онлайн-запис до лікаря, CRM для клініки, кабінет реєстратури, застосунок для лікарів, нагадування пацієнтам, Telegram, Viber, WordPress",
   crumbs: { home: "Головна", projects: "Проєкти", projectsLower: "проєкти", current: "нік медікал", section: "Кейси" },
@@ -87,6 +88,7 @@ export const EN: CaseText = {
   subtitle:
     "A custom online booking system on the clinic's own website: doctors' schedules, a reception dashboard, a doctors' app, a database of 2,160 patients and Telegram notifications.",
   ogTitle: "Case study: Online Booking and CRM for the Nic Medical Clinic",
+  metaDescription: "Case study: a custom online booking system for the Nic Medical clinic: doctors' schedules, a reception dashboard, a doctors' app and Telegram alerts.",
   ogAlt: "Online booking and CRM for the Nic Medical clinic: appointment calendar",
   keywords: "online doctor booking, clinic CRM, reception dashboard, doctors' app, patient reminders, Telegram, Viber, WordPress",
   crumbs: { home: "Home", projects: "Projects", projectsLower: "projects", current: "nic medical", section: "Case studies" },

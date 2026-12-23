@@ -80,9 +80,9 @@ export const WEBSITE_SUBS: Sub[] = [
     slug: "landing-page",
     parent: "company-websites",
     h1: p("Розробка лендінгу", "Landing Page Development"),
-    metaTitle: p("Створення лендінгу під ключ: продаючий landing page | Webrarium", "Landing Page Development That Converts | Webrarium"),
+    metaTitle: p("Створення лендінгу під ключ | Webrarium", "Landing Page Development That Converts | Webrarium"),
     metaDescription: p(
-      "Розробка лендінгу під рекламу й продажі: структура під одну дію, тексти, дизайн, швидке завантаження, форми з передачею в CRM і налаштоване відстеження конверсій.",
+      "Розробка лендінгу під рекламу й продажі: структура під одну дію, тексти, дизайн, швидке завантаження, форми з передачею в CRM і відстеження конверсій.",
       "Landing pages built for ads and sales: one-action structure, copy, design, fast loading, forms connected to your CRM and conversion tracking set up."
     ),
     subtitle: p(
@@ -153,8 +153,8 @@ export const WEBSITE_SUBS: Sub[] = [
     h1: p("Розробка сайту на Webflow", "Webflow Website Development"),
     metaTitle: p("Розробка сайтів на Webflow: дизайн, CMS, SEO | Webrarium", "Webflow Development: Design, CMS, SEO | Webrarium"),
     metaDescription: p(
-      "Створюємо сайти на Webflow: дизайн у Figma, адаптивна верстка, CMS-колекції, анімації, багатомовність через Localization, SEO та інтеграції. Міграція з Tilda й WordPress.",
-      "Webflow websites: Figma design, responsive build, CMS collections, interactions, Localization for multiple languages, SEO and integrations. Migration from Tilda and WordPress."
+      "Сайти на Webflow: дизайн у Figma, адаптивна верстка, CMS-колекції, анімації, багатомовність, SEO та інтеграції. Переносимо з Tilda й WordPress.",
+      "Webflow websites: Figma design, responsive build, CMS collections, interactions, multiple languages, SEO and integrations. Migration from Tilda and WordPress."
     ),
     subtitle: p(
       "Webflow поєднує свободу дизайну, швидкий хостинг і зручну CMS. Робимо сайти, які маркетинг оновлює сам, без розробника й без шаблонного вигляду.",
@@ -218,9 +218,9 @@ export const WEBSITE_SUBS: Sub[] = [
     slug: "nextjs-website",
     parent: "company-websites",
     h1: p("Розробка сайту на Next.js", "Next.js Website Development"),
-    metaTitle: p("Розробка сайтів на Next.js і React: швидкість і SEO | Webrarium", "Next.js and React Website Development: Speed and SEO | Webrarium"),
+    metaTitle: p("Розробка сайтів на Next.js і React | Webrarium", "Next.js and React Website Development | Webrarium"),
     metaDescription: p(
-      "Розробляємо сайти й вебзастосунки на Next.js: серверний рендеринг для SEO, headless CMS (Storyblok, Sanity), швидкість, дашборди й інтеграції. Хостинг на Vercel.",
+      "Сайти й вебзастосунки на Next.js: серверний рендеринг для SEO, headless CMS (Storyblok, Sanity), швидкість, дашборди й інтеграції. Хостинг на Vercel.",
       "Next.js websites and web apps: server rendering for SEO, headless CMS (Storyblok, Sanity), speed, dashboards and integrations. Hosted on Vercel."
     ),
     subtitle: p(
@@ -290,8 +290,8 @@ export const WEBSITE_SUBS: Sub[] = [
     h1: p("Редизайн і міграція сайту", "Website Redesign and Migration"),
     metaTitle: p("Редизайн і перенесення сайту без втрати SEO | Webrarium", "Website Redesign and Migration Without Losing SEO | Webrarium"),
     metaDescription: p(
-      "Редизайн сайту й міграція на Webflow, Next.js, WordPress чи Shopify без втрати позицій: аудит, карта редиректів 301, перенесення контенту, перевірка в Search Console.",
-      "Website redesign and migration to Webflow, Next.js, WordPress or Shopify without losing rankings: audit, 301 redirect map, content transfer and Search Console checks."
+      "Редизайн сайту й перенесення на Webflow, Next.js, WordPress чи Shopify без втрати позицій: аудит, редиректи 301, контент, перевірка в Search Console.",
+      "Website redesign and migration to Webflow, Next.js, WordPress or Shopify without losing rankings: audit, 301 redirects, content and Search Console checks."
     ),
     subtitle: p(
       "Оновлюємо застарілий сайт або переносимо його на нову платформу так, щоб зберегти пошуковий трафік, посилання й заявки. Спершу аудит, потім план редиректів і лише тоді запуск.",
@@ -354,7 +354,7 @@ export const WEBSITE_SUBS: Sub[] = [
     h1: p("Технічне SEO і швидкість сайту", "Technical SEO and Site Speed"),
     metaTitle: p("Технічне SEO й оптимізація швидкості сайту | Webrarium", "Technical SEO and Site Speed Optimisation | Webrarium"),
     metaDescription: p(
-      "Технічний SEO-аудит і виправлення: індексація, Core Web Vitals, структуровані дані, hreflang, canonical, sitemap, редиректи. Webflow, WordPress, Shopify, Next.js.",
+      "Технічний SEO-аудит і виправлення: індексація, Core Web Vitals, структуровані дані, hreflang, canonical, sitemap і редиректи. Webflow, WordPress, Next.js.",
       "Technical SEO audit and fixes: indexing, Core Web Vitals, structured data, hreflang, canonical, sitemaps, redirects. Webflow, WordPress, Shopify, Next.js."
     ),
     subtitle: p(
@@ -421,8 +421,8 @@ export const WEBSITE_SUBS: Sub[] = [
     h1: p("Розробка сайтів у Львові", "Website Development in Lviv"),
     metaTitle: p("Розробка сайтів у Львові під ключ — веб-студія Webrarium", "Website Development in Lviv — Webrarium Web Studio"),
     metaDescription: p(
-      "Веб-студія у Львові: розробка сайтів, лендінгів та інтернет-магазинів під ключ, SEO, аналітика й автоматизація заявок. Офіс на вул. Угорській, 14. Ціни, терміни, кейси.",
-      "A web studio in Lviv: websites, landing pages and online stores built end to end, with SEO, analytics and lead automation. Office at 14 Uhorska St. Prices, timelines, cases."
+      "Веб-студія у Львові: розробка сайтів, лендінгів та інтернет-магазинів під ключ, SEO, аналітика й автоматизація заявок. Ціни, терміни, кейси.",
+      "A web studio in Lviv: websites, landing pages and online stores built end to end, with SEO, analytics and lead automation. Prices, timelines and cases."
     ),
     subtitle: p(
       "Webrarium — веб-студія зі Львова. Робимо сайти компаній, лендінги й інтернет-магазини, які приводять заявки, а потім автоматизуємо те, що відбувається після заявки: CRM, Telegram, Нова пошта, звіти.",
