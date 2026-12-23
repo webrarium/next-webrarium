@@ -1,6 +1,7 @@
 /** Data shape of a narrow service page (e.g. "Chatbot for Instagram"). Rendered by the regular service components. */
 export type P = { uk: string; en: string };
 export type Card = { t: P; d: P };
+export type LinkCard = Card & { href?: string };
 export type StackGroup = { t: P; d: P; logos: string[] };
 export type Sub = {
   slug: string;
@@ -19,6 +20,9 @@ export type Sub = {
   forWho?: Card[];
   stepsTitle?: P;
   steps?: Card[];
+  /** extra modern add-ons block (booking, CRM, bots…), cards may link to a service page */
+  extrasTitle?: P;
+  extras?: LinkCard[];
   results: Card[];
   stackTitle?: P;
   stack: StackGroup[];
@@ -33,6 +37,7 @@ export type Sub = {
 };
 
 export const p = (uk: string, en: string): P => ({ uk, en });
+export const lc = (ukT: string, ukD: string, enT: string, enD: string, href?: string): LinkCard => ({ t: { uk: ukT, en: enT }, d: { uk: ukD, en: enD }, href });
 export const c = (ukT: string, ukD: string, enT: string, enD: string): Card => ({ t: { uk: ukT, en: enT }, d: { uk: ukD, en: enD } });
 export const s = (ukT: string, enT: string, ukD: string, enD: string, logos: string[]): StackGroup => ({ t: { uk: ukT, en: enT }, d: { uk: ukD, en: enD }, logos });
 export const q = (ukQ: string, ukA: string, enQ: string, enA: string) => ({ q: { uk: ukQ, en: enQ }, a: { uk: ukA, en: enA } });

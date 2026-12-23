@@ -46,11 +46,7 @@ export default async function Footer({ locale }: { locale: string }) {
             </li>
             {[
               ["website-development-kyiv", "websites in Kyiv", "сайти у Києві"],
-              ["website-for-clinic", "for clinics", "для клінік"],
-              ["website-for-lawyer", "for lawyers", "для юристів"],
-              ["website-for-psychologist", "for psychologists", "для психологів"],
-              ["website-for-school", "for schools", "для шкіл і курсів"],
-              ["website-for-restaurant", "for restaurants", "для ресторанів"],
+              ["industry-websites", "websites by industry", "сайти для галузей"],
               ["website-audit", "website audit", "аудит сайту"],
             ].map(([slug, en, uk]) => (
               <li key={slug}>

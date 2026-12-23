@@ -52,7 +52,13 @@ export default function ServicePage({ blok }: { blok: any }) {
             ) : null}
             <h1>{blok.title}</h1>
             <div className={style.subtitle}>{blok.subtitle}</div>
-            {price ? <div className={style.price}>{en ? price.en : price.uk}</div> : null}
+            {price ? (
+              <ul className={style.prices} aria-label={en ? "Prices" : "Ціни"}>
+                {(en ? price.en : price.uk).split(" · ").map((x) => (
+                  <li key={x} className={style.price}>{x}</li>
+                ))}
+              </ul>
+            ) : null}
             <div className={style.hero_ctas}>
               <a href="#contact" className={style.cta_primary}>
                 {en ? "Discuss your project" : "Обговорити проєкт"}

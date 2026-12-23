@@ -4,7 +4,7 @@
  * Queries: DataForSEO, UA, Dec 2026 ("розробка сайтів київ" 170, "веб студія київ" 40,
  * "аудит сайту" 140, "сайт для юриста/психолога/школи/кафе/адвоката" ~10 each).
  */
-import { c, p, q, s, type Card, type Sub } from "./types";
+import { c, lc, p, q, s, type Card, type LinkCard, type Sub } from "./types";
 
 const PLATFORMS = s("Платформи", "Platforms", "Webflow для маркетингових сайтів, WordPress для контентних, Next.js для швидких і нестандартних, Framer для простих сайтів.",
   "Webflow for marketing sites, WordPress for content-heavy ones, Next.js for fast custom builds, Framer for simple sites.",
@@ -44,6 +44,7 @@ type Vertical = {
   intro: [string, string][];
   uses: Card[];
   faq: ReturnType<typeof q>[];
+  extras: LinkCard[];
   projects?: string[];
   articles?: string[];
 };
@@ -59,6 +60,8 @@ const vertical = (v: Vertical): Sub => ({
   intro: { headline: p(...v.headline), text: v.intro.map((t) => p(...t)) },
   usesTitle: p(`Що потрібно сайту ${v.who.uk}`, `What a site for ${v.who.en} needs`),
   uses: v.uses,
+  extrasTitle: p("Що додаємо до сайту: запис, CRM, боти й аналітика", "What we add: booking, CRM, bots and analytics"),
+  extras: v.extras,
   results: RESULTS,
   stack: [PLATFORMS, DESIGN, ANALYTICS, BOOKING],
   faq: [COST, ...v.faq, EDIT, MAPS],
@@ -223,6 +226,20 @@ export const NICHE_SUBS: Sub[] = [
       c("Статті", "Розділ корисних матеріалів від лікарів, що приводить пошуковий трафік.",
         "Articles", "Helpful articles from doctors that bring search traffic."),
     ],
+    extras: [
+      lc("Онлайн-запис у розклад", "Пацієнт обирає лікаря й вільний час, а запис потрапляє в розклад реєстратури без дзвінка.",
+        "Booking into the schedule", "Patients pick a doctor and a free slot, and the booking lands in the reception schedule without a call.", "/services/crm-integration"),
+      lc("Кабінет реєстратури й база пацієнтів", "Календар лікарів, картки пацієнтів з історією візитів і джерелом, ролі й доступи для персоналу.",
+        "Reception dashboard and patient base", "Doctors' calendars, patient records with visit history and source, roles and access for staff.", "/services/crm-integration"),
+      lc("AI-асистент і Telegram-бот", "Відповідає на питання про послуги й ціни вночі та записує на прийом у Telegram чи на сайті.",
+        "AI assistant and Telegram bot", "Answers questions about services and prices at night and books appointments in Telegram or on the site.", "/services/website-chatbot"),
+      lc("Нагадування й сповіщення", "Пацієнт отримує нагадування про візит, адміністратор миттєво бачить новий запис у Telegram.",
+        "Reminders and alerts", "Patients get visit reminders, and the admin sees each new booking in Telegram instantly.", "/services/telegram-bots"),
+      lc("Аналітика й звіти", "Скільки записів дає сайт, реклама й Google Карти, яке завантаження лікарів, щоденний звіт у таблиці.",
+        "Analytics and reports", "How many bookings come from the site, ads and Google Maps, doctor workload, a daily report in a sheet.", "/services/google-sheets-reports"),
+      lc("Відгуки після візиту", "Автоматичне прохання залишити відгук у Google, щоб рейтинг клініки ріс сам.",
+        "Reviews after visits", "An automatic request to leave a Google review so the clinic's rating grows on its own.", "/services/make-automation"),
+    ],
     faq: [
       q("Чи можна інтегрувати запис із нашою медичною системою?", "Залежить від системи: якщо в неї є API чи віджет, підключаємо запис до неї. Якщо ні, робимо власний модуль запису з кабінетом для реєстратури, як для Нік Медікал.",
         "Can booking connect to our medical system?", "It depends on the system: if it has an API or widget, we connect booking to it. If not, we build our own booking module with a reception dashboard, as we did for Nic Medical."),
@@ -260,6 +277,20 @@ export const NICHE_SUBS: Sub[] = [
       c("Конфіденційність", "Захищені форми й політика обробки персональних даних.",
         "Confidentiality", "Secure forms and a personal data policy."),
     ],
+    extras: [
+      lc("Запис на консультацію з оплатою", "Клієнт обирає час і формат, оплачує консультацію онлайн, а зустріч з'являється у вашому календарі.",
+        "Paid consultation booking", "Clients pick a time and format, pay online, and the meeting appears in your calendar.", "/services/crm-integration"),
+      lc("CRM для клієнтів і справ", "Заявки, клієнти, етапи справ і нагадування про строки в одній системі замість нотаток і месенджерів.",
+        "CRM for clients and cases", "Requests, clients, case stages and deadline reminders in one system instead of notes and messengers.", "/services/crm-integration"),
+      lc("Чат-бот для первинного запиту", "Збирає суть ситуації й контакти, визначає практику й передає готовий запит юристу.",
+        "Intake chatbot", "Collects the situation and contacts, picks the practice area and passes a ready request to a lawyer.", "/services/website-chatbot"),
+      lc("AI для документів", "Витяг даних із договорів і документів, чернетки типових листів і заяв за шаблонами.",
+        "AI for documents", "Data extraction from contracts and documents, drafts of standard letters and claims from templates.", "/services/ai-document-processing"),
+      lc("Автоматичні листи клієнтам", "Підтвердження запису, нагадування й статуси справи без ручного листування.",
+        "Automatic client emails", "Booking confirmations, reminders and case status updates without manual emails.", "/services/make-automation"),
+      lc("Аналітика звернень", "Які практики й канали приводять клієнтів і скільки коштує одна заявка.",
+        "Request analytics", "Which practice areas and channels bring clients and what one request costs.", "/services/ga4-conversion-tracking"),
+    ],
     faq: [
       q("Чи можна писати на сайті про виграні справи?", "Так, але знеособлено й без даних, що порушують адвокатську таємницю. Допоможемо сформулювати кейси так, щоб вони працювали на довіру й залишалися коректними.",
         "Can the site mention won cases?", "Yes, anonymised and without details that breach privilege. We help phrase cases so they build trust and stay appropriate."),
@@ -296,6 +327,20 @@ export const NICHE_SUBS: Sub[] = [
       c("Конфіденційність", "Захищені форми й зрозуміла політика щодо персональних даних.",
         "Confidentiality", "Secure forms and a clear personal data policy."),
     ],
+    extras: [
+      lc("Запис і оплата сесії", "Клієнт обирає вільний час і оплачує сесію онлайн в один крок, а сесія з'являється у вашому календарі.",
+        "Session booking and payment", "Clients pick a free slot and pay online in one step, and the session appears in your calendar.", "/services/crm-integration"),
+      lc("Нагадування й перенесення", "Автоматичні нагадування перед сесією й зручне перенесення без переписки.",
+        "Reminders and rescheduling", "Automatic reminders before a session and easy rescheduling without messaging back and forth.", "/services/telegram-bots"),
+      lc("Telegram-бот для клієнтів", "Запис, перенесення, посилання на онлайн-сесію й корисні матеріали в одному чаті.",
+        "Telegram bot for clients", "Booking, rescheduling, the online session link and helpful materials in one chat.", "/services/telegram-bots"),
+      lc("Облік клієнтів і сесій", "Розклад, історія сесій і оплати в одній таблиці чи CRM, без ручного підрахунку.",
+        "Client and session records", "Schedule, session history and payments in one sheet or CRM, no manual tallying.", "/services/google-sheets-reports"),
+      lc("Розсилки й матеріали", "Автоматичні листи з вправами, анонсами груп і вебінарів.",
+        "Newsletters and materials", "Automatic emails with exercises and announcements of groups and webinars.", "/services/make-automation"),
+      lc("Аналітика", "Звідки приходять клієнти й скільки записів дає кожен канал.",
+        "Analytics", "Where clients come from and how many bookings each channel brings.", "/services/ga4-conversion-tracking"),
+    ],
     faq: [
       q("Чи можна приймати оплату сесії на сайті?", "Так, підключаємо онлайн-оплату через Monobank чи LiqPay разом із записом, щоб клієнт бронював і оплачував сесію в один крок.",
         "Can clients pay for a session on the site?", "Yes, we connect online payment alongside booking so clients book and pay in one step."),
@@ -331,6 +376,20 @@ export const NICHE_SUBS: Sub[] = [
         "Alumni reviews", "Student stories and learning outcomes."),
       c("Реклама й аналітика", "Відстеження реєстрацій для Google Ads і Meta.",
         "Ads and analytics", "Registration tracking for Google Ads and Meta."),
+    ],
+    extras: [
+      lc("Реєстрація й оплата", "Реєстрація на потік, онлайн-оплата частинами чи повністю й автоматичний лист-підтвердження.",
+        "Registration and payment", "Cohort registration, online payment in full or in parts and an automatic confirmation email.", "/services/crm-integration"),
+      lc("CRM студентів", "Заявки, оплати, потоки й статуси студентів в одній системі з нагадуваннями менеджерам.",
+        "Student CRM", "Requests, payments, cohorts and student statuses in one system with reminders for managers.", "/services/crm-integration"),
+      lc("AI-консультант", "Відповідає на питання про програму, ціни й розклад і передає теплих кандидатів менеджеру.",
+        "AI adviser", "Answers questions about the programme, prices and schedule and passes warm leads to a manager.", "/services/ai-sales-agents"),
+      lc("Доступ до навчання автоматично", "Після оплати студент сам отримує доступ до матеріалів, чату потоку й розкладу.",
+        "Automatic course access", "After payment students get access to materials, the cohort chat and schedule on their own.", "/services/make-automation"),
+      lc("Розсилки й прогрів", "Листи й Telegram-повідомлення перед стартом потоку, вебінарами й дедлайнами оплати.",
+        "Email and Telegram sequences", "Emails and Telegram messages before cohort start, webinars and payment deadlines.", "/services/telegram-bots"),
+      lc("Аналітика реклами", "Скільки коштує реєстрація з кожної кампанії Google Ads і Meta.",
+        "Ad analytics", "What a registration from each Google Ads and Meta campaign costs.", "/services/ga4-conversion-tracking"),
     ],
     faq: [
       q("Чи можна підключити платформу для навчання?", "Так, сайт можна пов'язати з LMS чи закритими матеріалами: після оплати студент отримує доступ автоматично.",
@@ -370,9 +429,87 @@ export const NICHE_SUBS: Sub[] = [
       c("Google Карти й відгуки", "Адреса, графік і розмітка для пошуку «поруч».",
         "Google Maps and reviews", "Address, hours and markup for \"near me\" searches."),
     ],
+    extras: [
+      lc("Бронювання столиків", "Гість обирає дату, час і кількість гостей, адміністратор отримує бронь у Telegram і підтверджує в один клік.",
+        "Table booking", "Guests pick date, time and party size, the admin gets the booking in Telegram and confirms in one tap.", "/services/telegram-bots"),
+      lc("Онлайн-замовлення й оплата", "Доставка й самовивіз з оплатою на сайті, замовлення одразу йде на кухню чи в касу.",
+        "Online ordering and payment", "Delivery and pickup with payment on the site, the order goes straight to the kitchen or POS.", "/services/payments-delivery"),
+      lc("Чат-бот в Instagram і Telegram", "Відповідає про меню, графік і вільні столики, приймає бронь у Direct.",
+        "Instagram and Telegram bot", "Answers about the menu, hours and free tables and takes bookings in Direct.", "/services/instagram-chatbot"),
+      lc("Меню, яке оновлюєте самі", "Ціни, стоп-лист і сезонні страви змінюєте в адмінці за хвилину.",
+        "A menu you update yourself", "Change prices, the stop list and seasonal dishes in the admin in a minute."),
+      lc("Відгуки й повернення гостей", "Автоматичне прохання про відгук у Google і пропозиції для гостей, які давно не приходили.",
+        "Reviews and repeat visits", "An automatic Google review request and offers for guests who haven't been back in a while.", "/services/make-automation"),
+      lc("Звіти й аналітика", "Бронювання, замовлення й джерела гостей у щоденному звіті.",
+        "Reports and analytics", "Bookings, orders and guest sources in a daily report.", "/services/google-sheets-reports"),
+    ],
     faq: [
       q("Чи можна приймати замовлення доставки через сайт?", "Так. Робимо кошик з онлайн-оплатою або простішу форму замовлення, що приходить у Telegram, і за потреби інтегруємо з касовою системою.",
         "Can the site take delivery orders?", "Yes. We build a cart with online payment or a simpler order form that goes to Telegram, and integrate with your POS if needed."),
     ],
   }),
+  {
+    slug: "industry-websites",
+    parent: "company-websites",
+    h1: p("Сайти для галузей: клініки, юристи, освіта, ресторани", "Websites by Industry: Clinics, Law, Education, Restaurants"),
+    metaTitle: p("Сайти для клінік, юристів, психологів, шкіл і ресторанів | Webrarium", "Websites for Clinics, Lawyers, Schools and Restaurants | Webrarium"),
+    metaDescription: p(
+      "Сайти під конкретну галузь разом з онлайн-записом, CRM, чат-ботами й аналітикою: для клінік, юристів, психологів, шкіл і курсів, ресторанів і кафе.",
+      "Industry websites with online booking, CRM, chatbots and analytics built in: for clinics, lawyers, psychologists, schools and courses, restaurants and cafés."
+    ),
+    subtitle: p(
+      "Сучасному бізнесу мало сайту-вітрини. Робимо сайт разом із тим, що працює за ним: онлайн-записом, CRM, чат-ботами, нагадуваннями й аналітикою, налаштованими під вашу галузь.",
+      "A modern business needs more than a brochure site. We build the site together with what runs behind it: online booking, CRM, chatbots, reminders and analytics tuned to your industry."
+    ),
+    card: p("Сайт плюс запис, CRM, боти й аналітика під вашу галузь.", "A site plus booking, CRM, bots and analytics for your industry."),
+    intro: {
+      headline: p("Сайт як система, а не вітрина", "A site as a system, not a brochure"),
+      text: [
+        p("У кожної галузі свій шлях клієнта: пацієнт записується до лікаря, гість бронює столик, студент реєструється на потік. Сайт має провести людину цим шляхом до кінця, а все, що відбувається далі, має працювати без ручної роботи.",
+          "Every industry has its own customer path: a patient books a doctor, a guest reserves a table, a student signs up for a cohort. The site must take people all the way along that path, and everything after it should run without manual work."),
+        p("Тому разом із сайтом налаштовуємо запис і оплату, CRM чи кабінет для персоналу, чат-бот, нагадування й звіти. Оберіть свою галузь нижче, щоб побачити, що саме ми робимо.",
+          "So alongside the site we set up booking and payment, a CRM or staff dashboard, a chatbot, reminders and reports. Pick your industry below to see exactly what we build."),
+      ],
+    },
+    usesTitle: p("Що входить у сучасний сайт для бізнесу", "What a modern business site includes"),
+    uses: [
+      c("Онлайн-запис і оплата", "Клієнт записується чи бронює сам і одразу оплачує, без дзвінків.",
+        "Online booking and payment", "Customers book on their own and pay right away, without calls."),
+      c("CRM і кабінет персоналу", "Заявки, клієнти й розклад в одному місці з ролями й доступами.",
+        "CRM and staff dashboard", "Requests, customers and schedules in one place with roles and access."),
+      c("Чат-боти й AI-асистенти", "Відповідають на типові питання 24/7 і передають складне людині.",
+        "Chatbots and AI assistants", "Answer common questions 24/7 and pass complex ones to a person."),
+      c("Нагадування й сповіщення", "Автоматичні повідомлення клієнтам і команді в Telegram чи на пошту.",
+        "Reminders and alerts", "Automatic messages to customers and the team in Telegram or email."),
+      c("Аналітика й звіти", "Звідки приходять клієнти й скільки коштує кожен, у щоденному звіті.",
+        "Analytics and reports", "Where customers come from and what each costs, in a daily report."),
+      c("Локальне SEO", "Google Карти, відгуки й сторінки під запити «поруч».",
+        "Local SEO", "Google Maps, reviews and pages for \"near me\" queries."),
+    ],
+    extrasTitle: p("Оберіть свою галузь", "Choose your industry"),
+    extras: [
+      lc("Клініки й медичні центри", "Лікарі, ціни, онлайн-запис у розклад, кабінет реєстратури й нагадування пацієнтам.",
+        "Clinics and medical centres", "Doctors, prices, booking into the schedule, a reception dashboard and patient reminders.", "/services/website-for-clinic"),
+      lc("Юристи й адвокати", "Практики, запис на платну консультацію, CRM для справ і чат-бот для первинного запиту.",
+        "Lawyers and law firms", "Practice areas, paid consultation booking, a case CRM and an intake chatbot.", "/services/website-for-lawyer"),
+      lc("Психологи й терапевти", "Запис і оплата сесій, нагадування, Telegram-бот і облік клієнтів.",
+        "Psychologists and therapists", "Session booking and payment, reminders, a Telegram bot and client records.", "/services/website-for-psychologist"),
+      lc("Школи й курси", "Сторінки програм, реєстрація з оплатою, CRM студентів і автоматичний доступ до навчання.",
+        "Schools and courses", "Programme pages, paid registration, a student CRM and automatic course access.", "/services/website-for-school"),
+      lc("Ресторани й кафе", "Меню, бронювання, онлайн-замовлення, бот в Instagram і звіти.",
+        "Restaurants and cafés", "Menu, table booking, online orders, an Instagram bot and reports.", "/services/website-for-restaurant"),
+      lc("Інтернет-магазини", "Shopify чи WooCommerce з оплатою, Новою поштою й автоматичними ТТН.",
+        "Online stores", "Shopify or WooCommerce with payments, shipping and automatic waybills.", "/services/shopify-store"),
+    ],
+    results: RESULTS,
+    stack: [PLATFORMS, DESIGN, ANALYTICS, BOOKING],
+    faq: [COST, EDIT, MAPS,
+      q("Моєї галузі немає в списку. Ви працюєте з нею?", "Найімовірніше, так: підхід однаковий для будь-якого сервісного бізнесу. Розкажіть про свій процес продажу, і ми запропонуємо, що варто автоматизувати разом із сайтом.",
+        "My industry isn't listed. Do you work with it?", "Most likely yes: the approach is the same for any service business. Tell us about your sales process and we'll suggest what to automate alongside the site."),
+    ],
+    pins: ["webflow", "wordpress", "telegram", "googlecalendar", "googleanalytics"],
+    articles: ["etapy-stvorennia-saitu", "platformy-dlia-stvorennia-saitu", "skilky-koshtuie-sait-dlia-biznesu"],
+    projects: ["projects/website-development-for-the-100-life-clinic-network", "projects/146-registrations-from-the-advertising-campaign-for-the-ucu-business-school"],
+    calc: "site",
+  },
 ];
