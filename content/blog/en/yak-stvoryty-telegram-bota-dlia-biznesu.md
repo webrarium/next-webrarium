@@ -121,3 +121,5 @@ Usually 3–6 weeks, including integrations.
 ## In short
 
 A builder is enough for a simple menu and broadcasts. For logic, payments and integrations, go with custom development. If customers write in free form and there are lots of questions, build an AI bot. Start with the one task that takes the most time, connect the bot to your CRM or store from day one and always leave a way to reach a human.
+
+If it's easier to hand it over than build it yourself, see [Telegram bot development](/en/services/telegram-bots).

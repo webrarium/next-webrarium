@@ -63,6 +63,27 @@ const INTRO = {
 };
 
 // Use cases — one card per real search intent
+const CASES: { title: T; text: T; link: T; href: string }[] = [
+  {
+    title: { uk: "Тобі Можна: ТТН і оплата без менеджера", en: "Tobi Mozhna: shipments and payments with no manager" },
+    text: {
+      uk: "Замовлення в Shopify саме створює ТТН Нової пошти й посилання на оплату Monobank. Це понад 1 000 накладних на місяць і приблизно 65 годин ручної роботи, які більше не витрачає менеджер.",
+      en: "A Shopify order creates the Nova Poshta shipment and a Monobank payment link by itself. That is over 1,000 shipments a month and roughly 65 hours of manual work the manager no longer does.",
+    },
+    link: { uk: "Як це працює", en: "How it works" },
+    href: "/services/shopify-nova-poshta-automation",
+  },
+  {
+    title: { uk: "Нік Медікал: онлайн-запис і CRM клініки", en: "Nic Medical: online booking and clinic CRM" },
+    text: {
+      uk: "Власна система запису на сайті клініки з кабінетом реєстратури, застосунком для лікарів і сповіщеннями в Telegram. У базу перенесли близько 2 160 пацієнтів.",
+      en: "A custom booking system on the clinic's site with a reception dashboard, a doctors' app and Telegram alerts. About 2,160 patients were moved into the database.",
+    },
+    link: { uk: "Кейс із демо-відео", en: "Case study with a demo video" },
+    href: "/projects/nic-medical",
+  },
+];
+
 const USES: { title: T; text: T }[] = [
   {
     title: { uk: "Чат-бот для бізнесу: Telegram, Instagram, сайт", en: "Business chatbot: Telegram, Instagram, website" },
@@ -333,6 +354,28 @@ export function aiServiceStory(locale: string, projects: any[] = []) {
         component: "service_details_card",
         title: u.title[l],
         description: doc(u.text[l]),
+      })),
+    },
+    {
+      _uid: id("x"),
+      component: "service_details",
+      title: l === "en" ? "Examples from our projects" : "Приклади з наших проєктів",
+      service_details_cards: CASES.map((c) => ({
+        _uid: id("xc"),
+        component: "service_details_card",
+        title: c.title[l],
+        description: {
+          type: "doc",
+          content: [
+            {
+              type: "paragraph",
+              content: [
+                { type: "text", text: c.text[l] + " " },
+                { type: "text", text: c.link[l], marks: [{ type: "link", attrs: { href: (l === "en" ? "/en" : "") + c.href, linktype: "url" } }] },
+              ],
+            },
+          ],
+        },
       })),
     },
     {

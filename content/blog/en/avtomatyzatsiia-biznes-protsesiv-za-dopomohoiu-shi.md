@@ -89,3 +89,5 @@ Also account for what doesn't show up in hours: faster replies to customers, few
 ## In short
 
 Start with one process that takes the most time and has a clear input and output. Automate it with rules, and add AI only at the step where text needs to be understood. After a month, count the hours freed up and move on to the next one. That way business process automation pays off from the first scenario, not "sometime after rollout".
+
+We can help with the first process: [business process automation](/en/services/business-automation).

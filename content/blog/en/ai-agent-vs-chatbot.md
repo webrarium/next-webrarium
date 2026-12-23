@@ -104,3 +104,5 @@ Honestly, here's when we advise against an agent:
 ## In short
 
 An AI agent isn't a trendy name for a chatbot. It's a different class of tool: it has access to your systems and takes actions. You need one when there are repetitive tasks with data in a CRM, store or inbox. If a rule solves the task or there are few requests, start with something simpler. And if you're not sure what fits your case, we'll go through your process in a consultation and tell you honestly.
+
+We'll look at your processes and tell you which one you need: [chatbots and AI agents for business](/en/services/ai-automation).

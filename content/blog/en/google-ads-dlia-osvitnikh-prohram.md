@@ -91,3 +91,5 @@ In the UCU campaign, the ads were reinforced by community work: graduates, facul
 ## In short
 
 Advertising education programs works when campaigns are split by program, negative keywords cut informational traffic, the landing page matches the ad and registrations are correctly passed to Google Ads. Add community and open events to that, and the cost per registration drops noticeably.
+
+We can set up and run the campaign for your programme: [Google Ads management](/en/services/google-ads).

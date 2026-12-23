@@ -83,6 +83,8 @@ export const AI_SUBS: Sub[] = [
         "ManyChat or a custom bot?", "ManyChat is fine for simple button flows. A custom bot makes sense when you need AI answers from a knowledge base or integration with your store, CRM or carrier."),
       q("Чи може бот відповідати на сторіз і реакції?", "Так, відповіді на сторіз і згадки приходять у Direct, і бот обробляє їх як звичайні повідомлення.",
         "Can the bot handle story replies and mentions?", "Yes, story replies and mentions arrive in Direct and the bot handles them like regular messages."),
+      q("Чим це краще за конструктор на кшталт SendPulse чи ManyChat?", "Для простих сценаріїв із кнопками конструктора вистачає. Власний бот потрібен, коли він має відповідати своїми словами з вашої бази знань, працювати з CRM, приймати оплату чи вести складну логіку. Ви платите за розробку один раз замість зростаючої підписки за контакти, а сценарії й дані залишаються у вас.",
+        "Why not a builder like SendPulse or ManyChat?", "For simple button flows a builder is enough. A custom bot makes sense when it has to answer in its own words from your knowledge base, work with your CRM, take payments or run complex logic. You pay for the build once instead of a growing per-contact subscription, and the flows and data stay yours."),
       q("Скільки коштує чат-бот для Instagram?", "Від $600. Підсумок залежить від сценаріїв, інтеграцій і того, чи потрібен AI. Орієнтовну суму можна порахувати в калькуляторі вартості чат-бота, точну даємо після розбору задачі.",
         "How much does an Instagram chatbot cost?", "From $600. The total depends on flows, integrations and whether you need AI. The chatbot cost calculator gives a rough figure; we give an exact one after reviewing the task."),
     ],

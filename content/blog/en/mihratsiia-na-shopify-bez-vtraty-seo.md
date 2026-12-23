@@ -109,3 +109,5 @@ Keep handles as close to the old ones as possible; that makes redirects and anal
 ## In short
 
 Stores lose SEO in a Shopify migration not because of the platform but because of skipped steps. A URL map, a 301 redirect for every page with traffic, migrated metadata and content, pre-launch testing and daily monitoring in the first month, and rankings come back while the store gets a more stable platform and faster pages.
+
+We move your store with redirects and SEO intact: [Shopify migration](/en/services/shopify-migration).

@@ -187,6 +187,8 @@ export const AUTOMATION_SUBS: Sub[] = [
           "Shopify has no built-in integration with Ukrainian carriers, Monobank or Checkbox, so many stores still copy addresses and tracking numbers by hand. That's dozens of minutes a day and constant address errors."),
         p("Ми робимо невеликий сервіс, який слухає події Shopify й виконує все сам: перевіряє адресу, створює відправлення, оновлює замовлення й повідомляє клієнта.",
           "We build a small service that listens to Shopify events and does everything itself: validates the address, creates the shipment, updates the order and notifies the customer."),
+        p("Так працює ювелірний магазин Тобі Можна: понад 1 000 ТТН на місяць створюються без менеджера. Ручне оформлення однієї накладної забирає близько 4 хвилин, тож інтеграція звільняє приблизно 65 годин роботи щомісяця, майже два робочі тижні.",
+          "This is how the Tobi Mozhna jewellery store works: over 1,000 shipments a month are created without a manager. Filling in one waybill by hand takes about 4 minutes, so the integration frees up roughly 65 hours of work every month, almost two working weeks."),
       ],
     },
     usesTitle: p("Що автоматизуємо", "What we automate"),
@@ -205,7 +207,7 @@ export const AUTOMATION_SUBS: Sub[] = [
         "Statuses and returns", "Delivery statuses sync, and unclaimed parcels are flagged for the manager."),
     ],
     results: [
-      c("Хвилини замість годин", "відправка без копіювання", "Minutes, not hours", "shipping without copying"),
+      c("≈65 годин на місяць", "звільнено на 1 000+ ТТН", "≈65 hours a month", "freed up on 1,000+ shipments"),
       c("Правильні адреси", "менше повернень", "Correct addresses", "fewer returns"),
       c("Задоволені клієнти", "трекінг одразу", "Happier customers", "tracking right away"),
       c("Код у вас", "репозиторій і сервер ваші", "You own the code", "your repo and server"),

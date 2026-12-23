@@ -82,3 +82,5 @@ This is a generalisation from our projects, not an absolute truth: on your data 
 ## In short
 
 There's no "best" model, only the cheapest model that does your task well. Test on real examples, combine fast and flagship models, don't tie your system to one provider and work through the business API. Then choosing between Claude, ChatGPT and Gemini becomes a setting you can change in hours, not a decision for years.
+
+We connect the model you choose to your processes: [AI automation for business](/en/services/ai-automation).

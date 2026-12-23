@@ -89,3 +89,5 @@ Before the integration, the manager works in three windows: Shopify, the Nova Po
 ## In short
 
 A Shopify integration with Nova Poshta and Monobank removes the most routine and error-prone part of the process: copying addresses and reconciling payments. For a typical store, a ready-made app may be enough. But if you take payments through Monobank, create shipments conditionally or send unusual parcels, a small custom service pays off quickly and doesn't depend on third-party subscriptions.
+
+We build this integration for your store as part of [Shopify shipping automation](/en/services/shopify-nova-poshta-automation).

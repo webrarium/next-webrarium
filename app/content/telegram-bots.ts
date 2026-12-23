@@ -51,43 +51,43 @@ const TYPES: { title: T; text: T }[] = [
   {
     title: { uk: "Бот для заявок і продажів", en: "Lead and sales bot" },
     text: {
-      uk: "Ставить кілька питань, кваліфікує клієнта, підбирає товар чи тариф і створює угоду в CRM з усіма відповідями.",
-      en: "Asks a few questions, qualifies the customer, suggests a product or plan and creates a CRM deal with all the answers.",
+      uk: "Ставить кілька питань, кваліфікує клієнта, підбирає товар чи тариф і створює угоду в CRM з усіма відповідями. Від $350.",
+      en: "Asks a few questions, qualifies the customer, suggests a product or plan and creates a CRM deal with all the answers. From $350.",
     },
   },
   {
     title: { uk: "Бот-магазин з оплатою", en: "Shop bot with payments" },
     text: {
-      uk: "Каталог, кошик і оплата просто в чаті через Monobank, LiqPay чи WayForPay. Замовлення одразу йде в Shopify, WooCommerce чи таблицю.",
-      en: "Catalogue, cart and checkout right in the chat through your payment provider. Orders go straight to Shopify, WooCommerce or a sheet.",
+      uk: "Каталог, кошик і оплата просто в чаті через Monobank, LiqPay чи WayForPay. Замовлення одразу йде в Shopify, WooCommerce чи таблицю. Від $500.",
+      en: "Catalogue, cart and checkout right in the chat through your payment provider. Orders go straight to Shopify, WooCommerce or a sheet. From $500.",
     },
   },
   {
     title: { uk: "Підтримка й статус замовлення", en: "Support and order status" },
     text: {
-      uk: "«Де моє замовлення?» Бот сам знаходить ТТН Нової пошти чи Укрпошти й відповідає статусом, оформлює повернення.",
-      en: "\"Where is my order?\" The bot finds the shipment with the carrier and replies with its status, and handles returns.",
+      uk: "«Де моє замовлення?» Бот сам знаходить ТТН Нової пошти чи Укрпошти й відповідає статусом, оформлює повернення. Від $500.",
+      en: "\"Where is my order?\" The bot finds the shipment with the carrier and replies with its status, and handles returns. From $500.",
     },
   },
   {
     title: { uk: "Запис і нагадування", en: "Bookings and reminders" },
     text: {
-      uk: "Для клінік, салонів і консультантів: вільні слоти з Google Calendar чи CRM, запис і нагадування за день до візиту.",
-      en: "For clinics, salons and consultants: free slots from Google Calendar or your CRM, booking and a reminder the day before.",
+      uk: "Для клінік, салонів і консультантів: вільні слоти з Google Calendar чи CRM, запис і нагадування за день до візиту. Від $350.",
+      en: "For clinics, salons and consultants: free slots from Google Calendar or your CRM, booking and a reminder the day before. From $350.",
     },
   },
   {
     title: { uk: "AI-консультант", en: "AI assistant" },
     text: {
-      uk: "Розуміє довільні питання й голосові, відповідає з вашої бази знань на Claude чи ChatGPT, складне передає менеджеру.",
-      en: "Understands free-form questions and voice notes, answers from your knowledge base on Claude or ChatGPT, and hands tricky cases to a manager.",
+      uk: "Розуміє довільні питання й голосові, відповідає з вашої бази знань на Claude чи ChatGPT, складне передає менеджеру. Від $600.",
+      en: "Understands free-form questions and voice notes, answers from your knowledge base on Claude or ChatGPT, and hands tricky cases to a manager. From $600.",
     },
   },
   {
     title: { uk: "Бот для команди", en: "Internal team bot" },
     text: {
-      uk: "Сповіщення про нові заявки й оплати, щоденні звіти з CRM чи таблиць, моніторинг цін і залишків.",
-      en: "Alerts about new requests and payments, daily reports from your CRM or sheets, price and stock monitoring.",
+      uk: "Сповіщення про нові заявки й оплати, щоденні звіти з CRM чи таблиць, моніторинг цін і залишків. Від $350.",
+      en: "Alerts about new requests and payments, daily reports from your CRM or sheets, price and stock monitoring. From $350.",
     },
   },
 ];
