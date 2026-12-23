@@ -26,6 +26,32 @@ export function subStory(def: Sub, locale: string, projects: any[] = []) {
       service_details_cards: def.uses.map((u) => ({ _uid: id("dc"), component: "service_details_card", title: u.t[l], description: doc(u.d[l]) })),
     },
   ];
+  if (def.extras?.length) {
+    body.push({
+      _uid: id("x"),
+      component: "service_details",
+      title: def.extrasTitle?.[l] || (en ? "What we add to the site" : "Що додаємо до сайту"),
+      service_details_cards: def.extras.map((u) => ({
+        _uid: id("xc"),
+        component: "service_details_card",
+        title: u.t[l],
+        description: u.href
+          ? {
+              type: "doc",
+              content: [
+                {
+                  type: "paragraph",
+                  content: [
+                    { type: "text", text: u.d[l] + " " },
+                    { type: "text", text: en ? "Learn more" : "Детальніше", marks: [{ type: "link", attrs: { href: (en ? "/en" : "") + u.href, linktype: "url" } }] },
+                  ],
+                },
+              ],
+            }
+          : doc(u.d[l]),
+      })),
+    });
+  }
   if (def.forWho?.length) {
     body.push({
       _uid: id("w"),

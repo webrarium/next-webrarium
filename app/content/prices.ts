@@ -15,6 +15,7 @@ export const PRICES: Record<string, Price> = {
   "website-development-lviv": SITES,
   "wordpress-website": SITES,
   "website-development-kyiv": SITES,
+  "industry-websites": SITES,
   "website-for-clinic": SITES,
   "website-for-lawyer": SITES,
   "website-for-psychologist": SITES,
