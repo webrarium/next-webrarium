@@ -42,6 +42,9 @@ export default async function Footer({ locale }: { locale: string }) {
             <li>
               <Link href={locale === "en" ? "/en/uikit" : "/uikit"}>ui/ux kit</Link>
             </li>
+            <li>
+              <Link href="/game">{locale === "en" ? "game" : "гра"}</Link>
+            </li>
           </ul>
         </nav>
         <div className={styles.f_social}>

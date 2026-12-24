@@ -2,6 +2,7 @@
 import { useEffect, useRef } from "react";
 import { useParams } from "next/navigation";
 import styles from "./CalBlock.module.css";
+import { OPEN_CAL } from "./open-cal";
 
 const CAL_LINK = "webrarium/30min";
 
@@ -43,8 +44,13 @@ export default function CalBlock() {
 
   async function open() {
     const cal = await getApi();
-    cal("modal", { calLink: CAL_LINK, config: { layout: "month_view" } });
+    cal("modal", { calLink: CAL_LINK, config: { layout: "month_view", theme: "dark" } });
   }
+
+  useEffect(() => {
+    window.addEventListener(OPEN_CAL, open);
+    return () => window.removeEventListener(OPEN_CAL, open);
+  }, []);
 
   return (
     <button type="button" className={styles.btn} onClick={open} aria-label={en ? "Meet Online — book a 30-minute call" : "Онлайн-зустріч — записатися на 30-хвилинну розмову"}>

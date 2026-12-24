@@ -201,6 +201,21 @@ export const OVERRIDES: Overrides = {
         en: "Business automation in Make, Zapier and n8n: leads into the CRM, shipping and payments, documents, reports and AI steps. Cost and hours saved estimated upfront.",
       },
     },
+    service_details: { title: { uk: "Яку роботу забираємо у вашої команди", en: "The work we take off your team" } },
+    service_details_card: {
+      title: [
+        { uk: "Ціни й залишки без ручної перевірки", en: "Prices and stock without manual checks" },
+        { uk: "Замовлення без копіювання", en: "Orders without copy-pasting" },
+        { uk: "Звіти, які збираються самі", en: "Reports that build themselves" },
+        { uk: "Заявки, які не губляться", en: "Leads that don't get lost" },
+      ],
+      description: [
+        { uk: doc("Збираємо ціни, наявність і відгуки з eBay, Amazon, Prom, Rozetka чи API постачальника. Ви бачите зміни в таблиці або отримуєте сповіщення в Telegram."), en: doc("We collect prices, stock and reviews from eBay, Amazon, Prom, Rozetka or a supplier's API. You see changes in a spreadsheet or get a Telegram alert.") },
+        { uk: doc("Замовлення саме створює ТТН, оновлює статус і залишки та пише клієнту. Менеджер втручається лише тоді, коли щось пішло не за планом."), en: doc("An order creates its own shipping label, updates the status and stock and messages the customer. A manager steps in only when something goes off plan.") },
+        { uk: doc("Продажі, прибутковість і залишки зводяться в один дашборд. Ніхто не витрачає вечір п'ятниці на Excel."), en: doc("Sales, margins and stock come together in one dashboard. Nobody spends Friday evening in Excel.") },
+        { uk: doc("Сайт, CRM, доставка, бухгалтерія й месенджери обмінюються даними самі. Заявка з Instagram чи форми одразу стає угодою з відповідальним."), en: doc("Your site, CRM, delivery, accounting and messengers exchange data on their own. A lead from Instagram or a form becomes a deal with an owner right away.") },
+      ],
+    },
   },
   "services/online-store": {
     _root: {
@@ -407,10 +422,30 @@ export const OVERRIDES: Overrides = {
     },
   },
   home: {
+    // first screen: what we do, for whom, the price of the first step and proof
     hero: {
+      slogan: { uk: "Автоматизуйте нудне. Розвивайте решту!", en: "Automate the boring. Grow the rest!" },
+      title: { uk: "Автоматизуємо заявки, ТТН і звіти для малого бізнесу", en: "We automate leads, shipping and reports for small businesses" },
       subtitle: {
-        uk: "Автоматизуйте нудне. Розвивайте решту!",
-        en: "Automate the boring. Grow the rest!",
+        uk: "Підключаємо CRM, Нову пошту, Telegram та AI, щоб команда не копіювала дані вручну. Сценарій від $250.",
+        en: "We connect your CRM, delivery service, Telegram and AI, so your team stops copying data by hand. From $250 per scenario.",
+      },
+      hero_cta_txt: { uk: "Розібрати мій процес", en: "Review my process" },
+      cta_note: { uk: "30 хвилин онлайн, безкоштовно. Не любите дзвінки?", en: "30 minutes online, free. Not a fan of calls?" },
+      hero_cta_txt2: { uk: "Опишіть задачу текстом", en: "Describe the task in writing" },
+      proof: {
+        uk: [
+          { value: "4 700+", text: "звернень за 6 місяців для клінік «100% Життя»", href: "/projects/website-development-for-the-100-life-clinic-network" },
+          { value: "$1,20", text: "за пацієнта з реклами в тому ж проєкті", href: "/projects/website-development-for-the-100-life-clinic-network" },
+          { value: "×4", text: "дохід художника Балбишева від картин за перший квартал", href: "/projects/creating-a-personal-online-store-for-an-artist" },
+          { value: "2 160", text: "пацієнтів у власній CRM клініки Нік Медікал", href: "/projects/nic-medical" },
+        ],
+        en: [
+          { value: "4,700+", text: "contacts in 6 months for the 100% LIFE clinics", href: "/en/projects/website-development-for-the-100-life-clinic-network" },
+          { value: "$1.20", text: "per patient from ads in the same project", href: "/en/projects/website-development-for-the-100-life-clinic-network" },
+          { value: "4x", text: "art revenue for Oleksandr Balbyshev in the first quarter", href: "/en/projects/creating-a-personal-online-store-for-an-artist" },
+          { value: "2,160", text: "patients in the Nic Medical clinic's own CRM", href: "/en/projects/nic-medical" },
+        ],
       },
     },
     // process: the four steps spell out the slogan
@@ -452,6 +487,28 @@ export const OVERRIDES: Overrides = {
     },
   },
 };
+
+/** FAQ answers that replace the Storyblok ones: matched by page and by a piece of the old answer. */
+const FAQ_ANSWERS: { page: string; old: RegExp; uk: string; en: string }[] = [
+  {
+    page: "services/company-websites",
+    old: /\$ ?1[ ,]?500/,
+    uk: "Лендінг від $300, корпоративний сайт від $1 000. Підсумок залежить від кількості сторінок, дизайну та інтеграцій. Детальний кошторис надаємо після брифу.",
+    en: "A landing page starts at $300, a corporate website at $1,000. The total depends on the number of pages, design and integrations. We provide a detailed estimate after the brief.",
+  },
+  {
+    page: "projects/creating-a-personal-online-store-for-an-artist",
+    old: /\$ ?800/,
+    uk: "Від $1 400. Сюди входять налаштування теми, каталог, оплата, доставка та базова SEO-оптимізація. Підсумок залежить від кількості товарів, дизайну й інтеграцій.",
+    en: "From $1,400. This covers theme setup, the catalogue, payments, shipping and basic SEO. The total depends on the number of products, design and integrations.",
+  },
+  {
+    page: "services/business-automation",
+    old: /1–3 (місяц|month)/,
+    uk: "Рахуємо це до старту: години рутини на місяць множимо на вартість години працівника й порівнюємо з ціною сценарію. Умовний приклад: 1 година на день, 21 робочий день, $5 за годину. Це $105 на місяць, тож сценарій за $250 окупається приблизно за два з половиною місяці, без урахування підписки на Make чи Zapier. Якщо розрахунок не сходиться, скажемо про це на консультації.",
+    en: "We work it out before we start: hours of routine per month times the cost of an employee's hour, compared with the price of the scenario. A sample calculation: 1 hour a day, 21 working days, $5 an hour. That's $105 a month, so a $250 scenario pays off in about two and a half months, not counting the Make or Zapier subscription. If the numbers don't add up, we'll say so on the call.",
+  },
+];
 
 const lang = (locale: string) => (locale === "en" ? "en" : "uk");
 const storySlug = (story: any) =>
@@ -502,6 +559,10 @@ export function applyOverrides<T extends { slug?: string; full_slug?: string; co
     if (node.component) {
       const n = (seen[node.component] = (seen[node.component] ?? -1) + 1);
       if (!isRoot) applyFields(out, page[node.component], n, l);
+      if (typeof out.answer === "string") {
+        const fix = FAQ_ANSWERS.find((f) => f.page === storySlug(story) && f.old.test(out.answer));
+        if (fix) out.answer = fix[l];
+      }
       if (node.component === "services_grid") out = patchServicesGrid(out, locale);
     }
     return out;

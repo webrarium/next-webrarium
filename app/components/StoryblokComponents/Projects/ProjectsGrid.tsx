@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import { CASES } from "@/app/content/project-cases";
+import { CASE_METRICS, CASES } from "@/app/content/project-cases";
 
 export default function ProjectsGrid({ blok }: { blok: any }) {
   const [resolvedBlok, setResolvedBlok] = useState(blok);
@@ -51,7 +51,7 @@ export default function ProjectsGrid({ blok }: { blok: any }) {
     <section {...storyblokEditable(resolvedBlok)}>
       <div className="container">
         {resolvedBlok.title ? <h2>{resolvedBlok.title}</h2> : null}
-        <div className={styles.projects_wrp}>
+        <div className={`${styles.projects_wrp} ${resolvedBlok.home ? styles.home : ""}`}>
           {resolvedBlok.projects_list.map((project: any) => (
             <ProjectCard
               blok={project}
@@ -61,6 +61,11 @@ export default function ProjectsGrid({ blok }: { blok: any }) {
             />
           ))}
         </div>
+        {resolvedBlok.home ? (
+          <Link href={locale === "en" ? "/en/projects" : "/projects"} className={styles.all}>
+            {locale === "en" ? "All projects →" : "Усі проєкти →"}
+          </Link>
+        ) : null}
       </div>
     </section>
   );
@@ -79,7 +84,9 @@ function ProjectCard({
   const projectSiteLink = blok.content?.project_site_link ?? null;
   const { locale } = useParams();
   // a case with a hand-made hero picture uses it on cards too
-  const caseCover = CASES[String(blok.slug || blok.full_slug || "").split("/").pop() || ""]?.cover;
+  const slug = String(blok.slug || blok.full_slug || "").split("/").pop() || "";
+  const metric = CASE_METRICS[slug];
+  const caseCover = CASES[slug]?.cover;
   if (caseCover) {
     blok = {
       ...blok,
@@ -131,8 +138,8 @@ function ProjectCard({
         />
       ) : null}
       <div className={styles.pc_content}>
+        {metric ? <p className={styles.metric}>{locale === "en" ? metric.en : metric.uk}</p> : null}
         <h3>{blok.content?.title}</h3>
-        <div className={styles.divider}></div>
         <div className={styles.description}>{blok.content?.description}</div>
         <div className={styles.pc_btns_wrp}>
           <Link href={projectLink} className={styles.case_btn}>
