@@ -41,3 +41,5 @@
 .cta_btn:hover { border-color: #8fbf87; transform: translateY(-2px); }
 .cta_btn:hover svg path { fill: #8fbf87; }
 .cta_mail { text-align: center; font-size: 0.95rem; color: #cfe5ca; text-decoration: underline; text-underline-offset: 3px; }
+.tg_icon { width: 24px; height: 24px; background: currentColor; -webkit-mask: url(/logos/tools/telegram.svg) center / contain no-repeat; mask: url(/logos/tools/telegram.svg) center / contain no-repeat; }
+.cta_btn:hover .tg_icon { background: #8fbf87; }

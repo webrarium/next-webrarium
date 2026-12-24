@@ -123,3 +123,15 @@
 .form_right_div a:hover svg path {
   fill: var(--main-color);
 }
+.chats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+}
+.tg_icon {
+  width: 30px;
+  height: 30px;
+  background: currentColor;
+  -webkit-mask: url(/logos/tools/telegram.svg) center / contain no-repeat;
+  mask: url(/logos/tools/telegram.svg) center / contain no-repeat;
+}
