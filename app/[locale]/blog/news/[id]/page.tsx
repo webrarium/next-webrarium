@@ -6,6 +6,8 @@ import news from "@/app/components/Blog/News.module.css";
 import { BLOG_LOCALES, BLOG_T, asLocale, blogPath, getCategory } from "@/app/lib/blog";
 import { PUBLISHER, blogAlternates, blogUrl, crumbs } from "@/app/lib/blog-seo";
 import { NEWS_T, getNews, getStory, newsDay, newsPath, newsStamp, storyHtml } from "@/app/lib/news";
+import Subscribe from "@/app/components/Blog/Subscribe";
+import { showNewsletter } from "@/app/lib/newsletter";
 import { ldJson } from "@/app/lib/seo";
 
 type Props = { params: { locale: string; id: string } };
@@ -120,6 +122,7 @@ export default async function StoryPage({ params }: Props) {
             <Link href={service.path} className={styles.cta_more}>{t.service} {service.name}</Link>
           </div>
         </aside>
+        {showNewsletter() && <Subscribe locale={locale} />}
         <section className={news.strip}>
           <div className={news.strip_head}>
             <h2>{n.latest}</h2>

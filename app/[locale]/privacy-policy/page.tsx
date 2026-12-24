@@ -2,6 +2,7 @@
 import { alternates, defaultOgImage, ogLocale } from "@/app/lib/seo";
 import StoryblokStory from "@storyblok/react/story";
 import type { Metadata } from "next";
+import styles from "@/app/components/StoryblokComponents/PrivacyPolicy/PrivacyPolicy.module.css";
 
 export async function generateMetadata({ params: { locale } }: any) {
   const pageSlug = "privacy-policy";
@@ -26,7 +27,35 @@ export async function generateMetadata({ params: { locale } }: any) {
 export default async function PrivacyPolicyPage({ params: { locale } }: any) {
   const { data } = await fetchData(locale);
 
-  return <StoryblokStory story={data.story} />;
+  return (
+    <>
+      <StoryblokStory story={data.story} />
+      <NewsletterPolicy en={locale === "en"} />
+    </>
+  );
+}
+
+/** The policy text lives in Storyblok; this part covers the news email (app/lib/newsletter.ts). */
+function NewsletterPolicy({ en }: { en: boolean }) {
+  return (
+    <section className="container">
+      <div className={styles.content}>
+        <h2>{en ? "News by email" : "Розсилка новин"}</h2>
+        <p>
+          {en
+            ? "If you subscribe to the news, we store your email address and the language you chose, and use them only to send the news. You get on the list only after you confirm the address from an email. The list is kept in Resend, the service that sends our emails, and we keep a backup copy of it."
+            : "Якщо ви підписалися на новини, ми зберігаємо вашу електронну адресу й обрану мову та використовуємо їх лише для розсилки новин. До списку ви потрапляєте тільки після підтвердження адреси з листа. Список зберігається в Resend, сервісі, через який ми надсилаємо листи, а в нас є його резервна копія."}
+        </p>
+        <br />
+        <p>
+          {en
+            ? "Every issue has an unsubscribe link. To have your address deleted completely, write to "
+            : "У кожному випуску є посилання для відписки. Щоб ми повністю видалили вашу адресу, напишіть на "}
+          <a href="mailto:wewebrarium@gmail.com">wewebrarium@gmail.com</a>.
+        </p>
+      </div>
+    </section>
+  );
 }
 
 async function fetchData(locale: string) {
