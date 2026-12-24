@@ -10,6 +10,11 @@ date: 2026-12-24
 keywords: ["what can ai agents do", "ai agents 2026", "ai agents for business", "ai agent use cases", "ai agent limitations", "ai agent examples", "will ai agents replace jobs"]
 related: ["ai-agent-vs-chatbot", "bezpeka-ai-ahentiv", "mcp-shcho-tse", "kalkuliator-vartosti-chat-bota"]
 tools: ["claude", "chatgpt", "googlegemini", "telegram"]
+sources:
+  - name: "PYMNTS, UC Berkeley benchmark"
+    url: "https://www.pymnts.com/news/artificial-intelligence/2026/ai-agents-fail-3-out-of-4-real-job-tasks/"
+  - name: "OSWorld 2.0, arXiv"
+    url: "https://arxiv.org/html/2606.29537v1"
 faq:
   - q: "What tasks do AI agents do best?"
     a: "Short, repetitive ones that are easy to check: answering an order status question, sorting incoming email, pulling data from an invoice, drafting a reply, or gathering information with sources."

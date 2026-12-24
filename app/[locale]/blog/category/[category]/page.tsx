@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import styles from "@/app/components/Blog/Blog.module.css";
 import ArticleCard from "@/app/components/Blog/ArticleCard";
+import BlogCats from "@/app/components/Blog/BlogCats";
 import { BLOG_LOCALES, BLOG_T, asLocale, blogPath, getArticles, getCategories, getCategory } from "@/app/lib/blog";
 import { blogAlternates, blogUrl, crumbs } from "@/app/lib/blog-seo";
 import { ldJson } from "@/app/lib/seo";
@@ -75,13 +76,7 @@ export default function CategoryPage({ params }: { params: { locale: string; cat
             {c.description} {t.service} <Link href={c.service.path} style={{ color: "#8fbf87" }}>{c.service.name}</Link>.
           </p>
         </div>
-        <nav className={styles.cats} aria-label={t.categories}>
-          {getCategories(locale).map((x) => (
-            <Link key={x.slug} href={blogPath(locale, `/blog/category/${x.slug}`)} className={`${styles.cat} ${x.slug === c.slug ? styles.cat_active : ""}`}>
-              {x.name}
-            </Link>
-          ))}
-        </nav>
+        <BlogCats locale={locale} active={c.slug} />
         {articles.length ? (
           <div className={styles.grid}>
             {articles.map((a) => (

@@ -9,6 +9,11 @@ date: 2026-12-24
 keywords: ["mcp", "mcp що це", "model context protocol", "mcp сервер", "mcp claude", "mcp chatgpt", "підключити ai до crm", "mcp n8n"]
 related: ["bezpeka-ai-ahentiv", "shcho-vmiiut-ai-ahenty", "n8n-shcho-tse-i-yak-pochaty", "ai-agent-vs-chatbot"]
 tools: ["claude", "chatgpt", "googlegemini", "n8n", "shopify"]
+sources:
+  - name: "Model Context Protocol Blog"
+    url: "https://blog.modelcontextprotocol.io/posts/2026-07-28/"
+  - name: "Claude Help Center"
+    url: "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
 faq:
   - q: "Що таке MCP простими словами?"
     a: "Це спільна мова, якою AI-застосунки розмовляють з іншими програмами. Сервіс один раз описує, що він уміє («знайти угоду», «створити задачу»), і будь-який AI з підтримкою MCP може цим користуватися без окремої інтеграції."

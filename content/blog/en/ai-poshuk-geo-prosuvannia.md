@@ -10,6 +10,13 @@ date: 2026-12-24
 keywords: ["generative engine optimization", "geo seo", "ai search optimization", "how to appear in chatgpt", "google ai overviews", "google ai mode seo", "llms.txt", "seo for ai search"]
 related: ["shcho-take-seo-prosuvannia", "novyny-ai-hruden-2026", "etapy-stvorennia-saitu", "vidstezhennia-zaiavok-ga4"]
 tools: ["chatgpt", "googlegemini", "claude", "googlesearchconsole"]
+sources:
+  - name: "Google, AI optimization guide"
+    url: "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+  - name: "Google, AI features and your website"
+    url: "https://developers.google.com/search/docs/appearance/ai-features"
+  - name: "Google Search Central Blog"
+    url: "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights"
 faq:
   - q: "What is GEO?"
     a: "Generative engine optimization: work on getting your site mentioned and cited in AI answers such as Google AI Overviews, AI Mode, ChatGPT and Perplexity. Google's view is that it's the same SEO in a new interface."

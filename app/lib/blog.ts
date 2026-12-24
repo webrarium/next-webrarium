@@ -140,6 +140,7 @@ export type Article = {
   faq: Faq[];
   related: string[];
   service?: { name: string; path: string }; // narrower service for the CTA (frontmatter `service: /services/x`)
+  sources: { name: string; url: string }[]; // optional list shown under the article
   tools: string[]; // optional frontmatter override of ARTICLE_TOOLS
   html: string;
   headings: Heading[];
@@ -245,6 +246,7 @@ export function getArticles(locale: Locale = "uk"): Article[] {
         faq: data.faq || [],
         related: data.related || [],
         service: narrowService(data.service, locale),
+        sources: data.sources || [],
         tools: data.tools || [],
         html,
         headings,
@@ -298,6 +300,8 @@ export const BLOG_T = {
       "Практичні статті про AI-агентів і чат-боти, автоматизацію бізнес-процесів, Shopify, сайти та рекламу — з нашого досвіду впроваджень.",
     categories: "Категорії",
     minRead: "хв читання",
+    published: "Опубліковано",
+    sources: "Джерела",
     updated: "Оновлено",
     toc: "Зміст",
     faq: "Часті питання",
@@ -325,6 +329,8 @@ export const BLOG_T = {
       "Practical articles on AI agents and chatbots, business process automation, Shopify, websites and advertising, based on our own projects.",
     categories: "Categories",
     minRead: "min read",
+    published: "Published",
+    sources: "Sources",
     updated: "Updated",
     toc: "Contents",
     faq: "FAQ",

@@ -10,6 +10,9 @@ date: 2026-12-24
 keywords: ["ai agent security", "prompt injection", "what is prompt injection", "ai risks for business", "ai agent crm access", "ai data protection", "mcp security"]
 related: ["mcp-shcho-tse", "shcho-vmiiut-ai-ahenty", "ai-asystent-baza-znan", "ai-agent-vs-chatbot"]
 tools: ["claude", "chatgpt", "googlegemini", "n8n"]
+sources:
+  - name: "OWASP Top 10 for Agentic Applications"
+    url: "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
 faq:
   - q: "What is prompt injection?"
     a: "A hidden command for AI inside text it reads: an email, a web page, a document or a form field. The agent may take it for your instruction and do something you never asked for, such as forwarding data to a stranger."

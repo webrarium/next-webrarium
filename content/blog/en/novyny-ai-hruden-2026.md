@@ -10,6 +10,27 @@ date: 2026-12-24
 keywords: ["ai news", "ai news december 2026", "gpt-6.3 astra", "claude opus 5.6", "gemini helium", "ai news for business", "ai api pricing", "gemini agent workspace"]
 related: ["claude-chatgpt-gemini-dlia-biznesu", "shcho-vmiiut-ai-ahenty", "ai-poshuk-geo-prosuvannia", "mcp-shcho-tse"]
 tools: ["chatgpt", "claude", "googlegemini"]
+sources:
+  - name: "OpenAI, GPT-6.3 Astra"
+    url: "https://openai.com/index/introducing-gpt-6-3-astra/"
+  - name: "Open Data Science"
+    url: "https://opendatascience.com/last-week-in-ai-december-7-to-13-2026/"
+  - name: "Google, Gemini Helium"
+    url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+  - name: "Anthropic, Claude 5.6"
+    url: "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+  - name: "Google Cloud, Gemini agent"
+    url: "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent"
+  - name: "Anthropic, Claude Duet"
+    url: "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+  - name: "Google Search Central"
+    url: "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights"
+  - name: "OpenAI, GPT-Live-1.2"
+    url: "https://openai.com/index/introducing-gpt-live-1-2"
+  - name: "CNBC"
+    url: "https://cnbc.com/2026/12/23/openai-anthropic-meta-expand-ai-voice-tools.html"
+  - name: "DOU"
+    url: "https://dou.ua/lenta/news/new-ai-law-in-ukraine/"
 faq:
   - q: "Which new AI models came out in December 2026?"
     a: "Among the most notable: GPT-6.3 Astra from OpenAI, Gemini Helium from Google, and Claude Opus 5.6 and Sonnet 5.6 from Anthropic."
@@ -25,7 +46,7 @@ faq:
 
 **The two-minute version** is this: all three big vendors updated their models, prices barely moved, and Google put an agent right inside email and spreadsheets. Nothing needs changing urgently. A look into Search Console, though, is worth it today.
 
-Announcements came so thick in December that following them could have been a full-time job. We picked what affects a small company. Everything is as of **24 December 2026**.
+Announcements came so thick in December that following them could have been a full-time job. We picked what affects a small company. Everything is as of **24 December 2026**; newer items go into our [AI news feed](/en/blog/news).
 
 ## New AI models in December: GPT-6.3 Astra, Claude 5.6 and Gemini Helium
 
@@ -62,7 +83,7 @@ Anthropic is heading the same way: on 10 December Claude Duet, an agent for ever
 
 ## AI search: Google shows clicks from AI answers
 
-Since 1 December, the Search Console report on generative AI features has included **clicks and CTR**. Before that it showed only impressions, so site owners knew they'd been mentioned but not whether anyone came.
+Since 1 December, the [Search Console report](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights) on generative AI features has included **clicks and CTR**. Before that it showed only impressions, so site owners knew they'd been mentioned but not whether anyone came.
 
 Open the report and see which pages AI cites. If none of your services are among them, start with our article on [AI search optimization](/en/blog/ai-search-optimization-geo).
 
