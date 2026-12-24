@@ -5,6 +5,7 @@ import { LABELS, alternates, breadcrumbLd, defaultOgImage, ldJson, localized, og
 import { BASEURL } from "@/app/lib/constances";
 import { CASES } from "@/app/content/project-cases";
 import { projectMeta } from "@/app/lib/project-meta";
+import { localPrices } from "@/app/lib/uah";
 import StoryblokStory from "@storyblok/react/story";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -135,7 +136,7 @@ async function fetchData(locale: string, slug: string) {
   if (!res.ok) throw new Error(`Failed to fetch project: ${slug}`);
   const json = await res.json();
   const story = stripEmojiDeep(applyOverrides(mergeRels(json.story, json.rels), locale));
-  return { data: { story } };
+  return { data: { story: await localPrices(story, locale) } };
 }
 
 /** Article + FAQPage structured data for a case study. */

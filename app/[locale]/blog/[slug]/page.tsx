@@ -18,6 +18,7 @@ import {
 } from "@/app/lib/blog";
 import { PUBLISHER, articleAlternates, blogUrl, crumbs } from "@/app/lib/blog-seo";
 import { ldJson } from "@/app/lib/seo";
+import { localPrices } from "@/app/lib/uah";
 import ToolIcons from "@/app/components/Blog/ToolIcons";
 import ShareBar from "@/app/components/Blog/ShareBar";
 import ChatbotCalculator from "@/app/components/Blog/ChatbotCalculator";
@@ -46,10 +47,11 @@ export function generateStaticParams() {
   return BLOG_LOCALES.flatMap((locale) => getArticles(locale).map((a) => ({ locale, slug: a.slug })));
 }
 
-export function generateMetadata({ params }: { params: { locale: string; slug: string } }): Metadata {
+export async function generateMetadata({ params }: { params: { locale: string; slug: string } }): Promise<Metadata> {
   const locale = asLocale(params.locale) || "uk";
-  const a = getArticle(params.slug, locale);
-  if (!a) return {};
+  const found = getArticle(params.slug, locale);
+  if (!found) return {};
+  const a = await localPrices(found, locale);
   const t = BLOG_T[locale];
   const path = blogPath(locale, `/blog/${a.slug}`);
   const cover = coverUrl(a.slug, locale);
@@ -77,8 +79,9 @@ export function generateMetadata({ params }: { params: { locale: string; slug: s
 
 export default async function ArticlePage({ params }: { params: { locale: string; slug: string } }) {
   const locale = asLocale(params.locale);
-  const a = locale ? getArticle(params.slug, locale) : undefined;
-  if (!locale || !a) notFound();
+  const found = locale ? getArticle(params.slug, locale) : undefined;
+  if (!locale || !found) notFound();
+  const a = await localPrices(found, locale);
   const t = BLOG_T[locale];
   const cat = getCategory(a.category, locale)!;
   const path = blogPath(locale, `/blog/${a.slug}`);

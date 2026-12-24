@@ -1,3 +1,5 @@
+import { localPrices } from "@/app/lib/uah";
+import { nbuRate } from "@/app/components/PromoPrice/promo";
 import StoryblokStory from "@storyblok/react/story";
 import { AI_FAQ, AI_SLUG, aiRelatedProjectSlugs, aiServiceMeta, aiServiceStory } from "@/app/content/ai-automation";
 import { TG_FAQ, TG_SLUG, tgRelatedProjectSlugs, tgServiceMeta, tgServiceStory } from "@/app/content/telegram-bots";
@@ -44,7 +46,11 @@ function mergeRels(story: any, rels: any[]) {
 
 export const revalidate = 600;
 
-export async function generateMetadata({ params }: any) {
+export async function generateMetadata(props: any): Promise<Metadata> {
+  return localPrices(await pageMeta(props), props.params.locale || "uk");
+}
+
+async function pageMeta({ params }: any): Promise<Metadata> {
   const locale = params.locale || "uk";
   if (SUB_BY_SLUG[params.slug] || params.slug === TG_SLUG) {
     const m = params.slug === TG_SLUG ? tgServiceMeta(locale) : subMeta(SUB_BY_SLUG[params.slug], locale);
@@ -141,6 +147,8 @@ export async function generateStaticParams() {
 export default async function ServicePage({ params: { locale, slug } }: any) {
   try {
     const { data } = await fetchData(locale, slug);
+    data.story = await localPrices(data.story, locale);
+    const uahRate = locale === "en" ? undefined : await nbuRate();
     const content = data.story.content;
     const name = content.title;
     const path = `/services/${slug}`;
@@ -151,7 +159,7 @@ export default async function ServicePage({ params: { locale, slug } }: any) {
       <>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={ldJson([
+          dangerouslySetInnerHTML={ldJson(await localPrices([
             serviceLd({
               name,
               description:
@@ -159,6 +167,7 @@ export default async function ServicePage({ params: { locale, slug } }: any) {
               path,
               locale,
               minPrice: PRICES[slug]?.min,
+              uahRate,
               offers,
             }),
             breadcrumbLd(
@@ -183,7 +192,7 @@ export default async function ServicePage({ params: { locale, slug } }: any) {
                   },
                 ]
               : []),
-          ])}
+          ], locale))}
         />
         {isPromo && <PromoBar locale={locale} />}
         <StoryblokStory story={data.story} />

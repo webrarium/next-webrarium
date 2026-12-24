@@ -18,6 +18,8 @@ export async function nbuRate(): Promise<number> {
   return 45;
 }
 
-export const regularUah = (rate: number) => Math.round((PROMO.usdBase * rate) / 10) * 10;
+export const regularUah = (rate: number) => Math.round((PROMO.usdBase * rate) / 100) * 100;
 export const promoActive = (now = Date.now()) => now < Date.parse(PROMO.until);
+/** New Year price for the English page, in dollars. */
+export const promoUsd = (rate: number) => Math.round(PROMO.promoUah / rate);
 export const fmtUah = (n: number) => n.toLocaleString("uk-UA").replace(/\u00a0/g, " ") + " грн";
