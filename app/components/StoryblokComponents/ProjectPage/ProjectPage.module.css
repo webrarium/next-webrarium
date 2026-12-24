@@ -369,3 +369,13 @@ a.pin:hover { background: #507a49; border-color: #507a49; color: #fff; }
 	padding: 1.25rem; border-radius: calc(var(--border-radius) * 1.2); border: 1px solid rgba(255, 255, 255, 0.14);
 }
 .project_page :global([class*="service_need_card__"]) :global([class*="divider"]) { display: none; }
+
+/* key results: a long word in the heading never leaves its card */
+.projects_results_card { container-type: inline-size; min-width: 0; }
+.projects_results_card h3 { font-size: clamp(18px, 10cqi, 32px); line-height: 1.15; overflow-wrap: break-word; }
+/* five cards: 3 + 2 instead of five narrow columns */
+@media (min-width: 1000px) {
+	.project_results_grid:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, 1fr); }
+	.project_results_grid:has(> :nth-child(5):last-child) > * { grid-column: span 2; }
+	.project_results_grid:has(> :nth-child(5):last-child) > :nth-child(n + 4) { grid-column: span 3; }
+}
