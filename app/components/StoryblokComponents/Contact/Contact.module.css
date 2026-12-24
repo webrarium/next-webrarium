@@ -37,21 +37,57 @@
 .field label {
   padding-left: 1rem;
 }
+.field input::placeholder,
+.field textarea::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+  opacity: 1;
+}
+.field input,
+.field textarea {
+  font: inherit;
+  width: 100%;
+}
+.field [aria-invalid="true"] {
+  border-color: #ff9c8f;
+}
+.error {
+  color: #ff9c8f;
+  padding: 0.5rem 0 0 1rem;
+}
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: var(--spacing);
+}
 .form_submit {
-  height: 3rem;
-  padding: 1rem 4rem;
+  padding: 1.05rem 2.25rem;
   appearance: none;
-  border: 1px solid rgb(var(--foreground-rgb));
-  border-radius: calc(var(--border-radius) / 2);
-  background: transparent;
-  transition: all 0.2s ease;
-  transform-origin: left;
+  border: 0;
+  border-radius: 50px;
+  background: #8fbf87;
+  color: #10200d;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.05rem;
+  transition: background 0.2s ease, transform 0.2s ease;
   cursor: pointer;
-  color: inherit;
 }
 .form_submit:hover {
-  background: rgb(var(--background-end-rgb));
-  transform: scale(1.05);
+  background: #a9d3a1;
+  transform: translateY(-2px);
+}
+.form_submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+.note {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.75);
+}
+.note a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .submit {
   display: flex;
@@ -59,9 +95,8 @@
   flex-wrap: wrap;
 }
 .submit small {
-  color: var(--main-color);
+  color: #8fbf87;
   padding: 1rem;
-  text-wrap: nowrap;
 }
 .form_right {
   display: flex;

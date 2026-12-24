@@ -77,3 +77,4 @@
 .more { color: #8fbf87; white-space: nowrap; }
 .service_card:hover .tool { background: white; }
 .service_card:hover .more { color: white; }
+.service_card .price { margin: 0; font-weight: 700; }

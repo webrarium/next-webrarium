@@ -8,6 +8,7 @@ import {
   looksLikeSpam,
 } from "@/app/utils/form-guard";
 import { sendLead } from "@/app/utils/desk";
+import { goodContact, isEmail } from "@/app/utils/contact";
 
 export const dynamic = "force-dynamic";
 
@@ -29,14 +30,17 @@ export async function POST(request: NextRequest) {
   } catch {
     return NextResponse.json({ error: "Invalid form data" }, { status: 400 });
   }
-  const { email, name, message, honeypot, token } = body || {};
+  const { name, message, honeypot, token } = body || {};
+  // a phone, an email or a Telegram handle; pages opened before this change still send `email`
+  const rawContact = body?.contact ?? body?.email;
+  const contact = typeof rawContact === "string" ? rawContact.replace(/[\r\n]+/g, " ").trim() : "";
 
   if (honeypot) {
     return NextResponse.json({ error: "Rejected" }, { status: 400 });
   }
   if (
     typeof name !== "string" || !name.trim() || name.length > 200 ||
-    typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+    contact.length > 200 || !goodContact(contact) ||
     typeof message !== "string" || !message.trim() || message.length > 5000
   ) {
     return NextResponse.json({ error: "Invalid form data" }, { status: 400 });
@@ -51,8 +55,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Too many links" }, { status: 400 });
   }
   // Gibberish bot submissions: pretend success so the bot has nothing to adjust to, send nothing.
-  if (looksLikeSpam(name, email, message)) {
-    console.warn("contact form: spam dropped", { email });
+  if (looksLikeSpam(name, contact, message)) {
+    console.warn("contact form: spam dropped");
     return NextResponse.json({ message: "Email sent" });
   }
 
@@ -77,9 +81,9 @@ export async function POST(request: NextRequest) {
     from: process.env.MY_EMAIL,
     to: process.env.MY_EMAIL,
     // cc: email, (uncomment this line if you want to send a copy to the sender)
-    replyTo: email,
-    subject: `Message from ${name.slice(0, 100)} (${email})`,
-    text: message,
+    ...(isEmail(contact) ? { replyTo: contact } : {}),
+    subject: `Message from ${name.replace(/[\r\n]+/g, " ").slice(0, 100)} (${contact})`,
+    text: `${message}\n\n${name}\n${contact}`,
   };
 
   const sendMailPromise = () =>
@@ -96,7 +100,7 @@ export async function POST(request: NextRequest) {
   // The same message also becomes a lead in the helpdesk. One of the two is enough for the visitor.
   const [mail, lead] = await Promise.all([
     sendMailPromise().then(() => true, (err) => (console.error("contact form: email failed", err), false)),
-    sendLead(request, { message: message.trim(), contact: email.trim(), name: name.trim().slice(0, 100), kind: "form" }),
+    sendLead(request, { message: message.trim(), contact, name: name.trim().slice(0, 100), kind: "form" }),
   ]);
   if (mail || lead === "ok") return NextResponse.json({ message: "Email sent" });
   return NextResponse.json({ error: "Could not send" }, { status: 500 });

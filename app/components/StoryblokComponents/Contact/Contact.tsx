@@ -8,19 +8,58 @@ import Link from "next/link";
 import SocialLinks from "@/app/components/Social/SocialLinks";
 import { useState, useEffect, useRef } from "react";
 import { sendGAEvent } from "@next/third-parties/google";
+import { useParams } from "next/navigation";
+import { goodContact } from "@/app/utils/contact";
 
 export type FormData = {
   name: string;
-  email: string;
+  contact: string;
   message: string;
   honeypot: any;
   token?: string;
 };
 
+const TEXT = {
+  uk: {
+    message: "Що потрібно зробити?",
+    messagePh: "Наприклад: щодня вручну створюємо ТТН і копіюємо замовлення в таблицю",
+    name: "Як вас звати?",
+    contact: "Куди відповісти?",
+    contactPh: "Телефон, @telegram або пошта",
+    send: "Надіслати задачу",
+    sending: "Надсилаємо…",
+    note: "Прочитає жива людина. Перша розмова, 30 хвилин, безкоштовна.",
+    privacy: "Надсилаючи, ви погоджуєтесь із",
+    policy: "політикою приватності",
+    errMessage: "Напишіть кілька слів про задачу.",
+    errName: "Напишіть, як до вас звертатися.",
+    errContact: "Залиште телефон, пошту або Telegram, щоб ми могли відповісти.",
+    fail: "Не вдалося надіслати повідомлення. Напишіть нам на wewebrarium@gmail.com",
+  },
+  en: {
+    message: "What do you need done?",
+    messagePh: "For example: we create shipping labels by hand and copy orders into a spreadsheet every day",
+    name: "What's your name?",
+    contact: "Where should we reply?",
+    contactPh: "Phone, @telegram or email",
+    send: "Send the task",
+    sending: "Sending…",
+    note: "A real person will read it. The first 30-minute call is free.",
+    privacy: "By sending you agree to the",
+    policy: "privacy policy",
+    errMessage: "Write a few words about the task.",
+    errName: "Tell us how to address you.",
+    errContact: "Leave a phone, email or Telegram so we can reply.",
+    fail: "Could not send the message. Please write to wewebrarium@gmail.com",
+  },
+};
+
 const Contact = ({ blok }: { blok: any }) => {
   const [submitted, setSubmitted] = useState<string>();
   const [sending, setSending] = useState(false);
-  const { register, handleSubmit, reset } = useForm<FormData>();
+  const en = useParams()?.locale === "en";
+  const t = en ? TEXT.en : TEXT.uk;
+  const { register, handleSubmit, reset, formState: { errors } } = useForm<FormData>();
   // signed token from the server, issued when the form is shown (the server rejects bots without it)
   const token = useRef<string>();
   const loadToken = () =>
@@ -46,15 +85,11 @@ const Contact = ({ blok }: { blok: any }) => {
         reset();
         loadToken();
       } else {
-        setSubmitted((document.documentElement.lang === "en"
-        ? "Could not send the message. Please write to wewebrarium@gmail.com"
-        : "Не вдалося надіслати повідомлення. Напишіть нам на wewebrarium@gmail.com"));
+        setSubmitted(t.fail);
       }
     } catch (error) {
       console.error(error);
-      setSubmitted((document.documentElement.lang === "en"
-        ? "Could not send the message. Please write to wewebrarium@gmail.com"
-        : "Не вдалося надіслати повідомлення. Напишіть нам на wewebrarium@gmail.com"));
+      setSubmitted(t.fail);
     } finally {
       setSending(false);
     }
@@ -77,41 +112,55 @@ const Contact = ({ blok }: { blok: any }) => {
                 {...register("honeypot")}
               />
               <div className={styles.field}>
-                <label htmlFor="name">{blok.name_label}</label>
-                <input
-                  type="text"
-                  {...register("name", { required: true })}
-                  id="name"
-                  autoComplete="name"
-                />
-              </div>
-              <div className={styles.field}>
-                <label htmlFor="email">{blok.email_label}</label>
-                <input
-                  type="email"
-                  {...register("email", { required: true })}
-                  id="email"
-                  autoComplete="email"
-                />
-              </div>
-              <div className={styles.field}>
-                <label htmlFor="message">{blok.message_label}</label>
+                <label htmlFor="message">{t.message}</label>
                 <textarea
-                  rows={4}
-                  {...register("message", { required: true })}
+                  {...register("message", { validate: (v) => v.trim().length > 1 })}
                   id="message"
-                ></textarea>
+                  rows={4}
+                  placeholder={t.messagePh}
+                  aria-invalid={!!errors.message}
+                  aria-describedby={errors.message ? "message-error" : undefined}
+                />
+                {errors.message ? <small className={styles.error} id="message-error" role="alert">{t.errMessage}</small> : null}
+              </div>
+              <div className={styles.row}>
+              <div className={styles.field}>
+                <label htmlFor="name">{t.name}</label>
+                <input
+                  {...register("name", { validate: (v) => !!v.trim() })}
+                  id="name"
+                  type="text"
+                  autoComplete="name"
+                  aria-invalid={!!errors.name}
+                  aria-describedby={errors.name ? "name-error" : undefined}
+                />
+                {errors.name ? <small className={styles.error} id="name-error" role="alert">{t.errName}</small> : null}
+              </div>
+              <div className={styles.field}>
+                <label htmlFor="contact">{t.contact}</label>
+                <input
+                  {...register("contact", { validate: goodContact })}
+                  id="contact"
+                  type="text"
+                  autoComplete="tel"
+                  autoCapitalize="none"
+                  placeholder={t.contactPh}
+                  aria-invalid={!!errors.contact}
+                  aria-describedby={errors.contact ? "contact-error" : undefined}
+                />
+                {errors.contact ? <small className={styles.error} id="contact-error" role="alert">{t.errContact}</small> : null}
+              </div>
               </div>
               <div className={styles.submit}>
-                <button
-                  className={styles.form_submit}
-                  type="submit"
-                  id="form_submit_btn"
-                >
-                  {sending ? blok.message_sending : blok.button_txt}
+                <button className={styles.form_submit} type="submit" id="form_submit_btn" disabled={sending}>
+                  {sending ? t.sending : t.send}
                 </button>
-                {submitted ? <small>{submitted}</small> : null}
+                {submitted ? <small role="status">{submitted}</small> : null}
               </div>
+              <p className={styles.note}>
+                {t.note} {t.privacy}{" "}
+                <a href={en ? "/en/privacy-policy" : "/privacy-policy"} target="_blank" rel="noreferrer">{t.policy}</a>.
+              </p>
             </form>
           </div>
           <div className={styles.form_right}>

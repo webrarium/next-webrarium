@@ -9,72 +9,46 @@
   }
 }
 .work_tl_card {
-  cursor: pointer;
   width: 100%;
   position: relative;
-  padding: 10rem 2rem;
-  perspective: 1000px;
-  transform-style: preserve-3d;
 }
-
-.back,
 .front {
-  padding: var(--card-padding);
   display: flex;
-  text-align: center;
-  justify-content: flex-start;
-  align-items: center;
-  position: absolute;
-  height: 100%;
-  width: 100%;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  transition: ease-in-out 400ms;
-  top: 0;
-  left: 0;
-  z-index: 1;
-}
-.front {
-  overflow: hidden;
+  flex-direction: column;
+  gap: 1.25rem;
   font-size: 1.5rem;
-  /* font-size: clamp(22px, 3vw, 40px); */
+  line-height: 1.2;
   font-weight: 700;
 }
-
 .back {
-  background: var(--main-color);
-  transform: rotateY(-180deg);
-  color: rgb(var(--background-end-rgb));
-  color: white;
-  border-radius: var(--border-radius);
-}
-
-.work_tl_card:hover .back {
-  transform: rotateY(0deg);
-}
-.work_tl_card:hover .front {
-  transform: rotateY(180deg);
+  padding-top: 1.25rem;
+  line-height: 1.55;
+  opacity: 0.85;
 }
 .line,
 .line_end {
-  position: absolute;
-  bottom: 10%;
-  transition: ease-in-out 400ms;
-  max-width: 80%;
+  max-width: 85%;
 }
 .line path,
 .line_end path {
   fill: rgb(var(--foreground-rgb));
 }
-.work_tl_card:hover .line {
-  transform: rotateY(180deg);
-}
-
 .work_tl_card:last-child .line {
   display: none;
 }
 .work_tl_card:not(:last-child) .line_end {
   display: none;
+}
+@media (min-width: 841px) {
+  /* titles of one or two lines keep the arrows on one level */
+  .front > div {
+    min-height: 2.4em;
+    display: flex;
+    align-items: flex-end;
+  }
+  .worktl_cards_wrp {
+    gap: 2rem;
+  }
 }
 @media (max-width: 840px) {
   .worktl_cards_wrp {
@@ -83,37 +57,16 @@
   .work_tl_card {
     padding: 1rem 0 1rem 40px;
   }
-  .back,
-  .front {
-    position: static;
-    transform: none;
-    flex-direction: column;
-    background: none;
-    color: inherit;
-    align-items: flex-start;
-    text-align: left;
-    height: auto;
-    padding: 0;
-  }
   .back {
     padding-top: 1rem;
   }
   .line,
   .line_end {
+    position: absolute;
     transform: rotate(90deg);
     left: 10px;
     top: 10px;
     transform-origin: 0%;
     width: 100px;
-  }
-  .work_tl_card:hover .back {
-    transform: none;
-  }
-  .work_tl_card:hover .front {
-    transform: none;
-  }
-  .work_tl_card:hover .line,
-  .work_tl_card:hover .line_end {
-    transform: rotate(90deg);
   }
 }

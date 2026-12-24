@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import { sendGAEvent } from "@next/third-parties/google";
 import styles from "./Ask.module.css";
+import { goodContact } from "@/app/utils/contact";
 import { useDictation } from "./useDictation";
 
 const TEXT = {
@@ -31,7 +32,6 @@ const TEXT = {
     err: { unsupported: "This browser can't record sound. Please type instead.", denied: "Allow microphone access or type instead.", failed: "Could not recognise it. Try again or type instead.", empty: "We didn't hear any words. Try again.", busy: "Dictation is overloaded right now. Please type instead." },
   },
 };
-const goodContact = (s: string) => /[^\s@]+@[^\s@]+\.[^\s@]+/.test(s) || /@[A-Za-z0-9_]{4,}/.test(s) || /t\.me\/\w{4,}/i.test(s) || s.replace(/\D/g, "").length >= 9;
 
 /** "Ask Anything": a visitor types or dictates a request, it becomes a lead in the Webrarium helpdesk. */
 export default function AskWidget() {

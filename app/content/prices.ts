@@ -5,6 +5,7 @@ const SITES: Price = { min: 300, uk: "Лендінг від $300 · корпор
 const SCENARIO: Price = { min: 250, uk: "Від $250 за сценарій", en: "From $250 per scenario" };
 const BOT: Price = { min: 600, uk: "Від $600", en: "From $600" };
 const STORE: Price = { min: 1400, uk: "Від $1 400", en: "From $1,400" };
+const ADS: Price = { min: 300, uk: "Від $300 на місяць за канал", en: "From $300 a month per channel" };
 
 export const PRICES: Record<string, Price> = {
   "landing-page": { min: 300, uk: "Від $300", en: "From $300" },
@@ -37,5 +38,15 @@ export const PRICES: Record<string, Price> = {
   "zapier-automation": SCENARIO,
   "n8n-automation": SCENARIO,
   "shopify-nova-poshta-automation": { min: 500, uk: "Від $500", en: "From $500" },
+  "business-automation": SCENARIO,
+  "online-store": STORE,
+  "company-websites": SITES,
+  "digital-advertising": ADS,
+  "google-ads": ADS,
+  "meta-ads": ADS,
+  "linkedin-ads": ADS,
+  "product-design": { min: 500, uk: "Дизайн лендінгу від $500 · мобільного застосунку від $2 000", en: "Landing page design from $500 · mobile app design from $2,000" },
+  "website-ux-ui-design": { min: 500, uk: "Дизайн лендінгу від $500", en: "Landing page design from $500" },
+  "mobile-app-design": { min: 2000, uk: "Від $2 000", en: "From $2,000" },
   "ai-automation": { min: 250, uk: "Чат-бот від $600 · автоматизація від $250 за сценарій", en: "Chatbot from $600 · automation from $250 per scenario" },
 };

@@ -5,6 +5,7 @@ import styles from "@/app/components/StoryblokComponents/Services/Services.modul
 import { useEffect, useState } from "react";
 import { SERVICE_CARDS } from "@/app/content/service-cards";
 import { TOOLS } from "@/app/lib/blog-tools";
+import { PRICES } from "@/app/content/prices";
 import { useParams } from "next/navigation";
 
 export default function ServicesGrid({ blok }: { blok: any }) {
@@ -51,6 +52,7 @@ function ServiceCard({ blok, index }: { blok: any; index: number }) {
   const slug = String(blok.full_slug || "").split("/").filter(Boolean).pop() || "";
   const card = SERVICE_CARDS[slug];
   const tools = (card?.tools || []).map((k) => TOOLS[k]).filter(Boolean);
+  const price = PRICES[slug] && (en ? PRICES[slug].en : PRICES[slug].uk).split(" · ")[0];
   return (
     <Link href={`/${blok.full_slug}`} className={styles.service_link}>
       <div className={styles.service_card}>
@@ -59,6 +61,7 @@ function ServiceCard({ blok, index }: { blok: any; index: number }) {
         <div className={styles.description}>
           {card ? <p>{en ? card.text.en : card.text.uk}</p> : render(blok.content.description)}
         </div>
+        {price ? <p className={styles.price}>{price}</p> : null}
         <div className={styles.foot}>
           <span className={styles.tools}>
             {tools.map((tool) => (

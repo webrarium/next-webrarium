@@ -2,9 +2,6 @@
   columns: 280px 3;
   gap: var(--spacing);
 }
-.card_title {
-  margin: auto;
-}
 .testimonial_card {
   border: 1px solid rgb(var(--foreground-rgb));
   border-radius: var(--border-radius);
@@ -46,4 +43,29 @@
 }
 .testimonial_card a:hover svg {
   transform: scale(1.05);
+}
+/* first three reviews, side by side */
+.short {
+  columns: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  align-items: start;
+}
+.short > :nth-child(n + 4) {
+  display: none;
+}
+.more {
+  appearance: none;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50px;
+  color: inherit;
+  font: inherit;
+  padding: 0.9rem 1.6rem;
+  margin-top: 0.5rem;
+  cursor: pointer;
+}
+.more:hover {
+  border-color: #8fbf87;
+  color: #8fbf87;
 }
