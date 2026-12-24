@@ -5,6 +5,7 @@ import { sendGAEvent } from "@next/third-parties/google";
 import styles from "./Ask.module.css";
 import { goodContact } from "@/app/utils/contact";
 import { useDictation } from "./useDictation";
+import { EMAIL } from "@/app/lib/email";
 
 const TEXT = {
   uk: {
@@ -14,7 +15,7 @@ const TEXT = {
     cancel: "Скасувати", done: "Готово", wait: "Розпізнаємо голос…",
     contact: "Куди відповісти?", contactPh: "Телефон, пошта або @telegram", send: "Надіслати", sending: "Надсилаємо…",
     noText: "Напишіть або надиктуйте, що потрібно.", noContact: "Залиште телефон, пошту або Telegram, щоб ми могли відповісти.",
-    fail: "Не вдалося надіслати. Спробуйте ще раз або напишіть на wewebrarium@gmail.com", limit: "Забагато звернень поспіль. Спробуйте трохи пізніше або напишіть на wewebrarium@gmail.com",
+    fail: `Не вдалося надіслати. Спробуйте ще раз або напишіть на ${EMAIL}`, limit: `Забагато звернень поспіль. Спробуйте трохи пізніше або напишіть на ${EMAIL}`,
     okTitle: "Дякуємо, отримали!", ok: "Прочитаємо й відповімо туди, куди ви попросили:", more: "Написати ще",
     privacy: "Надсилаючи, ви погоджуєтесь із", policy: "політикою приватності",
     err: { unsupported: "Цей браузер не вміє записувати звук. Напишіть текстом.", denied: "Дозвольте доступ до мікрофона або напишіть текстом.", failed: "Не вдалося розпізнати. Спробуйте ще раз або напишіть текстом.", empty: "Не почули слів. Спробуйте ще раз.", busy: "Диктування зараз перевантажене. Напишіть, будь ласка, текстом." },
@@ -26,7 +27,7 @@ const TEXT = {
     cancel: "Cancel", done: "Done", wait: "Recognising your voice…",
     contact: "Where should we reply?", contactPh: "Phone, email or @telegram", send: "Send", sending: "Sending…",
     noText: "Type or dictate what you need.", noContact: "Leave a phone, email or Telegram so we can reply.",
-    fail: "Could not send it. Try again or write to wewebrarium@gmail.com", limit: "Too many messages in a row. Try a bit later or write to wewebrarium@gmail.com",
+    fail: `Could not send it. Try again or write to ${EMAIL}`, limit: `Too many messages in a row. Try a bit later or write to ${EMAIL}`,
     okTitle: "Thank you, we got it!", ok: "We will read it and reply to:", more: "Write another",
     privacy: "By sending you agree to the", policy: "privacy policy",
     err: { unsupported: "This browser can't record sound. Please type instead.", denied: "Allow microphone access or type instead.", failed: "Could not recognise it. Try again or type instead.", empty: "We didn't hear any words. Try again.", busy: "Dictation is overloaded right now. Please type instead." },

@@ -1,5 +1,6 @@
 import { roundUah } from "./uah";
 import { BASEURL } from "@/app/lib/constances";
+import { EMAIL } from "@/app/lib/email";
 
 export type Locale = "uk" | "en";
 
@@ -79,7 +80,7 @@ export function organizationLd(locale: string) {
       ? "Automate the boring. Grow the rest! Ukrainian studio for AI automation: chatbots and AI agents, Make, Zapier and n8n integrations, websites and Shopify stores."
       : "Автоматизуйте нудне. Розвивайте решту! Українська студія AI-автоматизації: чат-боти й AI-агенти, інтеграції в Make, Zapier і n8n, сайти та магазини на Shopify.",
     slogan: en ? "Automate the boring. Grow the rest!" : "Автоматизуйте нудне. Розвивайте решту!",
-    email: "wewebrarium@gmail.com",
+    email: EMAIL,
     telephone: "+380674614067",
     address: {
       "@type": "PostalAddress",
@@ -92,7 +93,7 @@ export function organizationLd(locale: string) {
     contactPoint: {
       "@type": "ContactPoint",
       telephone: "+380674614067",
-      email: "wewebrarium@gmail.com",
+      email: EMAIL,
       contactType: "customer service",
       availableLanguage: ["Ukrainian", "English"],
     },

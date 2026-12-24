@@ -1,5 +1,6 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from "crypto";
 import type { Locale } from "@/app/lib/blog";
+import { EMAIL } from "@/app/lib/email";
 
 /**
  * Weekly AI news by email. Subscribers live in the Neon project "webrarium-news" (table `subscribers`);
@@ -8,8 +9,7 @@ import type { Locale } from "@/app/lib/blog";
  * RESEND_API_KEY only needs sending access: here it sends that one email.
  */
 const SUBSCRIBERS = "https://br-dry-smoke-bh75nhhj-subscribers.compute.c-10.eu-central-1.aws.neon.tech/";
-const FROM = "Webrarium <hello@webrarium.com>";
-const REPLY_TO = "wewebrarium@gmail.com";
+const FROM = `Webrarium <${EMAIL}>`;
 const DAYS = 7;
 
 export const newsletterOn = () => !!process.env.RESEND_API_KEY;
@@ -71,7 +71,7 @@ export async function sendConfirmation(email: string, locale: Locale, origin: st
     body: JSON.stringify({
       from: FROM,
       to: [email],
-      reply_to: REPLY_TO,
+      reply_to: EMAIL,
       subject: m.subject,
       text: `${m.text}\n\n${url}\n\n${m.ignore}\n\nWebrarium\nhttps://webrarium.com`,
       html: `<!doctype html><html lang="${locale}"><body style="margin:0;padding:32px 16px;background:#f4f5f2;font-family:Arial,Helvetica,sans-serif;color:#1c1f1a"><div style="max-width:520px;margin:0 auto;padding:32px;background:#ffffff;border-radius:12px"><p style="margin:0 0 20px;font-size:18px;font-weight:bold">Webrarium</p><p style="margin:0 0 24px;font-size:16px;line-height:1.6">${m.text}</p><p style="margin:0 0 24px"><a href="${url}" style="display:inline-block;padding:14px 24px;background:#507a49;color:#ffffff;border-radius:8px;font-size:16px;text-decoration:none">${m.button}</a></p><p style="margin:0;font-size:14px;line-height:1.6;color:#5d6459">${m.ignore}</p></div></body></html>`,
