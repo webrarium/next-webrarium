@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import { Marked } from "marked";
+import { SERVICES_CATALOG } from "@/app/content/services-catalog";
 
 /**
  * Blog — Ukrainian articles live in /content/blog/*.md, English translations in
@@ -138,6 +139,7 @@ export type Article = {
   coverTitle?: string; // shorter text for the cover image
   faq: Faq[];
   related: string[];
+  service?: { name: string; path: string }; // narrower service for the CTA (frontmatter `service: /services/x`)
   tools: string[]; // optional frontmatter override of ARTICLE_TOOLS
   html: string;
   headings: Heading[];
@@ -203,6 +205,16 @@ function render(md: string) {
   return { html, headings };
 }
 
+/** Frontmatter dates arrive as Date objects; sorting, meta tags and JSON-LD need YYYY-MM-DD. */
+const isoDate = (d: unknown) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d));
+
+/** Name and localized path of a catalogue service, e.g. "/services/seo-promotion". */
+function narrowService(href: string | undefined, locale: Locale) {
+  if (!href) return undefined;
+  const item = SERVICES_CATALOG.flatMap((g) => g.items).find((x) => x.href === href);
+  return item && { name: item.name[locale], path: blogPath(locale, href) };
+}
+
 const cache: Partial<Record<Locale, Article[]>> = {};
 
 export function getArticles(locale: Locale = "uk"): Article[] {
@@ -227,18 +239,19 @@ export function getArticles(locale: Locale = "uk"): Article[] {
         description: data.description,
         category: data.category,
         keywords: data.keywords || [],
-        date: String(data.date),
-        updated: String(data.updated || data.date),
+        date: isoDate(data.date),
+        updated: isoDate(data.updated || data.date),
         coverTitle: data.coverTitle,
         faq: data.faq || [],
         related: data.related || [],
+        service: narrowService(data.service, locale),
         tools: data.tools || [],
         html,
         headings,
         readingMinutes: Math.max(3, Math.round(words / (locale === "en" ? 220 : 180))),
       } as Article;
     })
-    .sort((a, b) => (a.date < b.date ? 1 : -1));
+    .sort((a, b) => b.date.localeCompare(a.date));
   cache[locale] = list;
   return list;
 }

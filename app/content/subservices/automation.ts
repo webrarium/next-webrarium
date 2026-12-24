@@ -164,7 +164,7 @@ export const AUTOMATION_SUBS: Sub[] = [
         "What if the CRM lacks the integration we need?", "Most modern CRMs have an API. We write a custom integration or use Make, Zapier or n8n as a bridge."),
     ],
     pins: ["make", "n8n", "instagram", "telegram", "shopify"],
-    articles: ["shcho-take-crm-systema", "chomu-vidmovytysia-vid-bitrix24", "vidstezhennia-zaiavok-ga4"],
+    articles: ["shcho-take-crm-systema", "mcp-shcho-tse", "chomu-vidmovytysia-vid-bitrix24"],
   },
   {
     slug: "shopify-nova-poshta-automation",

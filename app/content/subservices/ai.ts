@@ -225,11 +225,11 @@ export const AI_SUBS: Sub[] = [
         "Won't customers dislike talking to AI?", "The agent writes naturally and doesn't pretend to be human. What matters is that it answers instantly and to the point, and a person joins at the right moment."),
       q("Як агент знає наші ціни й умови?", "Ми збираємо базу знань з прайсів, умов і типових відповідей ваших менеджерів. Агент спирається лише на неї.",
         "How does the agent know our prices and terms?", "We build a knowledge base from your price lists, terms and your managers' typical answers. The agent relies only on it."),
-      q("З якою CRM можна інтегрувати?", "З будь-якою, що має API: HubSpot, Salesforce, Pipedrive, KeyCRM, Bitrix24 та іншими, або з Google Sheets, якщо CRM ще немає.",
+      q("З якою CRM можна інтегрувати?", "З будь-якою, що має API: HubSpot, Salesforce, Pipedrive, KeyCRM та іншими, або з Google Sheets, якщо CRM ще немає.",
         "Which CRM can it integrate with?", "Any CRM with an API: HubSpot, Salesforce, Pipedrive, KeyCRM and others, or Google Sheets if you don't have a CRM yet."),
     ],
     pins: ["claude", "chatgpt", "googlegemini", "telegram", "googlecalendar"],
-    articles: ["ai-agent-vs-chatbot", "claude-chatgpt-gemini-dlia-biznesu", "avtomatyzatsiia-biznes-protsesiv-za-dopomohoiu-shi"],
+    articles: ["shcho-vmiiut-ai-ahenty", "ai-agent-vs-chatbot", "bezpeka-ai-ahentiv"],
     calc: "chatbot",
   },
   {
@@ -299,7 +299,7 @@ export const AI_SUBS: Sub[] = [
         "Is customer data stored in the model?", "No, the business APIs of Claude, OpenAI and Google don't use your data for training. We pass the model only what the answer needs."),
     ],
     pins: ["claude", "chatgpt", "shopify", "novaposhta", "telegram"],
-    articles: ["telegram-bot-nova-poshta", "ai-agent-vs-chatbot", "shopify-nova-poshta-monobank-avtomatyzatsiia"],
+    articles: ["shcho-vmiiut-ai-ahenty", "ai-agent-vs-chatbot", "telegram-bot-nova-poshta"],
     calc: "chatbot",
   },
   {
@@ -369,7 +369,7 @@ export const AI_SUBS: Sub[] = [
         "OCR service or an LLM?", "For one stable template OCR is often enough. With many suppliers and formats an LLM is cheaper to maintain because it doesn't need a setup per template."),
     ],
     pins: ["claude", "chatgpt", "googlesheets", "make", "n8n"],
-    articles: ["avtomatyzatsiia-biznes-protsesiv-za-dopomohoiu-shi", "make-zapier-n8n-shcho-obraty", "claude-chatgpt-gemini-dlia-biznesu"],
+    articles: ["avtomatyzatsiia-biznes-protsesiv-za-dopomohoiu-shi", "bezpeka-ai-ahentiv", "shcho-vmiiut-ai-ahenty"],
   },
   {
     slug: "ai-team-assistant",
@@ -436,6 +436,6 @@ export const AI_SUBS: Sub[] = [
         "Why not just ChatGPT Team?", "ChatGPT Team doesn't know your systems. A custom assistant works with your CRM, sheets and permissions and lives in your work messenger."),
     ],
     pins: ["claude", "chatgpt", "telegram", "googlesheets"],
-    articles: ["claude-chatgpt-gemini-dlia-biznesu", "avtomatyzatsiia-biznes-protsesiv-za-dopomohoiu-shi"],
+    articles: ["ai-asystent-baza-znan", "mcp-shcho-tse", "claude-chatgpt-gemini-dlia-biznesu"],
   },
 ];

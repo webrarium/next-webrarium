@@ -25,6 +25,18 @@
 - [Website for Vyshyti Bolem Human Rights Organization](https://webrarium.com/en/projects/website-development-for-a-nonprofit-organization): Website for a nonprofit documenting sexual violence by Russian occupiers through embroidered towels. Emotional content, modern design, interactive elements. Live: vyshyti-bolem.in.ua
 - [4700+ Contacts in 6 Months — 100% LIFE Clinic](https://webrarium.com/en/projects/website-development-for-the-100-life-clinic-network): Website and advertising for the 100% LIFE medical clinic network. Design, Webflow, SEO, and ads generated 4700+ contacts. Live: 100percentlife.clinic
 
+## Blog
+
+- [All articles](https://webrarium.com/en/blog): Practical articles on AI, automation, e-commerce, websites and ads
+- [What is MCP](https://webrarium.com/en/blog/what-is-mcp): how AI apps connect to a CRM, inbox and store, and when it isn't needed
+- [What AI agents can do in 2026](https://webrarium.com/en/blog/what-ai-agents-can-do): uses, limits and independent test data
+- [AI agent security](https://webrarium.com/en/blog/ai-agent-security): prompt injection, permissions table and a launch checklist
+- [AI assistant and knowledge base for teams](https://webrarium.com/en/blog/ai-assistant-knowledge-base): RAG, preparing documents, testing accuracy
+- [How to appear in ChatGPT and Google AI answers](https://webrarium.com/en/blog/ai-search-optimization-geo): GEO without myths
+- [AI news, December 2026](https://webrarium.com/en/blog/ai-news-december-2026): what matters for a small business
+- [AI agent vs chatbot](https://webrarium.com/en/blog/ai-agent-vs-chatbot): the difference in real scenarios
+- [Claude vs ChatGPT vs Gemini](https://webrarium.com/en/blog/claude-vs-chatgpt-vs-gemini-for-business): choosing a model for business
+
 ## Partners & Clients
 
 Webrarium has worked with organizations including UCU Business School (LvBS), PSPOH (Ukrainian Association of Pediatric Oncology and Hematology), Arterium, 100% Життя (100% LIFE), Tobi Mozhna jewelry, Balbyshev artist, Act for Health (Діємо для здоров'я), Institute of Mass Information (IMI), Center for Sociology of Law and Criminology (UCLCR), OneHealth, Luxury Retreat NM.

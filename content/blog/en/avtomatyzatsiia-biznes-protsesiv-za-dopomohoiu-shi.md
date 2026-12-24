@@ -7,7 +7,7 @@ coverTitle: "Business process automation with AI"
 category: automation
 date: 2026-11-28
 keywords: ["ai business process automation", "business process automation", "automation for small business", "ai automation examples", "business automation tools", "artificial intelligence for business"]
-related: ["make-zapier-n8n-shcho-obraty", "ai-agent-vs-chatbot", "shopify-nova-poshta-monobank-avtomatyzatsiia"]
+related: ["make-zapier-n8n-shcho-obraty", "shcho-vmiiut-ai-ahenty", "ai-asystent-baza-znan", "shopify-nova-poshta-monobank-avtomatyzatsiia"]
 faq:
   - q: "Which process should we automate first?"
     a: "The one that repeats most often and has a clear input and output: website leads, incoming email, order statuses, identical replies to customers. Count how many hours a week it takes. The process that costs the most time and has the simplest logic is your first candidate."
