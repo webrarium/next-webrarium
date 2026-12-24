@@ -28,14 +28,14 @@ export function generateMetadata({ params }: { params: { locale: string } }): Me
   };
 }
 
-export default function NewsPage({ params }: { params: { locale: string } }) {
+export default async function NewsPage({ params }: { params: { locale: string } }) {
   const locale = asLocale(params.locale);
   if (!locale) notFound();
   const t = BLOG_T[locale];
   const n = NEWS_T[locale];
-  const items = getNews(locale);
+  const items = await getNews(locale);
   const url = blogUrl(blogPath(locale, "/blog/news"));
-  const updated = newsUpdated();
+  const updated = await newsUpdated();
   const digests = getArticles(locale).filter((a) => a.id.startsWith("novyny-ai-")).slice(0, 2);
   return (
     <main className="container">

@@ -19,18 +19,45 @@ export type NewsItem = {
 
 const DIR = path.join(process.cwd(), "content/news");
 
-export function getNews(locale: Locale): NewsItem[] {
-  if (!fs.existsSync(DIR)) return [];
-  return fs
+/**
+ * Live items come from the Neon project "webrarium-news" (table `news`) through a public read-only
+ * function, so a scheduled task can publish without a deploy. An item there with the same id replaces
+ * the bundled one, and status "hidden" removes it.
+ */
+const FEED = "https://br-dry-smoke-bh75nhhj-news.compute.c-10.eu-central-1.aws.neon.tech/";
+type Raw = Omit<NewsItem, keyof NewsText> & Record<Locale, NewsText> & { status?: "published" | "hidden" };
+
+async function liveNews(): Promise<Raw[]> {
+  try {
+    const r = await fetch(FEED, { next: { revalidate: 1800 }, signal: AbortSignal.timeout(15000) });
+    if (!r.ok) throw new Error(`news feed ${r.status}`);
+    return await r.json();
+  } catch (e) {
+    // At build time fall back to the bundled items; later let the refresh fail, so Next keeps the last good page.
+    if (process.env.NEXT_PHASE === "phase-production-build" || process.env.NODE_ENV === "development") return [];
+    throw e;
+  }
+}
+
+export async function getNews(locale: Locale): Promise<NewsItem[]> {
+  const bundled: Raw[] = fs
     .readdirSync(DIR)
     .filter((f) => f.endsWith(".json"))
-    .flatMap((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")) as (Omit<NewsItem, keyof NewsText> & Record<Locale, NewsText>)[])
-    .map(({ uk, en, ...item }) => ({ ...item, ...(locale === "en" ? en : uk) }))
-    .sort((a, b) => b.date.localeCompare(a.date) || b.added.localeCompare(a.added));
+    .flatMap((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")));
+  const byId = new Map([...bundled, ...(await liveNews())].map((n) => [n.id, n]));
+  return Array.from(byId.values())
+    .filter((n) => n.status !== "hidden")
+    .map(({ uk, en, status, ...item }) => ({
+      ...item,
+      sources: item.sources.filter((s) => s.url.startsWith("https://")),
+      ...(locale === "en" ? en : uk),
+    }))
+    .sort((a, b) => b.date.localeCompare(a.date) || Date.parse(b.added) - Date.parse(a.added));
 }
 
 /** When the feed last changed, for the page header and the sitemap. */
-export const newsUpdated = () => getNews("uk").reduce((max, n) => (Date.parse(n.added) > Date.parse(max) ? n.added : max), "2026-12-24T00:00:00+02:00");
+export const newsUpdated = async () =>
+  (await getNews("uk")).reduce((max, n) => (Date.parse(n.added) > Date.parse(max) ? n.added : max), "2026-12-24T00:00:00+02:00");
 
 const lang = (l: Locale) => (l === "en" ? "en-GB" : "uk-UA");
 export const newsDay = (d: string, l: Locale) =>
