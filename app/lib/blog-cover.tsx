@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import fs from "fs";
 import path from "path";
 import { Locale, getArticle, getCategory } from "@/app/lib/blog";
-import { articleTools } from "@/app/lib/blog-tools";
+import { Tool, articleTools } from "@/app/lib/blog-tools";
 
 // Cover image for a blog article: hero image on the page, OG image and Twitter card.
 // Used by /api/blog-cover/[slug] (uk) and /api/blog-cover/en/[slug].
@@ -26,9 +26,15 @@ const PUPA = `data:image/svg+xml;utf8,${encodeURIComponent(
 
 export function renderCover(slug: string, locale: Locale) {
   const a = getArticle(slug, locale);
-  const cat = a ? getCategory(a.category, locale) : undefined;
-  const title = a?.coverTitle || a?.title || "Webrarium";
-  const tools = a ? articleTools(a.id, a.tools).slice(0, 5) : [];
+  return drawCover({
+    title: a?.coverTitle || a?.title || "Webrarium",
+    label: (a && getCategory(a.category, locale)?.name) || (locale === "en" ? "Blog" : "Блог"),
+    tools: a ? articleTools(a.id, a.tools).slice(0, 5) : [],
+    locale,
+  });
+}
+
+export function drawCover({ title, label, tools = [], locale }: { title: string; label: string; tools?: Tool[]; locale: Locale }) {
   return new ImageResponse(
     (
       <div
@@ -56,7 +62,7 @@ export function renderCover(slug: string, locale: Locale) {
                 fontSize: 28,
               }}
             >
-              {cat?.name || (locale === "en" ? "Blog" : "Блог")}
+              {label}
             </div>
             {tools.map((tool) => (
               <div

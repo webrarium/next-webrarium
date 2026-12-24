@@ -1,6 +1,6 @@
 import { SUBSERVICES } from "@/app/content/subservices";
 import { MetadataRoute } from "next";
-import { newsUpdated } from "@/app/lib/news";
+import { getNews, newsUpdated } from "@/app/lib/news";
 import { BASEURL } from "@/app/lib/constances";
 import { CATEGORIES, articlePath, getArticleById, getArticles } from "@/app/lib/blog";
 
@@ -81,6 +81,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const blog = [
     ...blogEntry("/blog", { uk: true, en: true }, now),
     ...blogEntry("/blog/news", { uk: true, en: true }, new Date(await newsUpdated()).toISOString()),
+    ...(await getNews("uk")).filter((n) => n.story).flatMap((n) => blogEntry(`/blog/news/${n.id}`, { uk: true, en: true }, new Date(n.added).toISOString())),
     ...CATEGORIES.flatMap((c) => blogEntry(`/blog/category/${c.slug}`, { uk: true, en: true }, now)),
     ...ids.flatMap(articleEntry),
   ];

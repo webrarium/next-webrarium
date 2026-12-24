@@ -165,7 +165,7 @@ function slugify(text: string) {
     .slice(0, 60);
 }
 
-function render(md: string) {
+export function render(md: string) {
   const headings: Heading[] = [];
   const marked = new Marked({
     renderer: {
