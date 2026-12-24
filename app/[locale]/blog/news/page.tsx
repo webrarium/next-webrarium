@@ -7,7 +7,7 @@ import ArticleCard from "@/app/components/Blog/ArticleCard";
 import BlogCats from "@/app/components/Blog/BlogCats";
 import { BLOG_LOCALES, BLOG_T, asLocale, blogPath, getArticles } from "@/app/lib/blog";
 import { PUBLISHER, blogAlternates, blogUrl, crumbs } from "@/app/lib/blog-seo";
-import { NEWS_T, getNews, newsDay, newsStamp, newsUpdated } from "@/app/lib/news";
+import { NEWS_T, getNews, newsDay, newsFeedUrl, newsPath, newsStamp, newsUpdated } from "@/app/lib/news";
 import { ldJson } from "@/app/lib/seo";
 
 export const dynamicParams = false;
@@ -22,7 +22,7 @@ export function generateMetadata({ params }: { params: { locale: string } }): Me
   return {
     title,
     description,
-    alternates: blogAlternates("/blog/news", locale),
+    alternates: { ...blogAlternates("/blog/news", locale), types: { "application/rss+xml": newsFeedUrl(locale) } },
     openGraph: { title, description, type: "website", locale: t.ogLocale, siteName: "Webrarium", url: blogPath(locale, "/blog/news"), images: t.ogImage },
     twitter: { card: "summary_large_image", title, description, images: t.ogImage },
   };
@@ -59,7 +59,7 @@ export default async function NewsPage({ params }: { params: { locale: string } 
             isPartOf: { "@type": "Blog", name: t.blogName, url: blogUrl(blogPath(locale, "/blog")) },
             mainEntity: {
               "@type": "ItemList",
-              itemListElement: items.map((x, i) => ({ "@type": "ListItem", position: i + 1, url: `${url}#${x.id}`, name: x.title })),
+              itemListElement: items.map((x, i) => ({ "@type": "ListItem", position: i + 1, url: blogUrl(blogPath(locale, newsPath(x))), name: x.title })),
             },
           },
         ])}
@@ -76,6 +76,11 @@ export default async function NewsPage({ params }: { params: { locale: string } 
           <p className={news.updated}>
             {n.updated} <time dateTime={updated}>{newsStamp(updated, locale)}</time>
           </p>
+          <p className={news.follow}>
+            <span>{n.follow}</span>
+            <a href="https://www.threads.com/@webrarium" target="_blank" rel="noopener">Threads</a>
+            <a href={newsFeedUrl(locale)}>RSS</a>
+          </p>
         </div>
         <BlogCats locale={locale} active="news" />
         <div className={news.feed} lang={locale}>
@@ -88,8 +93,13 @@ export default async function NewsPage({ params }: { params: { locale: string } 
                 <span className={news.tag}>{n.tags[x.tag]}</span>
               </div>
               <div>
-                <h2>{x.title}</h2>
+                <h2>{x.story ? <Link href={blogPath(locale, newsPath(x))}>{x.title}</Link> : x.title}</h2>
                 <p>{x.text}</p>
+                {x.story && (
+                  <p className={news.more}>
+                    <Link href={blogPath(locale, newsPath(x))}>{n.more} →</Link>
+                  </p>
+                )}
                 <div className={news.why}>
                   <strong>{n.why}</strong>
                   <p>{x.why}</p>

@@ -27,6 +27,8 @@ const nextConfig = {
       "/api/blog-cover/[slug]": ["./content/blog/**/*", "./public/fonts/**/*", "./public/logos/tools/**/*"],
       "/api/blog-cover/en/[slug]": ["./content/blog/**/*", "./public/fonts/**/*", "./public/logos/tools/**/*"],
       "/[locale]/blog/**": ["./content/blog/**/*", "./content/news/**/*"],
+      "/api/news-cover/[locale]/[id]": ["./content/news/**/*", "./public/fonts/**/*"],
+      "/rss/**": ["./content/news/**/*"],
       "/[locale]/services/[slug]": ["./content/blog/**/*"],
     },
   },
@@ -43,6 +45,10 @@ const nextConfig = {
   headers: async () => [
     {
       source: "/api/blog-cover/:path*",
+      headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+    },
+    {
+      source: "/api/news-cover/:path*",
       headers: [{ key: "X-Robots-Tag", value: "noindex" }],
     },
     // Demo landings for prospects are not part of the site

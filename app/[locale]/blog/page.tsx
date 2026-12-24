@@ -5,7 +5,7 @@ import styles from "@/app/components/Blog/Blog.module.css";
 import ArticleCard from "@/app/components/Blog/ArticleCard";
 import BlogCats from "@/app/components/Blog/BlogCats";
 import news from "@/app/components/Blog/News.module.css";
-import { NEWS_T, getNews, newsDay } from "@/app/lib/news";
+import { NEWS_T, getNews, newsDay, newsPath } from "@/app/lib/news";
 import { BLOG_LOCALES, BLOG_T, asLocale, blogPath, getArticles } from "@/app/lib/blog";
 import { blogAlternates, blogUrl, crumbs } from "@/app/lib/blog-seo";
 import { ldJson } from "@/app/lib/seo";
@@ -72,7 +72,7 @@ export default async function BlogIndex({ params }: { params: { locale: string }
           <ul>
             {latest.map((x) => (
               <li key={x.id}>
-                <Link href={`${blogPath(locale, "/blog/news")}#${x.id}`}>
+                <Link href={blogPath(locale, newsPath(x))}>
                   <time dateTime={x.date}>{newsDay(x.date, locale)}</time>
                   <span>{x.title}</span>
                 </Link>
