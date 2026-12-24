@@ -8,6 +8,8 @@ import BlogCats from "@/app/components/Blog/BlogCats";
 import { BLOG_LOCALES, BLOG_T, asLocale, blogPath, getArticles } from "@/app/lib/blog";
 import { PUBLISHER, blogAlternates, blogUrl, crumbs } from "@/app/lib/blog-seo";
 import { NEWS_T, getNews, newsDay, newsFeedUrl, newsPath, newsStamp, newsUpdated } from "@/app/lib/news";
+import Subscribe from "@/app/components/Blog/Subscribe";
+import { showNewsletter } from "@/app/lib/newsletter";
 import { ldJson } from "@/app/lib/seo";
 
 export const dynamicParams = false;
@@ -83,6 +85,7 @@ export default async function NewsPage({ params }: { params: { locale: string } 
           </p>
         </div>
         <BlogCats locale={locale} active="news" />
+        {showNewsletter() && <Subscribe locale={locale} />}
         <div className={news.feed} lang={locale}>
           {items.map((x) => (
             <article key={x.id} id={x.id} className={news.item}>
