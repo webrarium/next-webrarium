@@ -43,8 +43,8 @@ function NewsletterPolicy({ en }: { en: boolean }) {
         <h2>{en ? "News by email" : "Розсилка новин"}</h2>
         <p>
           {en
-            ? "If you subscribe to the news, we store your email address and the language you chose, and use them only to send the news. You get on the list only after you confirm the address from an email. The list is kept in Resend, the service that sends our emails, and we keep a backup copy of it."
-            : "Якщо ви підписалися на новини, ми зберігаємо вашу електронну адресу й обрану мову та використовуємо їх лише для розсилки новин. До списку ви потрапляєте тільки після підтвердження адреси з листа. Список зберігається в Resend, сервісі, через який ми надсилаємо листи, а в нас є його резервна копія."}
+            ? "If you subscribe to the news, we store your email address and the language you chose, and use them only to send the news. You get on the list only after you confirm the address from an email. We keep the list in our own database (Neon) and in Resend, the service that sends our emails."
+            : "Якщо ви підписалися на новини, ми зберігаємо вашу електронну адресу й обрану мову та використовуємо їх лише для розсилки новин. До списку ви потрапляєте тільки після підтвердження адреси з листа. Список зберігається в нашій базі даних (Neon) і в Resend, сервісі, через який ми надсилаємо листи."}
         </p>
         <br />
         <p>

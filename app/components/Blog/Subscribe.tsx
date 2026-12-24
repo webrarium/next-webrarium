@@ -14,7 +14,7 @@ const T = {
     sending: "Надсилаємо…",
     note: "Відписатися можна в один клік.",
     policy: "Політика приватності",
-    sent: "Перевірте пошту: ми надіслали лист із кнопкою підтвердження. Якщо його немає, подивіться у спамі.",
+    sent: "Перевірте пошту: ми надіслали лист із кнопкою підтвердження. Якщо його немає у вхідних, подивіться в «Промоакціях» і спамі.",
     fail: "Не вдалося надіслати лист. Перевірте адресу й спробуйте ще раз.",
   },
   en: {
@@ -25,7 +25,7 @@ const T = {
     sending: "Sending…",
     note: "Unsubscribe in one click.",
     policy: "Privacy policy",
-    sent: "Check your inbox: we sent an email with a confirmation button. If it isn't there, look in spam.",
+    sent: "Check your inbox: we sent an email with a confirmation button. If it isn't there, look in Promotions and spam.",
     fail: "Could not send the email. Check the address and try again.",
   },
 };

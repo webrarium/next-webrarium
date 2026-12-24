@@ -2,14 +2,12 @@ import { createCipheriv, createDecipheriv, createHash, randomBytes } from "crypt
 import type { Locale } from "@/app/lib/blog";
 
 /**
- * Weekly AI news by email. Resend keeps the list (one segment per language) and handles unsubscribing.
+ * Weekly AI news by email. Subscribers live in the Neon project "webrarium-news" (table `subscribers`);
+ * the weekly task copies new ones to Resend, which sends the issues and handles unsubscribing.
  * Nobody gets on the list until they press the button from the confirmation email.
- * Needs RESEND_API_KEY (full access: it adds contacts). Without it the form is not shown.
+ * RESEND_API_KEY only needs sending access: here it sends that one email.
  */
-const SEGMENT: Record<Locale, string> = {
-  uk: "4d1ae029-b004-45e1-b3cb-bebbe19d35f4",
-  en: "15935a09-2396-46a4-bb1b-74de81ccaa98",
-};
+const SUBSCRIBERS = "https://br-dry-smoke-bh75nhhj-subscribers.compute.c-10.eu-central-1.aws.neon.tech/";
 const FROM = "Webrarium <hello@webrarium.com>";
 const REPLY_TO = "wewebrarium@gmail.com";
 const DAYS = 7;
@@ -41,16 +39,6 @@ export function readToken(token: unknown): { email: string; locale: Locale } | n
   }
 }
 
-function resend(method: string, path: string, body?: object, headers: Record<string, string> = {}) {
-  return fetch(`https://api.resend.com${path}`, {
-    method,
-    headers: { authorization: `Bearer ${process.env.RESEND_API_KEY}`, "content-type": "application/json", ...headers },
-    body: body && JSON.stringify(body),
-    cache: "no-store",
-    signal: AbortSignal.timeout(10000),
-  });
-}
-
 const MAIL = {
   uk: {
     subject: "Підтвердьте підписку на новини AI",
@@ -71,32 +59,43 @@ export async function sendConfirmation(email: string, locale: Locale, origin: st
   const url = `${origin}${locale === "en" ? "/en" : ""}/blog/news/subscribe?t=${makeToken(email, locale)}`;
   // At most one letter an hour to one address, however many times the form is sent.
   const once = createHash("sha256").update(`${email}:${locale}:${Math.floor(Date.now() / 36e5)}`).digest("hex");
-  const r = await resend(
-    "POST",
-    "/emails",
-    {
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+      "content-type": "application/json",
+      "idempotency-key": `news-confirm-${once}`,
+    },
+    cache: "no-store",
+    signal: AbortSignal.timeout(10000),
+    body: JSON.stringify({
       from: FROM,
       to: [email],
       reply_to: REPLY_TO,
       subject: m.subject,
       text: `${m.text}\n\n${url}\n\n${m.ignore}\n\nWebrarium\nhttps://webrarium.com`,
       html: `<!doctype html><html lang="${locale}"><body style="margin:0;padding:32px 16px;background:#f4f5f2;font-family:Arial,Helvetica,sans-serif;color:#1c1f1a"><div style="max-width:520px;margin:0 auto;padding:32px;background:#ffffff;border-radius:12px"><p style="margin:0 0 20px;font-size:18px;font-weight:bold">Webrarium</p><p style="margin:0 0 24px;font-size:16px;line-height:1.6">${m.text}</p><p style="margin:0 0 24px"><a href="${url}" style="display:inline-block;padding:14px 24px;background:#507a49;color:#ffffff;border-radius:8px;font-size:16px;text-decoration:none">${m.button}</a></p><p style="margin:0;font-size:14px;line-height:1.6;color:#5d6459">${m.ignore}</p></div></body></html>`,
-    },
-    { "idempotency-key": `news-confirm-${once}` }
-  );
+    }),
+  });
   // 409: this address was already sent a letter within the hour
   if (r.ok || r.status === 409) return true;
   console.error("newsletter: confirmation not sent", r.status, (await r.text()).slice(0, 300));
   return false;
 }
 
-export async function addSubscriber(email: string, locale: Locale) {
-  const id = encodeURIComponent(email);
-  const created = await resend("POST", "/contacts", { email, unsubscribed: false, segments: [{ id: SEGMENT[locale] }] });
-  // Also covers people who are already on the list or come back after unsubscribing.
-  const patched = await resend("PATCH", `/contacts/${id}`, { unsubscribed: false });
-  const seg = await resend("POST", `/contacts/${id}/segments/${SEGMENT[locale]}`);
-  if ((created.ok || patched.ok) && (created.ok || seg.ok || seg.status === 409)) return true;
-  console.error("newsletter: contact not added", created.status, patched.status, seg.status);
+/**
+ * The function reads the address by asking /api/subscribe/verify on webrarium.com about the token, so it needs
+ * no shared secret and can't be used to add somebody else's address.
+ */
+export async function addSubscriber(token: string) {
+  const r = await fetch(SUBSCRIBERS, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ token }),
+    cache: "no-store",
+    signal: AbortSignal.timeout(20000),
+  });
+  if (r.ok) return true;
+  console.error("newsletter: subscriber not saved", r.status);
   return false;
 }
