@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 import PupaIcon from "@/app/components/PupaIcon/PupaIcon";
 import ToolIcons from "@/app/components/Blog/ToolIcons";
 import { TOOLS } from "@/app/lib/blog-tools";
-import { PRICES } from "@/app/content/prices";
+import { usePrice } from "@/app/components/Rate";
 
 const EMOJI = /^[\p{Extended_Pictographic}️‍\s]+/u;
 const clean = (s: any) => (typeof s === "string" ? s.replace(EMOJI, "") : s);
@@ -18,7 +18,7 @@ function blockTitle(b: any): string {
 export default function ServicePage({ blok }: { blok: any }) {
   const { locale, slug } = useParams();
   const en = locale === "en";
-  const price = PRICES[String(slug || "")];
+  const price = usePrice(String(slug || ""), en);
   const body: any[] = blok.body || [];
   // project cards stay full width below the article column
   const main = body.filter((b) => b.component !== "projects_grid");
@@ -52,9 +52,9 @@ export default function ServicePage({ blok }: { blok: any }) {
             ) : null}
             <h1>{blok.title}</h1>
             <div className={style.subtitle}>{blok.subtitle}</div>
-            {price ? (
+            {price.length ? (
               <ul className={style.prices} aria-label={en ? "Prices" : "Ціни"}>
-                {(en ? price.en : price.uk).split(" · ").map((x) => (
+                {price.map((x) => (
                   <li key={x} className={style.price}>{x}</li>
                 ))}
               </ul>

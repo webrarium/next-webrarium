@@ -2,6 +2,7 @@
 import { alternates, defaultOgImages, HOME_META, ogLocale } from "@/app/lib/seo";
 import { applyOverrides } from "@/app/content/overrides";
 import { withCodeCases } from "@/app/content/code-cases";
+import { localPrices } from "@/app/lib/uah";
 import StoryblokStory from "@storyblok/react/story";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -89,5 +90,5 @@ async function fetchData(locale: string) {
   const story = orderCases(withCodeCases(applyOverrides(mergeRels(json.story, json.rels), locale), locale, [
     "146-registrations-from-the-advertising-campaign-for-the-ucu-business-school",
   ]));
-  return { data: { story } };
+  return { data: { story: await localPrices(story, locale) } };
 }

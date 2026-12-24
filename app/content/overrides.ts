@@ -505,10 +505,17 @@ const FAQ_ANSWERS: { page: string; old: RegExp; uk: string; en: string }[] = [
   {
     page: "services/business-automation",
     old: /1–3 (місяц|month)/,
-    uk: "Рахуємо це до старту: години рутини на місяць множимо на вартість години працівника й порівнюємо з ціною сценарію. Умовний приклад: 1 година на день, 21 робочий день, $5 за годину. Це $105 на місяць, тож сценарій за $250 окупається приблизно за два з половиною місяці, без урахування підписки на Make чи Zapier. Якщо розрахунок не сходиться, скажемо про це на консультації.",
+    uk: "Рахуємо це до старту: години рутини на місяць множимо на вартість години працівника й порівнюємо з ціною сценарію. Умовний приклад: 1 година на день, 21 робочий день, 200 грн за годину. Це 4 200 грн на місяць, тож сценарій за $250 окупається менш ніж за три місяці, без урахування підписки на Make чи Zapier. Якщо розрахунок не сходиться, скажемо про це на консультації.",
     en: "We work it out before we start: hours of routine per month times the cost of an employee's hour, compared with the price of the scenario. A sample calculation: 1 hour a day, 21 working days, $5 an hour. That's $105 a month, so a $250 scenario pays off in about two and a half months, not counting the Make or Zapier subscription. If the numbers don't add up, we'll say so on the call.",
   },
 ];
+
+/** Old amounts inside Storyblok FAQ answers of the cases → the current "from" prices. */
+const AMOUNTS: Record<string, [RegExp, string, string][]> = {
+  "projects/development-of-an-online-store-for-a-jewelry-brand": [[/\$ ?1[ ,]?200/, "$1 400", "$1,400"]],
+  "projects/website-development-for-a-nonprofit-organization": [[/\$ ?800/, "$1 000", "$1,000"]],
+  "projects/ebay-product-monitoring-system-with-telegram-alerts-and-interactive-dashboard": [[/\$ ?300/, "$350", "$350"]],
+};
 
 const lang = (locale: string) => (locale === "en" ? "en" : "uk");
 const storySlug = (story: any) =>
@@ -562,6 +569,7 @@ export function applyOverrides<T extends { slug?: string; full_slug?: string; co
       if (typeof out.answer === "string") {
         const fix = FAQ_ANSWERS.find((f) => f.page === storySlug(story) && f.old.test(out.answer));
         if (fix) out.answer = fix[l];
+        for (const [old, uk, en] of AMOUNTS[storySlug(story)] || []) out.answer = out.answer.replace(old, () => (l === "en" ? en : uk));
       }
       if (node.component === "services_grid") out = patchServicesGrid(out, locale);
     }

@@ -1,3 +1,4 @@
+import { roundUah } from "./uah";
 import { BASEURL } from "@/app/lib/constances";
 
 export type Locale = "uk" | "en";
@@ -111,7 +112,9 @@ export function breadcrumbLd(items: { name: string; path: string }[], locale: st
   };
 }
 
-export function serviceLd(opts: { name: string; description?: string; path: string; locale: string; minPrice?: number; offers?: unknown }) {
+export function serviceLd(opts: { name: string; description?: string; path: string; locale: string; minPrice?: number; uahRate?: number; offers?: unknown }) {
+  const currency = opts.uahRate ? "UAH" : "USD";
+  const min = opts.minPrice && opts.uahRate ? roundUah(opts.minPrice * opts.uahRate) : opts.minPrice;
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -124,7 +127,7 @@ export function serviceLd(opts: { name: string; description?: string; path: stri
     ...(opts.offers
       ? { offers: opts.offers }
       : opts.minPrice
-      ? { offers: { "@type": "Offer", priceCurrency: "USD", priceSpecification: { "@type": "PriceSpecification", minPrice: opts.minPrice, priceCurrency: "USD" } } }
+      ? { offers: { "@type": "Offer", priceCurrency: currency, priceSpecification: { "@type": "PriceSpecification", minPrice: min, priceCurrency: currency } } }
       : {}),
   };
 }

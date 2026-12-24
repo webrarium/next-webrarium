@@ -1,5 +1,5 @@
 import styles from "./PromoPrice.module.css";
-import { PROMO, fmtUah, nbuRate, promoActive, regularUah } from "./promo";
+import { PROMO, fmtUah, nbuRate, promoActive, promoUsd, regularUah } from "./promo";
 
 const INCLUDED = {
   uk: [
@@ -26,15 +26,17 @@ const INCLUDED = {
 
 export async function PromoBar({ locale }: { locale: string }) {
   if (!promoActive()) return null;
-  const regular = regularUah(await nbuRate());
+  const rate = await nbuRate();
   const en = locale === "en";
+  const regular = en ? `$${PROMO.usdBase}` : fmtUah(regularUah(rate));
+  const promo = en ? `$${promoUsd(rate)}` : fmtUah(PROMO.promoUah);
   return (
     <div className={styles.bar}>
       <div className={styles.bar_in}>
         <span>
           {en ? "New Year price until 31 December: " : "Новорічна ціна до 31 грудня: "}
-          <s className={styles.old}>{fmtUah(regular)}</s>
-          <b>{fmtUah(PROMO.promoUah)}</b>
+          <s className={styles.old}>{regular}</s>
+          <b>{promo}</b>
         </span>
         <a href="#price">{en ? "What's included" : "Що входить"}</a>
       </div>
@@ -44,9 +46,10 @@ export async function PromoBar({ locale }: { locale: string }) {
 
 export async function PromoSection({ locale }: { locale: string }) {
   const rate = await nbuRate();
-  const regular = regularUah(rate);
   const active = promoActive();
   const en = locale === "en";
+  const regular = en ? `$${PROMO.usdBase}` : fmtUah(regularUah(rate));
+  const promo = en ? `$${promoUsd(rate)}` : fmtUah(PROMO.promoUah);
   const rateTxt = rate.toFixed(2).replace(".", ",");
   return (
     <section id="price">
@@ -57,13 +60,13 @@ export async function PromoSection({ locale }: { locale: string }) {
             <h2>{en ? "Business card website price" : "Ціна сайту-візитки"}</h2>
             <p>{en ? "A finished site you can link from Instagram, Google Maps and messengers, ready to bring in bookings." : "Готовий сайт, який можна поставити в Instagram, Google Карти й месенджери, і який одразу приймає записи."}</p>
             <div className={styles.price}>
-              <b>{fmtUah(active ? PROMO.promoUah : regular)}</b>
-              {active && <s>{fmtUah(regular)}</s>}
+              <b>{active ? promo : regular}</b>
+              {active && <s>{regular}</s>}
             </div>
             <p className={styles.note}>
               {en
-                ? `Regular price is $${PROMO.usdBase} at the official NBU rate (${rateTxt} UAH/$ today).${active ? " The New Year price is fixed in hryvnias for orders until 31 December." : ""}`
-                : `Звичайна ціна — $${PROMO.usdBase} за офіційним курсом НБУ (сьогодні ${rateTxt} грн/$).${active ? " Новорічна ціна фіксована в гривнях для замовлень до 31 грудня." : ""}`}
+                ? `Regular price is $${PROMO.usdBase}.${active ? " The New Year price applies to orders until 31 December." : ""}`
+                : `Звичайна ціна — ${regular}, рахуємо її за курсом НБУ (сьогодні ${rateTxt} грн/$).${active ? " Новорічна ціна фіксована в гривнях для замовлень до 31 грудня." : ""}`}
             </p>
             <a href="#contact" className={styles.cta}>{en ? "Get a site at this price" : "Замовити за цією ціною"}</a>
           </div>

@@ -7,6 +7,8 @@ import StoryblokProvider from "@/app/components/StoryblokComponents/StoryblokPro
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Viewport } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import RateProvider from "@/app/components/Rate";
+import { nbuRate } from "@/app/components/PromoPrice/promo";
 import FloatingActions from "@/app/components/FloatingActions";
 import { Analytics } from "@vercel/analytics/react";
 import { i18nConfig } from "@/i18nConfig";
@@ -47,13 +49,14 @@ export async function generateStaticParams(): Promise<PageParams[]> {
 }
 export const revalidate = 600;
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
   params: { locale },
 }: {
   children: React.ReactNode;
   params: PageParams;
 }) {
+  const rate = await nbuRate();
   return (
     <StoryblokProvider>
       <html lang={locale}>
@@ -68,7 +71,7 @@ export default function RootLayout({
           />
           <FloatingActions />
           <Header locale={locale} />
-          {children}
+          <RateProvider rate={rate}>{children}</RateProvider>
           <Footer locale={locale} />
           <SpeedInsights />
           <Analytics />

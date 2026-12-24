@@ -1,4 +1,5 @@
-/** "From" prices shown in the service hero and in Service JSON-LD. Amounts in USD. */
+/** "From" prices shown in the service hero and in Service JSON-LD. Written in USD in both languages:
+ *  the Ukrainian site converts them to hryvnias at the NBU rate (app/lib/uah.ts). */
 type Price = { min: number; uk: string; en: string };
 
 const SITES: Price = { min: 300, uk: "Лендінг від $300 · корпоративний сайт від $1 000", en: "Landing page from $300 · corporate website from $1,000" };
@@ -48,5 +49,20 @@ export const PRICES: Record<string, Price> = {
   "product-design": { min: 500, uk: "Дизайн лендінгу від $500 · мобільного застосунку від $2 000", en: "Landing page design from $500 · mobile app design from $2,000" },
   "website-ux-ui-design": { min: 500, uk: "Дизайн лендінгу від $500", en: "Landing page design from $500" },
   "mobile-app-design": { min: 2000, uk: "Від $2 000", en: "From $2,000" },
+  "ai-sales-agents": { min: 900, uk: "Від $900", en: "From $900" },
+  "ai-customer-support": { min: 700, uk: "Від $700", en: "From $700" },
+  "ai-document-processing": { min: 500, uk: "Від $500", en: "From $500" },
+  "ai-team-assistant": { min: 1000, uk: "Від $1 000", en: "From $1,000" },
+  "crm-integration": { min: 350, uk: "Від $350", en: "From $350" },
+  "google-sheets-reports": { min: 250, uk: "Від $250", en: "From $250" },
+  "technical-seo": { min: 200, uk: "Від $200", en: "From $200" },
+  "website-support": { min: 100, uk: "Від $100 на місяць", en: "From $100 a month" },
+  "shopify-migration": { min: 1000, uk: "Від $1 000", en: "From $1,000" },
+  "payments-delivery": { min: 200, uk: "Від $200", en: "From $200" },
+  "ecommerce-seo": { min: 400, uk: "Від $400 на місяць", en: "From $400 a month" },
+  "ga4-conversion-tracking": { min: 200, uk: "Від $200", en: "From $200" },
+  "figma-design-system": { min: 900, uk: "Від $900", en: "From $900" },
+  "ux-audit": { min: 150, uk: "Від $150", en: "From $150" },
+  "3d-motion-animation": { min: 400, uk: "Від $400 за короткий ролик", en: "From $400 for a short clip" },
   "ai-automation": { min: 250, uk: "Чат-бот від $600 · автоматизація від $250 за сценарій", en: "Chatbot from $600 · automation from $250 per scenario" },
 };
