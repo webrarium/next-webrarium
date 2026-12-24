@@ -77,8 +77,8 @@ export function tmInject(l: L) {
     component: "service_details",
     title: en ? "E-commerce automation: shipping and payments" : "Автоматизація e-commerce: доставка й оплата",
     service_details_cards: [
-      card("ТТН Нової пошти автоматично", "Для нового замовлення в Shopify накладна Нової пошти створюється сама, без копіювання адреси й телефону. Це понад 1 000 ТТН на місяць і приблизно 65 годин ручної роботи, які менеджер більше не витрачає (з розрахунку близько 4 хвилин на одну накладну).",
-        "Automatic Nova Poshta shipments", "For every new Shopify order the Nova Poshta waybill is created automatically, with no copying of address or phone. That is over 1,000 shipments a month and roughly 65 hours of manual work the manager no longer does (at about 4 minutes per waybill)."),
+      card("ТТН створюється й друкується сама", "Нове замовлення в Shopify одразу стає накладною: сервіс заповнює її даними покупця, створює ТТН через API Нової пошти й сам відправляє на принтер. Менеджеру лишається взяти готову наклейку й запакувати посилку. Це понад 1 000 ТТН на місяць і приблизно 65 годин ручної роботи, які менеджер більше не витрачає (з розрахунку близько 4 хвилин на одну накладну).",
+        "Waybills created and printed automatically", "Every new Shopify order turns straight into a waybill: the service fills in the buyer's details, creates it through the Nova Poshta API and sends it to the printer. The manager just takes the ready label and packs the parcel. That is over 1,000 shipments a month and roughly 65 hours of manual work the manager no longer does (at about 4 minutes per waybill)."),
       card("Оплата через Monobank", "Покупець отримує посилання на оплату Monobank, а статус оплати повертається в замовлення.",
         "Payments via Monobank", "The customer receives a Monobank payment link, and the payment status comes back to the order."),
       card("Власний сервіс, а не застосунок", "Інтеграція працює як окремий сервіс на Render з кодом у GitHub: без щомісячної плати за застосунок і з повним контролем.",
@@ -133,8 +133,8 @@ export const TM_FAQ_EXTRA = [
   {
     q: { uk: "Чи можна підключити Нову пошту й Monobank до Shopify?", en: "Can Nova Poshta and Monobank be connected to Shopify?" },
     a: {
-      uk: "Так. Готових офіційних інтеграцій немає, тому для Тобі Можна ми зробили власний сервіс: ТТН створюється автоматично, а оплата проходить через посилання Monobank.",
-      en: "Yes. There are no official integrations, so for Tobi Mozhna we built our own service: waybills are created automatically and payment goes through a Monobank link.",
+      uk: "Так. Готових офіційних інтеграцій немає, тому для Тобі Можна ми зробили власний сервіс: ТТН створюється через API Нової пошти й одразу друкується, а оплата проходить через посилання Monobank.",
+      en: "Yes. There are no official integrations, so for Tobi Mozhna we built our own service: waybills are created through the Nova Poshta API and printed right away, and payment goes through a Monobank link.",
     },
   },
   {
