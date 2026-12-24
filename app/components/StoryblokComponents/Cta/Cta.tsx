@@ -3,6 +3,7 @@ import styles from "./Cta.module.css";
 import Link from "next/link";
 import { TELEGRAM_URL } from "@/app/lib/telegram";
 import PupaIcon from "@/app/components/PupaIcon/PupaIcon";
+import { EMAIL } from "@/app/lib/email";
 
 export default function Cta({ blok }: { blok: any }) {
   // Storyblok gives the title already in the page language
@@ -53,7 +54,7 @@ export default function Cta({ blok }: { blok: any }) {
               </svg>
               WhatsApp
             </Link>
-            <a href="mailto:wewebrarium@gmail.com" className={styles.cta_mail}>wewebrarium@gmail.com</a>
+            <a href={`mailto:${EMAIL}`} className={styles.cta_mail}>{EMAIL}</a>
           </div>
         </div>
         {/* <div className="divider"></div> */}

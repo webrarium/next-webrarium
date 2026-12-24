@@ -11,6 +11,7 @@ import { sendGAEvent } from "@next/third-parties/google";
 import { useParams } from "next/navigation";
 import { TELEGRAM_URL } from "@/app/lib/telegram";
 import { goodContact } from "@/app/utils/contact";
+import { EMAIL } from "@/app/lib/email";
 
 export type FormData = {
   name: string;
@@ -35,7 +36,7 @@ const TEXT = {
     errMessage: "Напишіть кілька слів про задачу.",
     errName: "Напишіть, як до вас звертатися.",
     errContact: "Залиште телефон, пошту або Telegram, щоб ми могли відповісти.",
-    fail: "Не вдалося надіслати повідомлення. Напишіть нам на wewebrarium@gmail.com",
+    fail: `Не вдалося надіслати повідомлення. Напишіть нам на ${EMAIL}`,
   },
   en: {
     message: "What do you need done?",
@@ -51,7 +52,7 @@ const TEXT = {
     errMessage: "Write a few words about the task.",
     errName: "Tell us how to address you.",
     errContact: "Leave a phone, email or Telegram so we can reply.",
-    fail: "Could not send the message. Please write to wewebrarium@gmail.com",
+    fail: `Could not send the message. Please write to ${EMAIL}`,
   },
 };
 
@@ -178,11 +179,11 @@ const Contact = ({ blok }: { blok: any }) => {
             <div className={styles.form_right_div}>
               <div>{blok.mail_label}</div>
               <a
-                href={`mailto:${blok.mail_address}`}
+                href={`mailto:${EMAIL}`}
                 title="Send email"
                 id="send_email"
               >
-                {blok.mail_address}
+                {EMAIL}
               </a>
             </div>
             <div className={styles.form_right_div}>

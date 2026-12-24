@@ -3,6 +3,7 @@ import { alternates, defaultOgImage, ogLocale } from "@/app/lib/seo";
 import StoryblokStory from "@storyblok/react/story";
 import type { Metadata } from "next";
 import styles from "@/app/components/StoryblokComponents/PrivacyPolicy/PrivacyPolicy.module.css";
+import { EMAIL } from "@/app/lib/email";
 
 export async function generateMetadata({ params: { locale } }: any) {
   const pageSlug = "privacy-policy";
@@ -51,7 +52,7 @@ function NewsletterPolicy({ en }: { en: boolean }) {
           {en
             ? "Every issue has an unsubscribe link. To have your address deleted completely, write to "
             : "У кожному випуску є посилання для відписки. Щоб ми повністю видалили вашу адресу, напишіть на "}
-          <a href="mailto:wewebrarium@gmail.com">wewebrarium@gmail.com</a>.
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
         </p>
       </div>
     </section>
