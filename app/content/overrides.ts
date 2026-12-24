@@ -510,8 +510,9 @@ const FAQ_ANSWERS: { page: string; old: RegExp; uk: string; en: string }[] = [
   },
 ];
 
-/** Old amounts inside Storyblok FAQ answers of the cases → the current "from" prices. */
+/** Old amounts inside Storyblok FAQ answers → the current "from" prices. */
 const AMOUNTS: Record<string, [RegExp, string, string][]> = {
+  "services/product-design": [[/\$ ?500(?!\d)/, "$200", "$200"]],
   "projects/development-of-an-online-store-for-a-jewelry-brand": [[/\$ ?1[ ,]?200/, "$1 400", "$1,400"]],
   "projects/website-development-for-a-nonprofit-organization": [[/\$ ?800/, "$1 000", "$1,000"]],
   "projects/ebay-product-monitoring-system-with-telegram-alerts-and-interactive-dashboard": [[/\$ ?300/, "$350", "$350"]],
