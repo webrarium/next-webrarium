@@ -8,6 +8,26 @@ import { notFound } from "next/navigation";
 
 export const revalidate = 600;
 
+// Strongest cases first; phones show the first three and a link to the rest
+const CASE_ORDER = [
+  "nic-medical",
+  "website-development-for-the-100-life-clinic-network",
+  "development-of-an-online-store-for-a-jewelry-brand",
+  "creating-a-personal-online-store-for-an-artist",
+];
+const caseRank = (p: any) => {
+  const i = CASE_ORDER.indexOf(p?.slug);
+  return i < 0 ? CASE_ORDER.length : i;
+};
+function orderCases(story: any) {
+  const body = (story?.content?.body || []).map((b: any) =>
+    b.component === "projects_grid" && Array.isArray(b.projects_list)
+      ? { ...b, home: true, projects_list: [...b.projects_list].sort((x: any, y: any) => caseRank(x) - caseRank(y)) }
+      : b
+  );
+  return { ...story, content: { ...story.content, body } };
+}
+
 // Merge resolved relations back into story content
 function mergeRels(story: any, rels: any[]) {
   if (!rels?.length) return story;
@@ -66,8 +86,8 @@ async function fetchData(locale: string) {
   );
   const json = await res.json();
   // Recent projects: the Nic Medical case goes first, in place of the UCU ads case
-  const story = withCodeCases(applyOverrides(mergeRels(json.story, json.rels), locale), locale, [
+  const story = orderCases(withCodeCases(applyOverrides(mergeRels(json.story, json.rels), locale), locale, [
     "146-registrations-from-the-advertising-campaign-for-the-ucu-business-school",
-  ]);
+  ]));
   return { data: { story } };
 }

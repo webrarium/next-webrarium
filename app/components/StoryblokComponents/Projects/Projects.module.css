@@ -83,3 +83,31 @@
   max-width: none;
   transform: translateX(-50%);
 }
+
+.all {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.9rem 1.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50px;
+}
+.all:hover {
+  border-color: #8fbf87;
+  color: #8fbf87;
+}
+@media (max-width: 700px) {
+  .home > :nth-child(n + 4) {
+    display: none;
+  }
+  .pc_content {
+    padding-top: 10rem;
+    background: linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, 0.88) 11rem, #000 100%);
+  }
+  .pc_btns_wrp {
+    gap: 0.6rem;
+  }
+  .case_btn {
+    padding: 0.75rem 0.9rem;
+    font-size: 0.9rem;
+  }
+}

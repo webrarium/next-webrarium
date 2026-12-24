@@ -69,3 +69,19 @@
   border-color: #8fbf87;
   color: #8fbf87;
 }
+@media (max-width: 700px) {
+  /* swipe through the first three instead of scrolling past them */
+  .short {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 86%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 1rem;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+  }
+  .short > * {
+    scroll-snap-align: start;
+  }
+}

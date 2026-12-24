@@ -51,7 +51,7 @@ export default function ProjectsGrid({ blok }: { blok: any }) {
     <section {...storyblokEditable(resolvedBlok)}>
       <div className="container">
         {resolvedBlok.title ? <h2>{resolvedBlok.title}</h2> : null}
-        <div className={styles.projects_wrp}>
+        <div className={`${styles.projects_wrp} ${resolvedBlok.home ? styles.home : ""}`}>
           {resolvedBlok.projects_list.map((project: any) => (
             <ProjectCard
               blok={project}
@@ -61,6 +61,11 @@ export default function ProjectsGrid({ blok }: { blok: any }) {
             />
           ))}
         </div>
+        {resolvedBlok.home ? (
+          <Link href={locale === "en" ? "/en/projects" : "/projects"} className={styles.all}>
+            {locale === "en" ? "All projects →" : "Усі проєкти →"}
+          </Link>
+        ) : null}
       </div>
     </section>
   );
