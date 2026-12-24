@@ -1,9 +1,11 @@
 import styles from "./SocialLinks.module.css";
+import { TELEGRAM_URL } from "@/app/lib/telegram";
 
 export const SOCIALS = [
   { name: "Instagram", href: "https://www.instagram.com/webrarium/", icon: "instagram" },
   { name: "Facebook", href: "https://www.facebook.com/wewebrarium", icon: "facebook" },
   { name: "Threads", href: "https://www.threads.com/@webrarium", icon: "threads" },
+  { name: "Telegram", href: TELEGRAM_URL, icon: "telegram" },
   { name: "WhatsApp", href: "https://wa.me/380674614067", icon: "whatsapp" },
 ];
 

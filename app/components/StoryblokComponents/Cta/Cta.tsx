@@ -1,6 +1,7 @@
 import { storyblokEditable } from "@storyblok/react/rsc";
 import styles from "./Cta.module.css";
 import Link from "next/link";
+import { TELEGRAM_URL } from "@/app/lib/telegram";
 import PupaIcon from "@/app/components/PupaIcon/PupaIcon";
 
 export default function Cta({ blok }: { blok: any }) {
@@ -24,6 +25,10 @@ export default function Cta({ blok }: { blok: any }) {
           <div className={styles.cta_actions}>
             <a href="#contact" className={styles.cta_primary}>
               {en ? "Discuss your project →" : "Обговорити проєкт →"}
+            </a>
+            <a href={TELEGRAM_URL} className={styles.cta_btn} target="_blank" rel="noopener" id="cta_tg_btn">
+              <span className={styles.tg_icon} aria-hidden />
+              Telegram
             </a>
             <Link
               href={blok.wa_link.url}

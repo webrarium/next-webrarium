@@ -9,6 +9,7 @@ import SocialLinks from "@/app/components/Social/SocialLinks";
 import { useState, useEffect, useRef } from "react";
 import { sendGAEvent } from "@next/third-parties/google";
 import { useParams } from "next/navigation";
+import { TELEGRAM_URL } from "@/app/lib/telegram";
 import { goodContact } from "@/app/utils/contact";
 
 export type FormData = {
@@ -186,6 +187,11 @@ const Contact = ({ blok }: { blok: any }) => {
             </div>
             <div className={styles.form_right_div}>
               <div>{blok.wa_label}</div>
+              <div className={styles.chats}>
+              <a href={TELEGRAM_URL} className={styles.wa_btn} target="_blank" rel="noopener" id="contact_tg_btn">
+                <span className={styles.tg_icon} aria-hidden />
+                Telegram
+              </a>
               <Link
                 href={blok.wa_link.url}
                 className={styles.wa_btn}
@@ -209,6 +215,7 @@ const Contact = ({ blok }: { blok: any }) => {
                 </svg>
                 WhatsApp
               </Link>
+              </div>
             </div>
             <div className={styles.form_right_div}>
               <SocialLinks size="lg" />
