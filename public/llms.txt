@@ -28,6 +28,7 @@
 ## Blog
 
 - [All articles](https://webrarium.com/en/blog): Practical articles on AI, automation, e-commerce, websites and ads
+- [AI news](https://webrarium.com/en/blog/news): Short dated news items with sources
 - [What is MCP](https://webrarium.com/en/blog/what-is-mcp): how AI apps connect to a CRM, inbox and store, and when it isn't needed
 - [What AI agents can do in 2026](https://webrarium.com/en/blog/what-ai-agents-can-do): uses, limits and independent test data
 - [AI agent security](https://webrarium.com/en/blog/ai-agent-security): prompt injection, permissions table and a launch checklist

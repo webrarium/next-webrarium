@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import styles from "@/app/components/Blog/Blog.module.css";
 import ArticleCard from "@/app/components/Blog/ArticleCard";
+import news from "@/app/components/Blog/News.module.css";
 import {
   Article,
   BLOG_LOCALES,
@@ -11,6 +12,7 @@ import {
   asLocale,
   blogPath,
   coverUrl,
+  formatDate,
   getArticle,
   getArticleById,
   getArticles,
@@ -114,6 +116,7 @@ export default async function ArticlePage({ params }: { params: { locale: string
       keywords: a.keywords.join(", "),
       author: { "@type": "Organization", name: "Webrarium", url: "https://webrarium.com" },
       publisher: PUBLISHER,
+      ...(a.sources.length ? { citation: a.sources.map((s) => s.url) } : {}),
     },
     crumbs([
       { name: t.home, path: locale === "en" ? "/en" : "/" },
@@ -151,6 +154,14 @@ export default async function ArticlePage({ params }: { params: { locale: string
             <ToolIcons tools={articleTools(a.id, a.tools)} />
           </div>
           <h1>{a.title}</h1>
+          <p className={news.dates}>
+            {t.published} <time dateTime={a.date}>{formatDate(a.date, locale)}</time>
+            {a.updated !== a.date && (
+              <>
+                {" · "}{t.updated} <time dateTime={a.updated}>{formatDate(a.updated, locale)}</time>
+              </>
+            )}
+          </p>
           <p className={styles.lead}>{a.description}</p>
           <ShareBar slug={a.slug} locale={locale} title={a.title} compact />
         </header>
@@ -180,6 +191,18 @@ export default async function ArticlePage({ params }: { params: { locale: string
           ) : part === "site-calc-banner" ? (
             <CalcBanner key={i} locale={locale} kind="site" />
           ) : null
+        )}
+        {a.sources.length > 0 && (
+          <section className={news.sources}>
+            <h2>{t.sources}</h2>
+            <ul>
+              {a.sources.map((s) => (
+                <li key={s.url}>
+                  <a href={s.url} target="_blank" rel="noopener">{s.name}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
         <ShareBar slug={a.slug} locale={locale} title={a.title} />
         <aside className={styles.cta}>

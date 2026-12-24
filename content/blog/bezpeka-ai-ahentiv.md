@@ -9,6 +9,9 @@ date: 2026-12-24
 keywords: ["безпека ai агентів", "prompt injection", "prompt injection що це", "ризики штучного інтелекту для бізнесу", "ai агент доступ до crm", "захист даних ai", "безпека mcp"]
 related: ["mcp-shcho-tse", "shcho-vmiiut-ai-ahenty", "ai-asystent-baza-znan", "ai-agent-vs-chatbot"]
 tools: ["claude", "chatgpt", "googlegemini", "n8n"]
+sources:
+  - name: "OWASP Top 10 for Agentic Applications"
+    url: "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
 faq:
   - q: "Що таке prompt injection?"
     a: "Це прихована команда для AI у тексті, який він читає: у листі, на сторінці, у документі чи полі форми. Агент може сприйняти її як вказівку від вас і зробити те, чого ви не просили, наприклад переслати дані сторонній людині."

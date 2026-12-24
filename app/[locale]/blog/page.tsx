@@ -3,7 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import styles from "@/app/components/Blog/Blog.module.css";
 import ArticleCard from "@/app/components/Blog/ArticleCard";
-import { BLOG_LOCALES, BLOG_T, asLocale, blogPath, getArticles, getCategories } from "@/app/lib/blog";
+import BlogCats from "@/app/components/Blog/BlogCats";
+import news from "@/app/components/Blog/News.module.css";
+import { NEWS_T, getNews, newsDay } from "@/app/lib/news";
+import { BLOG_LOCALES, BLOG_T, asLocale, blogPath, getArticles } from "@/app/lib/blog";
 import { blogAlternates, blogUrl, crumbs } from "@/app/lib/blog-seo";
 import { ldJson } from "@/app/lib/seo";
 
@@ -28,6 +31,7 @@ export default function BlogIndex({ params }: { params: { locale: string } }) {
   const locale = asLocale(params.locale);
   if (!locale) notFound();
   const t = BLOG_T[locale];
+  const n = NEWS_T[locale];
   const articles = getArticles(locale);
   return (
     <main className="container">
@@ -58,13 +62,23 @@ export default function BlogIndex({ params }: { params: { locale: string } }) {
           <h1>{t.blog}</h1>
           <p>{t.indexDesc}</p>
         </div>
-        <nav className={styles.cats} aria-label={t.categories}>
-          {getCategories(locale).map((c) => (
-            <Link key={c.slug} href={blogPath(locale, `/blog/category/${c.slug}`)} className={styles.cat}>
-              {c.name}
-            </Link>
-          ))}
-        </nav>
+        <BlogCats locale={locale} />
+        <section className={news.strip}>
+          <div className={news.strip_head}>
+            <h2>{n.latest}</h2>
+            <Link href={blogPath(locale, "/blog/news")}>{n.all} →</Link>
+          </div>
+          <ul>
+            {getNews(locale).slice(0, 3).map((x) => (
+              <li key={x.id}>
+                <Link href={`${blogPath(locale, "/blog/news")}#${x.id}`}>
+                  <time dateTime={x.date}>{newsDay(x.date, locale)}</time>
+                  <span>{x.title}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
         <div className={styles.grid}>
           {articles.map((a) => (
             <ArticleCard key={a.slug} a={a} />

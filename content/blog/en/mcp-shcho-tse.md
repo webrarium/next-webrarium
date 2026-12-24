@@ -10,6 +10,11 @@ date: 2026-12-24
 keywords: ["what is mcp", "model context protocol", "mcp server", "mcp for business", "mcp vs api", "connect ai to crm", "mcp claude", "mcp chatgpt", "n8n mcp"]
 related: ["bezpeka-ai-ahentiv", "shcho-vmiiut-ai-ahenty", "n8n-shcho-tse-i-yak-pochaty", "ai-agent-vs-chatbot"]
 tools: ["claude", "chatgpt", "googlegemini", "n8n", "shopify"]
+sources:
+  - name: "Model Context Protocol Blog"
+    url: "https://blog.modelcontextprotocol.io/posts/2026-07-28/"
+  - name: "Claude Help Center"
+    url: "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
 faq:
   - q: "What is MCP in simple terms?"
     a: "It is a shared language that AI apps use to talk to other software. A service describes once what it can do (\"find a deal\", \"create a task\"), and any AI app that supports MCP can use it without a separate integration."

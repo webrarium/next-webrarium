@@ -1,0 +1,254 @@
+[
+  {
+    "id": "claude-opus-sonnet-5-6",
+    "date": "2026-12-21",
+    "added": "2026-12-24T15:50:00+02:00",
+    "tag": "models",
+    "sources": [
+      {
+        "name": "Anthropic",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+      }
+    ],
+    "uk": {
+      "title": "Anthropic випустила Claude Opus 5.6 і Sonnet 5.6",
+      "text": "Дві нові моделі за ціною попередніх. Sonnet 5.6 коштує 2 $ за мільйон токенів на вхід і 10 $ на вихід, Opus 5.6 відповідно 4 $ і 20 $. Sonnet тепер стоїть за замовчуванням і на безкоштовному тарифі Claude. Компанія сама попереджає, що посилені обмеження в темах біології й кібербезпеки можуть зачіпати і звичайні запити.",
+      "why": "Якщо ваш бот працює на Sonnet 5.5, перехід не змінить тариф. Спершу проженіть 20–30 власних прикладів і порівняйте відповіді."
+    },
+    "en": {
+      "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6",
+      "text": "Two new models at the price of their predecessors. Sonnet 5.6 costs $2 per million input tokens and $10 per million output, Opus 5.6 costs $4 and $20. Sonnet is now the default on Claude's free plan too. The company itself warns that tighter safeguards around biology and cybersecurity may catch some ordinary requests.",
+      "why": "If your bot runs on Sonnet 5.5, switching won't change your rate. Run 20 to 30 of your own examples first and compare the answers."
+    }
+  },
+  {
+    "id": "gemini-helium",
+    "date": "2026-12-18",
+    "added": "2026-12-24T15:50:00+02:00",
+    "tag": "models",
+    "sources": [
+      {
+        "name": "Google",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+      }
+    ],
+    "uk": {
+      "title": "Google показав Gemini Helium, швидку модель для великих обсягів",
+      "text": "Helium розрахований на щоденні задачі, агентів і потокову обробку. Ціна 1,50 $ за мільйон токенів на вхід і 7,50 $ на вихід, контекст до мільйона токенів. За даними Google, на відповідь іде на 40% менше токенів, ніж у попередньої моделі Hydrogen.",
+      "why": "Кандидат для чат-ботів і розбору документів, де важлива ціна тисячі однакових операцій, а не блискучий текст."
+    },
+    "en": {
+      "title": "Google introduces Gemini Helium, a fast model for high volumes",
+      "text": "Helium is built for everyday tasks, agents and bulk processing. It costs $1.50 per million input tokens and $7.50 per million output, with a context of up to a million tokens. Google says it uses over 40% fewer output tokens than the previous Hydrogen model.",
+      "why": "A candidate for chatbots and document processing, where the price of a thousand identical operations matters more than brilliant prose."
+    }
+  },
+  {
+    "id": "gpt-live-1-2",
+    "date": "2026-12-18",
+    "added": "2026-12-24T15:50:00+02:00",
+    "tag": "voice",
+    "sources": [
+      {
+        "name": "OpenAI",
+        "url": "https://openai.com/index/introducing-gpt-live-1-2"
+      }
+    ],
+    "uk": {
+      "title": "ChatGPT тепер слухає, говорить і дивиться одночасно",
+      "text": "Нова голосова модель GPT-Live-1.2 бачить картинку з камери або екран телефона просто під час розмови. На платних тарифах вона вже за замовчуванням, у безкоштовному працює полегшена версія. OpenAI чесно пише, що модель може не помітити швидкий рух або неправильно прочитати дрібний текст.",
+      "why": "Та сама модель доступна через API, тож голосових помічників для підтримки побільшає. Перш ніж довіряти їй дзвінки, перевірте українську мову на записах ваших клієнтів."
+    },
+    "en": {
+      "title": "ChatGPT can now listen, talk and watch at the same time",
+      "text": "The new voice model, GPT-Live-1.2, sees your camera or phone screen during the conversation. It's already the default on paid plans, and free users get a lighter version. OpenAI openly says it may miss quick movements or misread small text.",
+      "why": "The same model is available through the API, so expect more voice assistants in customer support. Before trusting it with calls, test it on recordings in your customers' own language."
+    }
+  },
+  {
+    "id": "mistral-5-preview",
+    "date": "2026-12-17",
+    "added": "2026-12-24T15:50:00+02:00",
+    "tag": "models",
+    "sources": [
+      {
+        "name": "Mistral AI",
+        "url": "https://mistral.ai/news/mistral-5/"
+      }
+    ],
+    "uk": {
+      "title": "Mistral відкрила попередні версії моделей Mistral 5",
+      "text": "Європейська компанія виклала у відкритий доступ Mistral 5 Flash і Nano. Через API Flash коштує 0,21 $ за мільйон токенів на вхід і 0,60 $ на вихід. Менша Nano, за словами розробників, уміщається на одній серверній відеокарті. Ліцензія безкоштовна для більшості, але має умови для великих компаній і хостингів.",
+      "why": "Варіант для тих, кому не можна віддавати дані в чужу хмару: модель можна поставити на власний сервер. Поки це попередня версія, тож для тестів, а не для клієнтів."
+    },
+    "en": {
+      "title": "Mistral opens previews of its Mistral 5 models",
+      "text": "The European company has published the weights of Mistral 5 Flash and Nano. Through the API, Flash costs $0.21 per million input tokens and $0.60 per million output. The smaller Nano, its developers say, fits on a single server GPU. The licence is free for most, with conditions for large companies and hosting providers.",
+      "why": "An option if your data can't go to someone else's cloud: the model can run on your own server. It's still a preview, so use it for tests rather than customers."
+    }
+  },
+  {
+    "id": "claude-sheets",
+    "date": "2026-12-17",
+    "added": "2026-12-24T15:50:00+02:00",
+    "tag": "office",
+    "sources": [
+      {
+        "name": "Anthropic",
+        "url": "https://claude.com/changelog/claude-sheets-is-generally-available"
+      }
+    ],
+    "uk": {
+      "title": "Таблиці в Claude відкрили для всіх тарифів",
+      "text": "Claude Sheets збирає таблицю з формулами й вкладками за описом у чаті. Вкладку можна наповнити з підключеного сервісу й оновлювати одним натисканням. Функцію поступово вмикають на всіх тарифах, зокрема безкоштовному.",
+      "why": "Зручно для бюджету, трекера чи швидкого розрахунку. Формули все одно перевіряйте: помилка в красивій таблиці лишається помилкою."
+    },
+    "en": {
+      "title": "Spreadsheets in Claude open up to every plan",
+      "text": "Claude Sheets builds a spreadsheet with formulas and tabs from a description in chat. A tab can be filled from a connected service and refreshed with a click. It's rolling out on all plans, including the free one.",
+      "why": "Handy for a budget, a tracker or a quick calculation. Check the formulas anyway: a mistake in a pretty spreadsheet is still a mistake."
+    }
+  },
+  {
+    "id": "gpt-6-3-astra",
+    "date": "2026-12-11",
+    "added": "2026-12-24T15:50:00+02:00",
+    "tag": "models",
+    "sources": [
+      {
+        "name": "OpenAI",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+      },
+      {
+        "name": "Open Data Science",
+        "url": "https://opendatascience.com/last-week-in-ai-december-7-to-13-2026/"
+      }
+    ],
+    "uk": {
+      "title": "OpenAI випустила GPT-6.3 Astra, яка напряму розуміє звук і відео",
+      "text": "Модель сприймає аудіо й відео без проміжної розшифровки і може повертатися до окремих фрагментів запису. Доступна на платних тарифах ChatGPT і через API. Ціна не змінилася, 8 $ за мільйон токенів на вхід і 40 $ на вихід.",
+      "why": "Цікава там, де важливо, як сказано, а не лише що: розбір дзвінків, відеоінструкції. Для чат-бота з типовими питаннями вистачить дешевшої.",
+      "note": "На сторінці OpenAI немає дати, її взято з огляду Open Data Science."
+    },
+    "en": {
+      "title": "OpenAI releases GPT-6.3 Astra, which understands sound and video directly",
+      "text": "The model takes in audio and video with no transcript in between and can go back to particular moments of a recording. It's available on paid ChatGPT plans and through the API. The price hasn't changed: $8 per million input tokens and $40 per million output.",
+      "why": "Interesting where it matters how something was said, not just what: call reviews, video instructions. A chatbot with typical questions will do fine on something cheaper.",
+      "note": "OpenAI's page carries no date, so it comes from the Open Data Science roundup."
+    }
+  },
+  {
+    "id": "claude-duet",
+    "date": "2026-12-10",
+    "added": "2026-12-24T15:50:00+02:00",
+    "tag": "agents",
+    "sources": [
+      {
+        "name": "Anthropic",
+        "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+      }
+    ],
+    "uk": {
+      "title": "Claude Duet, агент для щоденних справ, вийшов з листа очікування",
+      "text": "Duet сам переглядає підключену пошту й календар, бере задачі та надсилає ранковий огляд. Доступний на платних тарифах більш ніж у 150 країнах, окрім ЄЕЗ, Великої Британії та Швейцарії. Окремої ціни немає, він витрачає ліміти вашої підписки.",
+      "why": "Перевірте, чи є ваша країна у списку. Починайте з доступу на читання: агент, який діє без запитання, потребує чітких меж."
+    },
+    "en": {
+      "title": "Claude Duet, an agent for everyday work, drops its waitlist",
+      "text": "Duet goes through your connected email and calendar by itself, picks up tasks and sends a morning brief. It's available on paid plans in more than 150 countries, but not in the EEA, the UK or Switzerland. There's no separate price: it uses your subscription's limits.",
+      "why": "Check whether your country is on the list. Start with read-only access: an agent that acts without being asked needs clear limits."
+    }
+  },
+  {
+    "id": "gemini-transcribe-1",
+    "date": "2026-12-10",
+    "added": "2026-12-24T15:50:00+02:00",
+    "tag": "voice",
+    "sources": [
+      {
+        "name": "Google",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+      }
+    ],
+    "uk": {
+      "title": "Google випустив моделі для розшифровки мовлення",
+      "text": "Gemini Transcribe 1 обробляє записи до восьми годин і розуміє 93 мови, а версія Live працює з живою розмовою, зокрема з телефонним звуком. Можна додати до тисячі власних слів, наприклад назви товарів. Розділення голосів працює до восьми людей і на записах до 15 хвилин.",
+      "why": "Стане в пригоді для розшифровки дзвінків і нарад. Чи є серед мов українська, на сторінці не вказано, тож спершу зробіть пробний запис."
+    },
+    "en": {
+      "title": "Google releases speech-to-text models",
+      "text": "Gemini Transcribe 1 handles recordings of up to eight hours in 93 languages, and a Live version works with real-time speech, including phone audio. You can add up to a thousand words of your own, such as product names. Speaker separation covers up to eight people on recordings under 15 minutes.",
+      "why": "Useful for transcribing calls and meetings. The page doesn't list the languages, so make a test recording in yours first."
+    }
+  },
+  {
+    "id": "gemini-agent-rollout",
+    "date": "2026-12-09",
+    "added": "2026-12-24T15:50:00+02:00",
+    "tag": "agents",
+    "sources": [
+      {
+        "name": "Google Cloud",
+        "url": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent"
+      }
+    ],
+    "uk": {
+      "title": "Агент Gemini з'являється в Gmail, Таблицях і Документах",
+      "text": "Google почав поступовий глобальний запуск для бізнес-клієнтів Workspace. Агент піднімає термінові листи, готує відповідь за даними з диска й чекає схвалення перед надсиланням. Командні помічники отримують власну адресу й бачать лише відкриті для них папки.",
+      "why": "Якщо працюєте в Google Workspace, скоро побачите його у своєму акаунті. До цього часу наведіть лад у спільних папках: агент побачить усе, що ви йому відкриєте."
+    },
+    "en": {
+      "title": "The Gemini agent arrives in Gmail, Sheets and Docs",
+      "text": "Google has begun a phased global rollout for Workspace business customers. The agent brings urgent emails to the top, drafts a reply using files from Drive and waits for approval before sending. Team helpers get their own address and see only the folders opened to them.",
+      "why": "If you use Google Workspace, it will reach your account soon. Tidy up shared folders before then: the agent sees everything you open to it."
+    }
+  },
+  {
+    "id": "search-console-api-ai",
+    "date": "2026-12-09",
+    "added": "2026-12-24T15:50:00+02:00",
+    "tag": "search",
+    "sources": [
+      {
+        "name": "Google Search Central",
+        "url": "https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms"
+      }
+    ],
+    "uk": {
+      "title": "Дані про AI-пошук можна забирати через API Search Console",
+      "text": "Кліки, покази й CTR з AI-функцій Google тепер віддає API, з розбивкою за сторінками, країнами, пристроями та датами. Раніше їх доводилося вивантажувати вручну.",
+      "why": "Можна додати рядок «AI-пошук» в автоматичний звіт у Google Sheets і більше не заходити за ним щотижня."
+    },
+    "en": {
+      "title": "AI search data is now available through the Search Console API",
+      "text": "The API now returns clicks, impressions and CTR from Google's AI features, broken down by page, country, device and date. Until now you had to export them by hand.",
+      "why": "You can add an \"AI search\" row to an automatic Google Sheets report and stop fetching it every week."
+    }
+  },
+  {
+    "id": "search-console-ai-clicks",
+    "date": "2026-12-01",
+    "added": "2026-12-24T15:50:00+02:00",
+    "tag": "search",
+    "sources": [
+      {
+        "name": "Google Search Central",
+        "url": "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights"
+      },
+      {
+        "name": "Search Engine Land",
+        "url": "https://searchengineland.com/what-new-google-ai-search-click-data-reveals-503744"
+      }
+    ],
+    "uk": {
+      "title": "Search Console показує кліки з AI-відповідей",
+      "text": "До показів у звіті про генеративні AI-функції додалися кліки та середній CTR. Перший незалежний аналіз 52 сайтів у Search Engine Land дав CTR на рівні 1,6–1,7%.",
+      "why": "Нарешті видно, чи приводить AI-пошук людей, а не лише згадує вас. Запишіть сьогоднішні цифри, щоб було з чим порівнювати."
+    },
+    "en": {
+      "title": "Search Console now shows clicks from AI answers",
+      "text": "Clicks and average CTR have joined impressions in the report on generative AI features. An early independent analysis of 52 websites in Search Engine Land found a CTR of 1.6% to 1.7%.",
+      "why": "You can finally see whether AI search brings people or just mentions you. Note today's figures so you have something to compare with."
+    }
+  }
+]

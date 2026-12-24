@@ -9,6 +9,13 @@ date: 2026-12-24
 keywords: ["geo просування", "geo оптимізація", "ai пошук", "як потрапити у відповіді chatgpt", "google ai overviews", "ai mode google", "llms.txt", "seo для ai"]
 related: ["shcho-take-seo-prosuvannia", "novyny-ai-hruden-2026", "etapy-stvorennia-saitu", "vidstezhennia-zaiavok-ga4"]
 tools: ["chatgpt", "googlegemini", "claude", "googlesearchconsole"]
+sources:
+  - name: "Google, AI optimization guide"
+    url: "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+  - name: "Google, AI features and your website"
+    url: "https://developers.google.com/search/docs/appearance/ai-features"
+  - name: "Google Search Central Blog"
+    url: "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights"
 faq:
   - q: "Що таке GEO?"
     a: "Generative engine optimization, тобто робота над тим, щоб ваш сайт згадували й цитували AI-відповіді: Google AI Overviews, AI Mode, ChatGPT, Perplexity. У Google вважають, що це те саме SEO, тільки в новому інтерфейсі."

@@ -9,6 +9,11 @@ date: 2026-12-24
 keywords: ["що вміють ai агенти", "можливості ai агентів", "ai агенти для бізнесу", "ai агенти 2026", "приклади ai агентів", "ai агент для підтримки", "чи замінить ai людей"]
 related: ["ai-agent-vs-chatbot", "bezpeka-ai-ahentiv", "mcp-shcho-tse", "kalkuliator-vartosti-chat-bota"]
 tools: ["claude", "chatgpt", "googlegemini", "telegram"]
+sources:
+  - name: "PYMNTS, UC Berkeley benchmark"
+    url: "https://www.pymnts.com/news/artificial-intelligence/2026/ai-agents-fail-3-out-of-4-real-job-tasks/"
+  - name: "OSWorld 2.0, arXiv"
+    url: "https://arxiv.org/html/2606.29537v1"
 faq:
   - q: "Які задачі AI-агент виконує найкраще?"
     a: "Короткі, повторювані й такі, що легко перевірити: відповісти про статус замовлення, розібрати вхідні листи, витягнути дані з рахунку, підготувати чернетку відповіді, зібрати інформацію з джерелами."
