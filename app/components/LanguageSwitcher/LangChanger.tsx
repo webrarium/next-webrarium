@@ -4,19 +4,13 @@ import { useRouter } from "next/navigation";
 import { usePathname } from "next/navigation";
 import { i18nConfig } from "@/i18nConfig";
 import styles from "@/app/components/LanguageSwitcher/LangChanger.module.css";
-import { ChangeEvent, useState, useEffect } from "react";
-import nookies from "nookies";
+import { ChangeEvent } from "react";
 
 export default function LanguageChanger() {
-  const [currentLocale, setCurrentLocale] = useState("uk");
   const router = useRouter();
   const currentPathname = usePathname();
-  //get current locale from cookie NEXT_LOCALE
-  useEffect(function () {
-    nookies.get(null, "NEXT_LOCALE").NEXT_LOCALE
-      ? setCurrentLocale(nookies.get(null, "NEXT_LOCALE")?.NEXT_LOCALE)
-      : "uk";
-  }, []);
+  // The URL decides the language of the page (/en/… is English); the cookie can disagree with it.
+  const currentLocale = /^\/en(\/|$)/.test(currentPathname) ? "en" : "uk";
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const newLocale = e.target.value;
@@ -28,14 +22,10 @@ export default function LanguageChanger() {
     const expires = date.toUTCString();
     document.cookie = `NEXT_LOCALE=${newLocale};expires=${expires};path=/`;
 
-    // redirect to the new locale path
-    if (currentLocale === i18nConfig.defaultLocale) {
-      router.push("/" + newLocale + currentPathname);
-    } else {
-      router.push(
-        currentPathname.replace(`/${currentLocale}`, `/${newLocale}`)
-      );
-    }
+    // Blog articles have different slugs per language, so follow the page's hreflang link first.
+    const alternate = document.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${newLocale}"]`);
+    const bare = currentPathname.replace(/^\/(uk|en)(?=\/|$)/, "") || "/";
+    router.push(alternate ? new URL(alternate.href).pathname : newLocale === "en" ? `/en${bare === "/" ? "" : bare}` : bare);
 
     router.refresh();
   };

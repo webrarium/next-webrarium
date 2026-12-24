@@ -205,6 +205,9 @@ function render(md: string) {
   return { html, headings };
 }
 
+/** Frontmatter dates arrive as Date objects; sorting, meta tags and JSON-LD need YYYY-MM-DD. */
+const isoDate = (d: unknown) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d));
+
 /** Name and localized path of a catalogue service, e.g. "/services/seo-promotion". */
 function narrowService(href: string | undefined, locale: Locale) {
   if (!href) return undefined;
@@ -236,8 +239,8 @@ export function getArticles(locale: Locale = "uk"): Article[] {
         description: data.description,
         category: data.category,
         keywords: data.keywords || [],
-        date: String(data.date),
-        updated: String(data.updated || data.date),
+        date: isoDate(data.date),
+        updated: isoDate(data.updated || data.date),
         coverTitle: data.coverTitle,
         faq: data.faq || [],
         related: data.related || [],
@@ -248,7 +251,7 @@ export function getArticles(locale: Locale = "uk"): Article[] {
         readingMinutes: Math.max(3, Math.round(words / (locale === "en" ? 220 : 180))),
       } as Article;
     })
-    .sort((a, b) => (a.date < b.date ? 1 : -1));
+    .sort((a, b) => b.date.localeCompare(a.date));
   cache[locale] = list;
   return list;
 }
