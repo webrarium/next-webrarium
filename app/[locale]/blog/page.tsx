@@ -27,11 +27,12 @@ export function generateMetadata({ params }: { params: { locale: string } }): Me
   };
 }
 
-export default function BlogIndex({ params }: { params: { locale: string } }) {
+export default async function BlogIndex({ params }: { params: { locale: string } }) {
   const locale = asLocale(params.locale);
   if (!locale) notFound();
   const t = BLOG_T[locale];
   const n = NEWS_T[locale];
+  const latest = (await getNews(locale)).slice(0, 3);
   const articles = getArticles(locale);
   return (
     <main className="container">
@@ -69,7 +70,7 @@ export default function BlogIndex({ params }: { params: { locale: string } }) {
             <Link href={blogPath(locale, "/blog/news")}>{n.all} →</Link>
           </div>
           <ul>
-            {getNews(locale).slice(0, 3).map((x) => (
+            {latest.map((x) => (
               <li key={x.id}>
                 <Link href={`${blogPath(locale, "/blog/news")}#${x.id}`}>
                   <time dateTime={x.date}>{newsDay(x.date, locale)}</time>

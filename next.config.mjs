@@ -26,7 +26,7 @@ const nextConfig = {
     outputFileTracingIncludes: {
       "/api/blog-cover/[slug]": ["./content/blog/**/*", "./public/fonts/**/*", "./public/logos/tools/**/*"],
       "/api/blog-cover/en/[slug]": ["./content/blog/**/*", "./public/fonts/**/*", "./public/logos/tools/**/*"],
-      "/[locale]/blog/**": ["./content/blog/**/*"],
+      "/[locale]/blog/**": ["./content/blog/**/*", "./content/news/**/*"],
       "/[locale]/services/[slug]": ["./content/blog/**/*"],
     },
   },
