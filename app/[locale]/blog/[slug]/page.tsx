@@ -84,6 +84,7 @@ export default async function ArticlePage({ params }: { params: { locale: string
   const a = await localPrices(found, locale);
   const t = BLOG_T[locale];
   const cat = getCategory(a.category, locale)!;
+  const service = a.service || cat.service;
   const path = blogPath(locale, `/blog/${a.slug}`);
   const catPath = blogPath(locale, `/blog/category/${cat.slug}`);
   const cover = coverUrl(a.slug, locale);
@@ -187,8 +188,8 @@ export default async function ArticlePage({ params }: { params: { locale: string
             <p>{t.cta}</p>
           </div>
           <div className={styles.cta_actions}>
-            <Link href={`${cat.service.path}#contact`} className={styles.cta_btn}>{t.sideDiscuss} →</Link>
-            <Link href={cat.service.path} className={styles.cta_more}>{t.service} {cat.service.name}</Link>
+            <Link href={`${service.path}#contact`} className={styles.cta_btn}>{t.sideDiscuss} →</Link>
+            <Link href={service.path} className={styles.cta_more}>{t.service} {service.name}</Link>
           </div>
         </aside>
         {a.faq.length > 0 && (
@@ -218,9 +219,9 @@ export default async function ArticlePage({ params }: { params: { locale: string
           <div className={styles.banner}>
             <PupaIcon size={56} animated="lively" bigEyes />
             <p className={styles.banner_kicker}>{cat.name}</p>
-            <p className={styles.banner_title}>{cat.service.name}</p>
+            <p className={styles.banner_title}>{service.name}</p>
             <p className={styles.banner_text}>{t.sideText}</p>
-            <Link href={`${cat.service.path}#contact`} className={styles.banner_btn}>
+            <Link href={`${service.path}#contact`} className={styles.banner_btn}>
               {t.sideDiscuss} →
             </Link>
             <a href="https://wa.me/380674614067" target="_blank" rel="noopener" className={styles.banner_link}>

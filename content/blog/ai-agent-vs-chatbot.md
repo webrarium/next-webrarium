@@ -6,7 +6,7 @@ coverTitle: "AI-агент vs чат-бот: у чому різниця для �
 category: ai
 date: 2026-11-28
 keywords: ["ai агент", "ai агент це", "ai агенти для бізнесу", "ai агент і чат бот різниця", "як працює ai агент", "приклади ai агентів"]
-related: ["skilky-koshtuie-chat-bot", "avtomatyzatsiia-biznes-protsesiv-za-dopomohoiu-shi", "claude-chatgpt-gemini-dlia-biznesu"]
+related: ["shcho-vmiiut-ai-ahenty", "mcp-shcho-tse", "skilky-koshtuie-chat-bot", "claude-chatgpt-gemini-dlia-biznesu"]
 faq:
   - q: "AI-агент — це те саме, що ChatGPT?"
     a: "Ні. ChatGPT — це інтерфейс до мовної моделі. AI-агент використовує модель (GPT, Claude чи Gemini) як «мозок», але додатково має доступ до ваших систем — CRM, магазину, пошти — і правила, що йому дозволено робити. Саме інструменти й правила перетворюють модель на агента."

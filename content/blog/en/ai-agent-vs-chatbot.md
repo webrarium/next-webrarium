@@ -7,7 +7,7 @@ coverTitle: "AI agent vs chatbot: what's the difference for a business"
 category: ai
 date: 2026-11-28
 keywords: ["ai agent", "what is an ai agent", "ai agents for business", "ai agent vs chatbot", "how ai agents work", "ai agent examples"]
-related: ["skilky-koshtuie-chat-bot", "avtomatyzatsiia-biznes-protsesiv-za-dopomohoiu-shi", "claude-chatgpt-gemini-dlia-biznesu"]
+related: ["shcho-vmiiut-ai-ahenty", "mcp-shcho-tse", "skilky-koshtuie-chat-bot", "claude-chatgpt-gemini-dlia-biznesu"]
 faq:
   - q: "Is an AI agent the same as ChatGPT?"
     a: "No. ChatGPT is an interface to a language model. An AI agent uses a model (GPT, Claude or Gemini) as its brain, but it also has access to your systems, such as your CRM, store and email, plus rules about what it may do. The tools and rules are what turn a model into an agent."

@@ -7,7 +7,7 @@ coverTitle: "n8n: what it is and how to start"
 category: automation
 date: 2026-12-07
 keywords: ["n8n", "what is n8n", "n8n guide", "n8n free", "n8n self hosted", "n8n docker", "n8n pricing", "n8n ai agent", "n8n telegram"]
-related: ["make-zapier-n8n-shcho-obraty", "avtomatyzatsiia-biznes-protsesiv-za-dopomohoiu-shi", "shopify-nova-poshta-monobank-avtomatyzatsiia"]
+related: ["make-zapier-n8n-shcho-obraty", "mcp-shcho-tse", "avtomatyzatsiia-biznes-protsesiv-za-dopomohoiu-shi", "shopify-nova-poshta-monobank-avtomatyzatsiia"]
 tools: ["n8n", "telegram", "googlesheets", "novaposhta", "claude"]
 faq:
   - q: "Is n8n free?"

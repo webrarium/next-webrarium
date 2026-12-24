@@ -7,7 +7,7 @@ coverTitle: "SEO in plain words"
 category: websites
 date: 2026-12-23
 keywords: ["what is seo", "seo meaning", "search engine optimisation", "how seo works", "seo strategy", "how long does seo take"]
-related: ["etapy-stvorennia-saitu", "mihratsiia-na-shopify-bez-vtraty-seo", "vidstezhennia-zaiavok-ga4"]
+related: ["ai-poshuk-geo-prosuvannia", "etapy-stvorennia-saitu", "mihratsiia-na-shopify-bez-vtraty-seo", "vidstezhennia-zaiavok-ga4"]
 faq:
   - q: "What is SEO in simple terms?"
     a: "It's work on a website so Google shows it higher when people search for your products or services: technical fixes, pages for real queries, useful content and mentions on other sites."

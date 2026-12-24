@@ -6,7 +6,7 @@ coverTitle: "SEO-просування простими словами"
 category: websites
 date: 2026-12-23
 keywords: ["seo просування це", "seo просування сайту це", "пошукова оптимізація сайту це", "що таке seo", "методи просування сайту", "стратегія просування сайту", "просування сайту в google", "розкрутка сайту"]
-related: ["etapy-stvorennia-saitu", "mihratsiia-na-shopify-bez-vtraty-seo", "vidstezhennia-zaiavok-ga4"]
+related: ["ai-poshuk-geo-prosuvannia", "etapy-stvorennia-saitu", "mihratsiia-na-shopify-bez-vtraty-seo", "vidstezhennia-zaiavok-ga4"]
 faq:
   - q: "Що таке SEO-просування простими словами?"
     a: "Це робота над сайтом, щоб Google показував його вище, коли люди шукають ваші товари чи послуги. Вона включає технічні виправлення, сторінки під реальні запити, корисний контент і згадки сайту на інших ресурсах."

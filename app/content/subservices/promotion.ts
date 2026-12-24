@@ -178,7 +178,7 @@ export const PROMOTION_SUBS: Sub[] = [
         "What do I get each month?", "A report with rankings, clicks and leads from search, a list of changes made and the plan for next month. All data lives in your Search Console and GA4, and the access stays yours."),
     ],
     pins: ["googlesearchconsole", "googleanalytics", "googletagmanager", "wordpress", "webflow", "shopify"],
-    articles: ["shcho-take-seo-prosuvannia", "mihratsiia-na-shopify-bez-vtraty-seo", "vidstezhennia-zaiavok-ga4"],
+    articles: ["shcho-take-seo-prosuvannia", "ai-poshuk-geo-prosuvannia", "vidstezhennia-zaiavok-ga4"],
   },
   localSeo("seo-promotion-kyiv", "Київ", "у Києві", "з Києва", "Kyiv"),
   localSeo("seo-promotion-lviv", "Львів", "у Львові", "зі Львова", "Lviv"),
