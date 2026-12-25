@@ -20,12 +20,68 @@ type Overrides = Record<string, Record<string, Record<string, Localized | Locali
 const t = (text: string) => ({ type: "text", text });
 const doc = (...paras: string[]) => ({ type: "doc", content: paras.map((p) => ({ type: "paragraph", content: [t(p)] })) });
 
+/** Paragraphs with a bold title: shown as numbered step cards. */
+const steps = (...items: [string, string][]) => ({
+  type: "doc",
+  content: items.map(([h, p]) => ({ type: "paragraph", content: [{ type: "text", text: h, marks: [{ type: "bold" }] }, t(" " + p)] })),
+});
+
 export const OVERRIDES: Overrides = {
 
   // ---------- Case studies: shorter <title>/description for search results ----------
   "projects/creating-a-personal-online-store-for-an-artist": {
     _root: {
       meta_title: { uk: "Shopify-магазин для художника: продажі ×4 | Webrarium", en: "Shopify Store for an Artist: 4x Growth in Art Sales | Webrarium" },
+      meta_description: {
+        uk: "Кейс: розробка магазину на Shopify для художника. 433 картини, доставка по світу, продажі ×4 за квартал. Як продавати картини онлайн, покроково.",
+        en: "Case study: a Shopify art store with 433 works, worldwide shipping and 4x sales in a quarter. How to set up an online art store, step by step.",
+      },
+      title: { uk: "Shopify-магазин для художника: продаж картин онлайн по всьому світу", en: "Shopify Store for an Artist: Selling Art Online Worldwide" },
+      subtitle: {
+        uk: "Художник Олександр Балбишев хотів продавати картини напряму, без посередників. Ми зробили магазин на Shopify з нуля: дизайн, каталог, оплату й доставку. За перший квартал дохід від картин зріс у 4 рази.",
+        en: "Artist Oleksandr Balbyshev wanted to sell paintings directly, without middlemen. We built a Shopify store from scratch: design, catalogue, payments and shipping. Art revenue grew 4x in the first quarter.",
+      },
+      description: {
+        uk: "Онлайн-магазин картин на Shopify для сучасного художника: власна тема, каталог за серіями, картка роботи із сертифікатом і доставка по всьому світу.",
+        en: "An online art store on Shopify for a contemporary artist: a custom theme, a catalogue by series, artwork pages with a certificate and worldwide shipping.",
+      },
+    },
+    project_headline: {
+      headline: { uk: "Інтернет-магазин картин замість посередників", en: "An online art store instead of middlemen" },
+      text: {
+        uk: doc(
+          "Олександр Балбишев, український художник, пише олією на полотні й працює зі знайденими радянськими предметами. Його роботи є в приватних колекціях Європи, Північної Америки й Австралії. Покупці приходили із соцмереж та арт-майданчиків, і кожен продаж залежав від чужих правил і комісій.",
+          "Потрібне було власне місце: інтернет-магазин, де видно всю творчість, а картину можна оплатити й отримати в іншій країні без довгого листування. Ми обрали Shopify, бо там уже є хостинг, кошик і безпечна оплата, а керувати каталогом може людина без технічних знань."
+        ),
+        en: doc(
+          "Oleksandr Balbyshev is a Ukrainian artist who paints in oil on canvas and works with found Soviet objects. His pieces are in private collections across Europe, North America and Australia. Buyers came from social media and art platforms, and every sale depended on someone else's rules and commissions.",
+          "He needed a place of his own: an online store that shows the whole body of work, where a painting can be paid for and delivered to another country without a long email thread. We chose Shopify because hosting, the cart and secure payments are already there, and a person with no technical skills can manage the catalogue."
+        ),
+      },
+    },
+    project_results_card: {
+      text: [
+        { uk: "магазин з нуля: каталог, кошик, онлайн-оплата, міжнародна доставка й мобільна версія", en: "a store from scratch: catalogue, cart, online payment, international shipping and a mobile version" },
+        { uk: "зростання доходу від продажу картин за перший квартал після запуску магазину", en: "growth in art revenue in the first quarter after the store launched" },
+        { uk: "власний магазин поруч із виставками й арт-майданчиками, з прямим контактом із покупцем", en: "his own store alongside exhibitions and art platforms, with direct contact with the buyer" },
+      ],
+    },
+    project_realization: {
+      title: { uk: "Етапи створення магазину на Shopify", en: "How we built the Shopify store" },
+      text: {
+        uk: steps(
+          ["Вивчили ринок", "Подивилися, як показують роботи великі аукціони й галереї, визначили аудиторію й розібрали магазини конкурентів."],
+          ["Зробили дизайн і тему", "Намалювали макети у Figma й зібрали власну тему на Liquid, у якій головне місце завжди займає картина."],
+          ["Налаштували продажі", "Завантажили каталог, підключили кошик, оплату, доставку й потрібні додатки."],
+          ["Підготували до пошуку", "Написали SEO-описи для робіт, налаштували метадані й показали художнику, як додавати картини самому."]
+        ),
+        en: steps(
+          ["Studied the market", "We looked at how major auctions and galleries present works, defined the audience and went through competitors' stores."],
+          ["Designed the theme", "We drew the layouts in Figma and built a custom Liquid theme where the painting always takes the main spot."],
+          ["Set up sales", "We uploaded the catalogue and connected the cart, payments, shipping and the apps the store needed."],
+          ["Prepared it for search", "We wrote SEO descriptions for the works, set up metadata and showed the artist how to add paintings himself."]
+        ),
+      },
     },
   },
   "projects/146-registrations-from-the-advertising-campaign-for-the-ucu-business-school": {
