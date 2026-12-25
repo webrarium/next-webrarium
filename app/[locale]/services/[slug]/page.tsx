@@ -1,8 +1,9 @@
 import { localPrices } from "@/app/lib/uah";
 import { nbuRate } from "@/app/components/PromoPrice/promo";
 import StoryblokStory from "@storyblok/react/story";
-import { AI_FAQ, AI_SLUG, aiRelatedProjectSlugs, aiServiceMeta, aiServiceStory } from "@/app/content/ai-automation";
-import { TG_FAQ, TG_SLUG, tgRelatedProjectSlugs, tgServiceMeta, tgServiceStory } from "@/app/content/telegram-bots";
+import { withDepth } from "@/app/content/depth";
+import { AI_SLUG, aiRelatedProjectSlugs, aiServiceMeta, aiServiceStory } from "@/app/content/ai-automation";
+import { TG_SLUG, tgRelatedProjectSlugs, tgServiceMeta, tgServiceStory } from "@/app/content/telegram-bots";
 import { PRICES } from "@/app/content/prices";
 import { SUB_BY_SLUG, SUBSERVICES, subMeta, subStory } from "@/app/content/subservices";
 import { notFound } from "next/navigation";
@@ -147,10 +148,11 @@ export async function generateStaticParams() {
 export default async function ServicePage({ params: { locale, slug } }: any) {
   try {
     const { data } = await fetchData(locale, slug);
-    data.story = await localPrices(data.story, locale);
+    data.story = await localPrices(withDepth(data.story, slug, locale), locale);
     const uahRate = locale === "en" ? undefined : await nbuRate();
     const content = data.story.content;
     const name = content.title;
+    const faqItems: { question: string; answer: string }[] = ((content.body || []).find((b: any) => b.component === "service_faq")?.items || []).filter((x: any) => x.question && x.answer);
     const path = `/services/${slug}`;
     const L = locale === "en" ? LABELS.en : LABELS.uk;
     const isPromo = slug === PROMO.slug;
@@ -179,15 +181,16 @@ export default async function ServicePage({ params: { locale, slug } }: any) {
               ],
               locale
             ),
-            ...(slug === AI_SLUG || slug === TG_SLUG || SUB_BY_SLUG[slug]
+            // the same questions the page shows, whatever the source of the page
+            ...(faqItems.length
               ? [
                   {
                     "@context": "https://schema.org",
                     "@type": "FAQPage",
-                    mainEntity: (slug === TG_SLUG ? TG_FAQ : SUB_BY_SLUG[slug] ? SUB_BY_SLUG[slug].faq : AI_FAQ).map((f) => ({
+                    mainEntity: faqItems.map((f) => ({
                       "@type": "Question",
-                      name: locale === "en" ? f.q.en : f.q.uk,
-                      acceptedAnswer: { "@type": "Answer", text: locale === "en" ? f.a.en : f.a.uk },
+                      name: f.question,
+                      acceptedAnswer: { "@type": "Answer", text: f.answer },
                     })),
                   },
                 ]
