@@ -36,6 +36,7 @@
 - [How to appear in ChatGPT and Google AI answers](https://webrarium.com/en/blog/ai-search-optimization-geo): GEO without myths
 - [AI news, December 2026](https://webrarium.com/en/blog/ai-news-december-2026): what matters for a small business
 - [Website live chat](https://webrarium.com/en/blog/website-live-chat-widget): tawk.to, Crisp, Tidio and SendPulse compared, and when a bot is needed
+- [How much SEO costs](https://webrarium.com/en/blog/seo-cost): monthly prices in Ukraine, what they include and warning signs
 - [AI agent vs chatbot](https://webrarium.com/en/blog/ai-agent-vs-chatbot): the difference in real scenarios
 - [Claude vs ChatGPT vs Gemini](https://webrarium.com/en/blog/claude-vs-chatgpt-vs-gemini-for-business): choosing a model for business
 

@@ -1,3 +1,4 @@
+import { inline } from "../ProjectPage/CaseText";
 import styles from "./ServiceDepth.module.css";
 
 const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
@@ -34,26 +35,44 @@ export function ServiceFit({ blok }: { blok: { title: string; heads: [string, st
   );
 }
 
+function DepthTable({ head, rows }: { head: string[]; rows: string[][] }) {
+  return (
+    <table className={styles.table}>
+      <thead>
+        <tr>{head.map((h) => <th key={h} scope="col">{h}</th>)}</tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r[0]}>
+            <th scope="row">{r[0]}</th>
+            {r.slice(1).map((x, i) => <td key={i} data-label={head[i + 1]}>{cap(x)}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 /** What makes the price go down or up. */
 export function ServiceCost({ blok }: { blok: { title: string; head: string[]; rows: string[][] } }) {
   return (
     <section>
       <div className="container">
         <h2>{blok.title}</h2>
-        <table className={styles.table}>
-          <thead>
-            <tr>{blok.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr>
-          </thead>
-          <tbody>
-            {blok.rows.map((r) => (
-              <tr key={r[0]}>
-                <th scope="row">{r[0]}</th>
-                <td data-label={blok.head[1]}>{cap(r[1])}</td>
-                <td data-label={blok.head[2]}>{cap(r[2])}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <DepthTable head={blok.head} rows={blok.rows} />
+      </div>
+    </section>
+  );
+}
+
+/** A direct answer to a search query: 2–3 sentences, then specifics. */
+export function ServiceAnswer({ blok }: { blok: { title: string; text: string[]; head?: string[]; rows?: string[][] } }) {
+  return (
+    <section>
+      <div className="container">
+        <h2>{blok.title}</h2>
+        {blok.text.map((x) => <p key={x} className={styles.answer}>{inline(x)}</p>)}
+        {blok.head && blok.rows && <DepthTable head={blok.head} rows={blok.rows} />}
       </div>
     </section>
   );

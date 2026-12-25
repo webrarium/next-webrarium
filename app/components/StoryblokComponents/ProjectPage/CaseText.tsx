@@ -5,7 +5,7 @@ import styles from "./CaseText.module.css";
 export type CaseTextPart = { h?: string; p?: string[]; ol?: string[]; ul?: string[]; table?: { head: string[]; rows: string[][] } };
 
 /** **bold** and [links](/path) inside a plain string */
-function inline(s: string): ReactNode[] {
+export function inline(s: string): ReactNode[] {
   return s.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g).map((x, i) => {
     const link = x.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (link)

@@ -153,7 +153,7 @@ export const STORE_SUBS: Sub[] = [
     slug: "shopify-migration",
     parent: "online-store",
     h1: p("Перенесення магазину на Shopify", "Migration to Shopify"),
-    metaTitle: p("Міграція магазину на Shopify без втрати SEO | Webrarium", "Store Migration to Shopify Without Losing SEO | Webrarium"),
+    metaTitle: p("Міграція магазину на Shopify без втрати SEO | Webrarium", "Shopify Migration Service: Keep Your Rankings | Webrarium"),
     metaDescription: p(
       "Переносимо магазини на Shopify з WooCommerce, OpenCart, Prom, Хорошопа чи Tilda: товари, клієнти, замовлення, редиректи 301 і позиції в Google.",
       "We migrate online stores to Shopify from WooCommerce, OpenCart, Tilda and others: products, customers, orders, 301 redirects and your Google rankings."

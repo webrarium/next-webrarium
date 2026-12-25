@@ -1,14 +1,17 @@
 ---
 slug: "website-cost"
 title: "How much does a business website cost: what drives the price of development"
-metaTitle: "How much does a business website cost in 2026 | Webrarium"
+metaTitle: "Website Cost in 2026: Development Prices by Type | Webrarium"
 description: "What a business website costs: builder or custom build, design, pages, CMS, integrations, SEO and support. How to compare quotes and avoid overpaying."
 coverTitle: "How much does a business website cost"
 category: websites
 date: 2026-11-28
 updated: 2026-12-25
 keywords: ["how much does a website cost", "website development cost", "website design cost", "turnkey website price", "business website price", "landing page cost"]
-related: ["kalkuliator-vartosti-saitu", "chomu-vidmovytysia-vid-tilda", "ux-audyt-saitu", "vidstezhennia-zaiavok-ga4"]
+related: ["skilky-koshtuie-seo-prosuvannia", "kalkuliator-vartosti-saitu", "chomu-vidmovytysia-vid-tilda", "ux-audyt-saitu", "vidstezhennia-zaiavok-ga4"]
+sources:
+  - name: "HOSTiQ"
+    url: "https://hostiq.ua/blog/ukr/how-much-does-website-cost/"
 faq:
   - q: "Why do some studios quote a price right away and others only after a brief?"
     a: "A price \"right away\" is usually a template or a package with a fixed set of pages. A price after a brief is given when the site is designed around your goals: structure, content, integrations. Both are fair, as long as you compare the same scope of work."
@@ -68,9 +71,9 @@ Copy, photos, video, translations. If there's no content, budget for copywriting
 
 Basic technical SEO (metadata, sitemap, structured data, speed, redirects) should be part of any website. Search engine promotion is a separate service.
 
-## Website cost by type: our prices
+## Website cost by type: our prices in 2026
 
-This is where our prices start. It's the lower end for a small scope; we give an exact figure after a short brief.
+**Website development costs from $245 for a business card site, from $300 for a landing page, from $1,000 for a corporate website and from $1,400 for an online store.** These are our prices for a small scope. Timelines run from a week to three months, and we give an exact figure after a short brief.
 
 | What you need | Price from | What adds the most |
 |---|---|---|
@@ -86,7 +89,21 @@ This is where our prices start. It's the lower end for a small scope; we give an
 
 **How much does a clinic website cost?** A small practice site is close to the price of a corporate one. Doctor profiles, several branches and online booking linked to a medical system make it more expensive. See an example structure on the [clinic website](/en/services/website-for-clinic) page.
 
-**And promotion?** That is a separate budget. Basic SEO should be part of the build, while monthly [SEO services](/en/services/seo-promotion) start from $300 a month.
+**And promotion?** That is a separate budget. Basic SEO should be part of the build, while monthly [SEO services](/en/services/seo-promotion) start from $300 a month. We explain what you pay for in [how much SEO costs](/en/blog/seo-cost).
+
+## Website price: builder, freelancer or studio
+
+The same landing page can cost a few dozen dollars or a few thousand. The difference is who is responsible for the result.
+
+| Who builds it | Market guide in Ukraine | Who it suits | What to keep in mind |
+|---|---|---|---|
+| You, on a website builder | $8–30 a month | testing an idea | your time for copy, design and setup |
+| Freelancer | $350–3,000 per project | a simple site with ready content | who supports the site when they're busy |
+| Studio | from $550, turnkey $2,000–10,000 | a site that has to bring leads | compare the scope, not the total |
+
+The market figures come from the hosting company HOSTiQ. Our starting prices are below the studio average because we begin with a small scope and add the rest once the site is working.
+
+**How much does it cost to run a website?** An ordinary domain is $10–25 a year, about $66 in the .ua zone, and hosting starts at $3–10 a month. On website builders, hosting is already part of the plan.
 
 ## How to read a website proposal
 

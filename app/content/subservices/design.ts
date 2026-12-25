@@ -196,7 +196,7 @@ export const DESIGN_SUBS: Sub[] = [
     slug: "ux-audit",
     parent: "product-design",
     h1: p("UX-аудит і прототипування", "UX Audit and Prototyping"),
-    metaTitle: p("UX-аудит сайту: чому немає конверсій | Webrarium", "UX Audit for Websites and Apps | Webrarium"),
+    metaTitle: p("UX- і usability-аудит сайту: чому немає заявок | Webrarium", "UX and Usability Audit: Why Visitors Leave | Webrarium"),
     metaDescription: p(
       "Проводимо UX-аудит сайтів, магазинів і застосунків: аналіз GA4 і Hotjar, евристики, юзабіліті-тести, список проблем з пріоритетами й прототип рішень у Figma.",
       "UX audits for websites, stores and apps: GA4 and Hotjar analysis, heuristics, usability tests, a prioritised issue list and Figma prototypes of solutions."

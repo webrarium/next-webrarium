@@ -123,7 +123,7 @@ export const PROMOTION_SUBS: Sub[] = [
     slug: "seo-promotion",
     parent: "company-websites",
     h1: p("SEO-просування сайту", "SEO Services"),
-    metaTitle: p("SEO-просування сайту в Google: ціна від $300/міс | Webrarium", "SEO Services for Business from $300/mo | Webrarium"),
+    metaTitle: p("Просування сайту: ціна від $300 на місяць, що входить | Webrarium", "SEO Services for Business from $300/mo | Webrarium"),
     metaDescription: p(
       "Комплексне SEO-просування сайтів у Google: аудит, семантика, технічне SEO, нові сторінки й контент, щомісячні звіти. Від $300 на місяць.",
       "Full SEO for websites in Google: audit, keyword research, technical SEO, new pages and content, schema.org markup and monthly reports. From $300 a month."
@@ -178,7 +178,7 @@ export const PROMOTION_SUBS: Sub[] = [
         "What do I get each month?", "A report with rankings, clicks and leads from search, a list of changes made and the plan for next month. All data lives in your Search Console and GA4, and the access stays yours."),
     ],
     pins: ["googlesearchconsole", "googleanalytics", "googletagmanager", "wordpress", "webflow", "shopify"],
-    articles: ["shcho-take-seo-prosuvannia", "ai-poshuk-geo-prosuvannia", "vidstezhennia-zaiavok-ga4"],
+    articles: ["skilky-koshtuie-seo-prosuvannia", "shcho-take-seo-prosuvannia", "ai-poshuk-geo-prosuvannia"],
   },
   localSeo("seo-promotion-kyiv", "Київ", "у Києві", "з Києва", "Kyiv"),
   localSeo("seo-promotion-lviv", "Львів", "у Львові", "зі Львова", "Lviv"),

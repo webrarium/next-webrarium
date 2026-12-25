@@ -5,6 +5,7 @@ metaTitle: "Chatbots for business: use cases, types, launch | Webrarium"
 description: "Which business tasks a chatbot takes on, how a scripted bot differs from an AI bot, where to run it (Telegram, Instagram, website) and how to prepare."
 coverTitle: "Chatbots for business: what they really do"
 category: ai
+service: "/services/chatbots-developing"
 date: 2026-12-23
 keywords: ["chatbot for business", "chatbot development", "business chatbot", "ai chatbot for business", "lead capture bot", "why a business needs a chatbot"]
 related: ["ai-agent-vs-chatbot", "skilky-koshtuie-chat-bot", "yak-stvoryty-telegram-bota-dlia-biznesu"]
@@ -75,4 +76,4 @@ The price depends on **the number of flows, channels and integrations** and whet
 
 ## The bottom line
 
-A chatbot pays off when it **takes specific repetitive work off the team**: requests, the same questions, bookings, order statuses. Start with one or two of the most painful tasks, run the bot where customers already write, and always leave a way to reach a real person. To work out what to automate in your business, see our [chatbot development and AI automation](/en/services/ai-automation) service or get in touch.
+A chatbot pays off when it **takes specific repetitive work off the team**: requests, the same questions, bookings, order statuses. Start with one or two of the most painful tasks, run the bot where customers already write, and always leave a way to reach a real person. To work out what to automate in your business, see our [chatbot development and AI automation](/en/services/chatbots-developing) service or get in touch.

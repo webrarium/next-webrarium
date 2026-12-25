@@ -41,7 +41,7 @@ import ProjectRealization from "./ProjectPage/ProjectRealization";
 import ProjectImplementation from "./ProjectPage/ProjectImplementation";
 import Clutch from "./Clutch/Clutch";
 import ServiceFAQ from "./ServicePage/ServiceFAQ";
-import { ServiceCost, ServiceFit, ServicePrep } from "./ServicePage/ServiceDepth";
+import { ServiceAnswer, ServiceCost, ServiceFit, ServicePrep } from "./ServicePage/ServiceDepth";
 
 const components = {
 	page: Page,
@@ -88,6 +88,7 @@ const components = {
 	service_faq: ServiceFAQ,
 	service_fit: ServiceFit,
 	service_cost: ServiceCost,
+	service_answer: ServiceAnswer,
 	service_prep: ServicePrep,
 };
 
