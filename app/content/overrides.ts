@@ -95,7 +95,15 @@ export const OVERRIDES: Overrides = {
   },
   "projects/creation-of-3d-motion-animation-for-a-jewelry-brand": {
     _root: {
-      meta_title: { uk: "3D-анімація для ювелірного бренду: кейс | Webrarium", en: "3D Motion Animation for a Jewelry Brand | Webrarium" },
+      meta_title: { uk: "3D-анімація для ювелірного бренду: кейс | Webrarium", en: "3D Jewelry Animation: Case Study and Process | Webrarium" },
+      title: { uk: "3D-анімація прикрас для ювелірного бренду", en: "3D Jewelry Animation for a Jewellery Brand" },
+    },
+    project_headline: {
+      headline: { uk: "Що таке 3D-анімація прикрас", en: "What 3D jewelry animation is" },
+      text: {
+        uk: doc("3D-анімація прикрас це ролик, у якому виріб змодельований на комп'ютері, а не знятий камерою. Вона показує блиск металу, каміння й дрібні деталі, які важко зняти на відео, і дозволяє отримати нові ракурси без повторної зйомки. Для цього бренду ми зробили моделі прикрас, матеріали, світло, рух і готові ролики для реклами."),
+        en: doc("3D jewelry animation is a video where the piece is modelled on a computer rather than filmed. It shows the shine of metal, gems and fine details that are hard to capture on camera, and gives you new angles without another shoot. For this brand we made the jewellery models, materials, lighting, motion and finished clips for ads."),
+      },
     },
   },
   "projects/ebay-product-monitoring-system-with-telegram-alerts-and-interactive-dashboard": {

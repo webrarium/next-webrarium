@@ -5,6 +5,7 @@ metaTitle: "AI agent vs chatbot: what's the difference? | Webrarium"
 description: "An AI agent isn't a smarter chatbot: it acts in your CRM, store and inbox on its own. The difference in real scenarios, and when you don't need an agent."
 coverTitle: "AI agent vs chatbot: what's the difference for a business"
 category: ai
+service: "/services/chatbots-developing"
 date: 2026-11-28
 keywords: ["ai agent", "what is an ai agent", "ai agents for business", "ai agent vs chatbot", "how ai agents work", "ai agent examples"]
 related: ["shcho-vmiiut-ai-ahenty", "mcp-shcho-tse", "skilky-koshtuie-chat-bot", "claude-chatgpt-gemini-dlia-biznesu"]
@@ -105,4 +106,4 @@ Honestly, here's when we advise against an agent:
 
 An AI agent isn't a trendy name for a chatbot. It's a different class of tool: it has access to your systems and takes actions. You need one when there are repetitive tasks with data in a CRM, store or inbox. If a rule solves the task or there are few requests, start with something simpler. And if you're not sure what fits your case, we'll go through your process in a consultation and tell you honestly.
 
-We'll look at your processes and tell you which one you need: [chatbots and AI agents for business](/en/services/ai-automation).
+We'll look at your processes and tell you which one you need: [chatbots and AI agents for business](/en/services/chatbots-developing).

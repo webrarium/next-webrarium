@@ -5,6 +5,7 @@ metaTitle: "AI chatbot cost calculator: Claude, GPT, Gemini | Webrarium"
 description: "Enter your monthly conversations and see the AI bill for Claude, GPT and Gemini at list prices, the manager hours saved and when the chatbot pays for itself."
 coverTitle: "Chatbot cost calculator"
 category: ai
+service: "/services/chatbots-developing"
 date: 2026-11-29
 keywords: ["chatbot cost calculator", "how much does a chatbot cost calculator", "ai chatbot monthly cost", "chatbot price estimate", "chatbot roi calculator", "gpt api cost for a bot", "claude api cost"]
 related: ["skilky-koshtuie-chat-bot", "claude-chatgpt-gemini-dlia-biznesu", "ai-agent-vs-chatbot"]
@@ -74,4 +75,4 @@ The calculator gives you the exact AI bill and realistic savings. Development co
 
 ## In short
 
-Work out your numbers: if the monthly savings are measured in tens of hours, the bot will pay off quickly, and you can use the cheapest model that handles your questions. Want an exact development price for your processes? [Get in touch](/en/services/ai-automation): in 30 minutes we'll go through your requests, pick a model and give you a price along with a forecast of the monthly bill.
+Work out your numbers: if the monthly savings are measured in tens of hours, the bot will pay off quickly, and you can use the cheapest model that handles your questions. Want an exact development price for your processes? [Get in touch](/en/services/chatbots-developing): in 30 minutes we'll go through your requests, pick a model and give you a price along with a forecast of the monthly bill.

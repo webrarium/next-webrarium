@@ -1,6 +1,6 @@
 /**
  * "AI Automation" service — content kept in code (no Storyblok).
- * Replaces the former "Chatbot Development" service (its URL redirects here).
+ * The "Chatbot Development" service is a separate page again: app/content/subservices/chatbots.ts.
  *
  * Copy is built around real Google queries (UA autocomplete, Nov 2026):
  *   ai автоматизація для бізнесу · ai автоматизація бізнес процесів ·
@@ -33,16 +33,16 @@ const id = (p: string) => `ai-${p}-${++uid}`;
 
 const C = {
   title: {
-    uk: "Розробка чат-ботів і AI-автоматизація для бізнесу",
-    en: "Chatbot Development & AI Automation for Business",
+    uk: "AI-автоматизація для бізнесу",
+    en: "AI Automation for Business",
   },
   subtitle: {
     uk: "Чат-боти для бізнесу та AI-агенти на Claude, ChatGPT і Gemini: AI-автоматизація, яку підключаємо до вашої CRM, магазину й месенджерів. Починаємо з одного процесу, який забирає найбільше часу.",
     en: "Business chatbots and AI agents on Claude, ChatGPT and Gemini: AI automation wired into your CRM, store and messengers. We start with the one process that eats the most time.",
   },
   metaTitle: {
-    uk: "Розробка чат-ботів і AI-автоматизація для бізнесу | Webrarium",
-    en: "Chatbot Development & AI Automation for Business | Webrarium",
+    uk: "AI-автоматизація бізнесу: AI-агенти й процеси від $250 | Webrarium",
+    en: "AI Automation for Business: Agents and Workflows | Webrarium",
   },
   metaDescription: {
     uk: "Чат-боти для Telegram, Instagram і сайту та AI-автоматизація: AI-агенти відповідають клієнтам 24/7, приймають заявки й працюють з CRM. Ціни, кейси.",

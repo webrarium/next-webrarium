@@ -68,17 +68,6 @@ const nextConfig = {
         destination: "/uk",
         permanent: true,
       },
-      // Chatbot service merged into AI Automation
-      {
-        source: "/services/chatbots-developing",
-        destination: "/services/ai-automation",
-        permanent: true,
-      },
-      {
-        source: "/en/services/chatbots-developing",
-        destination: "/en/services/ai-automation",
-        permanent: true,
-      },
       // Event websites are no longer offered as a service
       {
         source: "/services/event-websites",

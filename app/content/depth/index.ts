@@ -5,8 +5,10 @@ import { WEBSITES_DEPTH } from "./websites";
 import { COMMERCE_DEPTH } from "./commerce";
 import { MARKETING_DEPTH } from "./marketing";
 import { DESIGN_DEPTH } from "./design";
+import { CHATBOTS_DEPTH } from "./chatbots";
+import { ANSWERS } from "./answers";
 
-export const DEPTH: Record<string, Depth> = { ...AI_DEPTH, ...AUTOMATION_DEPTH, ...WEBSITES_DEPTH, ...COMMERCE_DEPTH, ...MARKETING_DEPTH, ...DESIGN_DEPTH };
+export const DEPTH: Record<string, Depth> = { ...AI_DEPTH, ...AUTOMATION_DEPTH, ...WEBSITES_DEPTH, ...COMMERCE_DEPTH, ...MARKETING_DEPTH, ...DESIGN_DEPTH, ...CHATBOTS_DEPTH };
 
 /** Adds the practical sections before the FAQ and the extra questions to it. Works for pages from code and from Storyblok. */
 export function withDepth(story: any, slug: string, locale: string) {
@@ -28,8 +30,20 @@ export function withDepth(story: any, slug: string, locale: string) {
   const faq = d.faq.map((f, i) => ({ _uid: `${slug}-depth-faq-${i}`, component: "faq_item", question: en ? f[2] : f[0], answer: en ? f[3] : f[1] }));
   const at = body.findIndex((b) => b.component === "service_faq");
   const cut = at < 0 ? body.length : at;
+  const a = ANSWERS[slug];
+  const answer = a && {
+    _uid: `${slug}-answer`,
+    component: "service_answer",
+    title: a.title[l],
+    text: a.text.map((x) => x[l]),
+    head: a.head?.map((x) => x[l]),
+    rows: a.rows?.map((r) => r.map((x) => x[l])),
+  };
+  const first = Math.min(1, cut);
   const out = [
-    ...body.slice(0, cut),
+    ...body.slice(0, first),
+    ...(answer ? [answer] : []),
+    ...body.slice(first, cut),
     fit,
     cost,
     prep,

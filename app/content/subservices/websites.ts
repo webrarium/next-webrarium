@@ -93,7 +93,7 @@ export const WEBSITE_SUBS: Sub[] = [
     slug: "landing-page",
     parent: "company-websites",
     h1: p("Розробка лендінгу", "Landing Page Development"),
-    metaTitle: p("Лендінг і односторінковий сайт під ключ | Webrarium", "Landing Page Development That Converts | Webrarium"),
+    metaTitle: p("Лендінг під ключ: ціна від $300, терміни, що входить | Webrarium", "Landing Page Development: Price from $300 | Webrarium"),
     metaDescription: p(
       "Розробка лендінгу під рекламу й продажі: структура під одну дію, тексти, дизайн, швидке завантаження, форми з передачею в CRM і відстеження конверсій.",
       "Landing pages built for ads and sales: one-action structure, copy, design, fast loading, forms connected to your CRM and conversion tracking set up."
@@ -434,7 +434,7 @@ export const WEBSITE_SUBS: Sub[] = [
     slug: "website-development-lviv",
     parent: "company-websites",
     h1: p("Розробка сайтів у Львові", "Website Development in Lviv"),
-    metaTitle: p("Розробка сайтів у Львові під ключ — веб-студія Webrarium", "Website Development in Lviv — Webrarium Web Studio"),
+    metaTitle: p("Розробка сайтів у Львові: ціни й терміни | Веб-студія Webrarium", "Website Development in Lviv: Prices and Timelines | Webrarium"),
     metaDescription: p(
       "Веб-студія у Львові: розробка сайтів, лендінгів та інтернет-магазинів під ключ, SEO, аналітика й автоматизація заявок. Ціни, терміни, кейси.",
       "A web studio in Lviv: websites, landing pages and online stores built end to end, with SEO, analytics and lead automation. Prices, timelines and cases."

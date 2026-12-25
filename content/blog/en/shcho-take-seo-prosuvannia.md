@@ -47,4 +47,4 @@ Technical fixes show in Search Console within 4–8 weeks, new pages reach stabl
 
 Every month you should get a list of concrete changes, Search Console data on impressions and clicks, and the number of leads from search, with all accounts in your name. Be wary of guaranteed first places, ranking-only reports and vague answers about what was done.
 
-If you'd like one team to both build and grow your site, see our [SEO services](/en/services/seo-promotion). We start with an audit and keyword research, then create pages, fix technical issues and report on leads every month.
+If you'd like one team to both build and grow your site, see our [SEO services](/en/services/seo-promotion) or read [how much SEO costs](/en/blog/seo-cost) first. We start with an audit and keyword research, then create pages, fix technical issues and report on leads every month.

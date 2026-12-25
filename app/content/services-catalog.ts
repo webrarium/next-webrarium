@@ -13,6 +13,7 @@ export const SERVICES_CATALOG: CatalogGroup[] = [
   {
     slug: "ai-automation",
     items: [
+      i("Розробка чат-ботів", "Chatbot development", "/services/chatbots-developing"),
       i("Розробка Telegram-ботів", "Telegram bot development", "/services/telegram-bots"),
       i("Чат-бот для Instagram", "Instagram chatbot", "/services/instagram-chatbot"),
       i("Чат-бот для сайту", "Website chatbot", "/services/website-chatbot"),

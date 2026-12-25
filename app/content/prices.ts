@@ -32,6 +32,7 @@ export const PRICES: Record<string, Price> = {
   "internet-marketing": { min: 300, uk: "Від $300 на місяць за канал", en: "From $300 a month per channel" },
   "shopify-store": STORE,
   "woocommerce-store": STORE,
+  "chatbots-developing": { min: 350, uk: "Від $350 · простий бот за 1–2 тижні", en: "From $350 · a simple bot in 1–2 weeks" },
   "telegram-bots": { min: 350, uk: "Від $350", en: "From $350" },
   "website-chatbot": BOT,
   "instagram-chatbot": BOT,
