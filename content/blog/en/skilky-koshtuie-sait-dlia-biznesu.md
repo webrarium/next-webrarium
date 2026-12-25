@@ -6,7 +6,7 @@ description: "What a business website costs: builder or custom build, design, pa
 coverTitle: "How much does a business website cost"
 category: websites
 date: 2026-11-28
-updated: 2026-11-29
+updated: 2026-12-25
 keywords: ["how much does a website cost", "website development cost", "website design cost", "turnkey website price", "business website price", "landing page cost"]
 related: ["kalkuliator-vartosti-saitu", "chomu-vidmovytysia-vid-tilda", "ux-audyt-saitu", "vidstezhennia-zaiavok-ga4"]
 faq:
@@ -67,6 +67,26 @@ Copy, photos, video, translations. If there's no content, budget for copywriting
 ### SEO and speed
 
 Basic technical SEO (metadata, sitemap, structured data, speed, redirects) should be part of any website. Search engine promotion is a separate service.
+
+## Website cost by type: our prices
+
+This is where our prices start. It's the lower end for a small scope; we give an exact figure after a short brief.
+
+| What you need | Price from | What adds the most |
+|---|---|---|
+| [Business card website](/en/services/business-card-website) | $245 | extra pages, a second language |
+| [Landing page](/en/services/landing-page) | $300 | copy, animation, integrations |
+| [Corporate website](/en/services/corporate-website) | $1,000 | the number of unique templates |
+| [Online store](/en/services/online-store) | $1,400 | filters, payment and delivery, moving products |
+| [Website support](/en/services/website-support) | $100 a month | the volume of edits |
+
+**How much does a WordPress website cost?** About the same, because you pay for design, templates and integrations while the system itself is free. Budget separately for hosting, paid plugins and regular updates. The scope is described on our [WordPress development](/en/services/wordpress-website) page.
+
+**How much does it cost to set up an online store?** A starter store on a ready theme is cheaper. Custom filters, stock, a CRM and moving a large catalogue push the price up. On top of the build, add the platform plan and card processing fees.
+
+**How much does a clinic website cost?** A small practice site is close to the price of a corporate one. Doctor profiles, several branches and online booking linked to a medical system make it more expensive. See an example structure on the [clinic website](/en/services/website-for-clinic) page.
+
+**And promotion?** That is a separate budget. Basic SEO should be part of the build, while monthly [SEO services](/en/services/seo-promotion) start from $300 a month.
 
 ## How to read a website proposal
 
