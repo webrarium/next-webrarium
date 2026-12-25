@@ -21,6 +21,7 @@ import Contact from "./Contact/Contact";
 import PrivacyPolicy from "./PrivacyPolicy/PrivacyPolicy";
 import CaseGallery from "./ProjectPage/CaseGallery";
 import CaseText from "./ProjectPage/CaseText";
+import CaseSteps from "./ProjectPage/CaseSteps";
 import ProjectPage from "./ProjectPage/ProjectPage";
 import ProjectsGrid from "./Projects/ProjectsGrid";
 import ServicePage from "./ServicePage/ServicePage";
@@ -66,6 +67,7 @@ const components = {
 	project: ProjectPage,
 	case_gallery: CaseGallery,
 	case_text: CaseText,
+	case_steps: CaseSteps,
 	projects_grid: ProjectsGrid,
 	project_headline: ProjectHeadline,
 	project_challenge_and_instruments: ProjectChallengeInstruments,

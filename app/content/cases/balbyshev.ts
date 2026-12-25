@@ -5,6 +5,7 @@
  * Artwork prices are the client's, so they are written "800 $" in Ukrainian and never converted.
  */
 import type { CaseTextPart } from "@/app/components/StoryblokComponents/ProjectPage/CaseText";
+import type { CaseStepsData } from "@/app/components/StoryblokComponents/ProjectPage/CaseSteps";
 
 type L = "uk" | "en";
 const t = (text: string) => ({ type: "text", text });
@@ -118,71 +119,103 @@ export function balbyshevInject(l: L) {
     }
   );
 
-  const how = text(
-    "how",
-    {
-      title: "Як створити онлайн-магазин для художника на Shopify",
-      parts: [
-        {
-          p: ["Порядок, у якому ми робили цей магазин, підійде художнику, фотографу, керамісту чи невеликій галереї. Найдовше триває не розробка, а перший крок."],
-          ol: [
-            "**Сфотографуйте роботи.** Потрібні рівне денне світло, точний колір, фрагмент фактури, фото під кутом і знімок у кімнаті, щоб було видно масштаб. На картку Балбишева припадає в середньому шість фото.",
-            "**Розкладіть каталог по серіях.** Люди шукають настрій і тему, а не рік створення. Окремо зробіть колекцію з роботами, які можна купити зараз.",
-            "**Поставте кількість 1 для кожного оригіналу.** Shopify сам покаже, що робота продана, і не дасть двом людям купити одну картину. Для лімітованого принта вкажіть реальний тираж.",
-            "**Опишіть техніку, розмір і стан.** Додайте дюйми для покупців зі США, напишіть, чи є рама, підпис і чи готова картина висіти на стіні.",
-            "**Підключіть оплату.** Shopify Payments працює, якщо бізнес зареєстрований, наприклад, у Німеччині чи Польщі. Для України його немає, тож потрібен інший платіжний сервіс. Докладніше в статті про [магазин на Shopify в Україні](/blog/yak-stvoryty-mahazyn-na-shopify-v-ukraini).",
-            "**Порахуйте доставку до запуску.** Найпростіше для покупця, коли вона вже в ціні. Саме так зроблено тут.",
-            "**Налаштуйте SEO й розсилку.** Title з назвою, жанром і технікою для кожної роботи, форма підписки в меню й щоденник майстерні, до якого можна повертатися.",
-          ],
-        },
-        {
-          h: "Доставка картин за кордон",
-          p: [
-            "Дорогу річ від незнайомого продавця купують, коли зрозуміло, що буде після оплати. Тому умови винесені просто на картку. Картини їдуть у захисному пакуванні, принти в міцному тубусі або пласко, відправлення має трек-номер. На підготовку закладено до 5 робочих днів.",
-            "Окремо написано про **мито й податки**: їх сплачує покупець за правилами своєї країни. Краще сказати це до оплати, ніж пояснювати, коли посилка вже на митниці.",
-          ],
-        },
-        {
-          h: "Чи впорається художник без розробника",
-          p: [
-            "Найчесніша перевірка тут проста: подивитися, чи живе магазин після здачі. Перші роботи опубліковані у вересні 2023 року, а з початку 2024-го в каталозі з'явилася ще **91 робота**, остання в грудні 2026-го. Художник додає картини, змінює ціни й веде щоденник сам.",
-            "Для цього картка товару має бути однаковою для всіх робіт: заповнив поля, завантажив фото, опублікував. Якщо щоразу треба кликати розробника, магазин зупиниться на другому місяці.",
-          ],
-        },
+  const howUk: CaseStepsData = {
+    title: "Як створити онлайн-магазин для художника на Shopify",
+    lead: "Той самий порядок підійде фотографу, керамісту чи невеликій галереї. Найбільше часу забирає не розробка, а підготовка робіт.",
+    stages: [
+      {
+        title: "Підготуйте роботи",
+        result: "На виході папка з фото й описами, з якої збирається каталог.",
+        steps: [
+          { h: "Сфотографуйте кожну картину", text: "Рівне денне світло, точний колір, фрагмент фактури, фото під кутом і знімок у кімнаті. У Балбишева в середньому шість фото на роботу." },
+          { h: "Опишіть техніку й стан", text: "Розмір у сантиметрах і дюймах, матеріал, підпис, рама. Напишіть, чи картина готова висіти на стіні." },
+          { h: "Розкладіть за серіями", text: "Люди шукають настрій і тему, а не рік створення. Роботи, які можна купити зараз, зберіть в окрему колекцію." },
+        ],
+      },
+      {
+        title: "Зберіть магазин",
+        result: "На виході магазин, де картину можна оплатити з іншої країни.",
+        steps: [
+          { h: "Поставте кількість 1", text: "Shopify сам позначить оригінал проданим після оплати. Для лімітованого принта вкажіть реальний тираж." },
+          { h: "Підключіть оплату", text: "Shopify Payments працює для бізнесу в Німеччині чи Польщі, а для України потрібен інший сервіс.", link: { text: "Як це зробити в Україні", href: "/blog/yak-stvoryty-mahazyn-na-shopify-v-ukraini" } },
+          { h: "Порахуйте доставку", text: "Покупцеві найпростіше, коли вона вже в ціні. Саме так працює цей магазин." },
+        ],
+      },
+      {
+        title: "Приведіть покупців",
+        result: "На виході трафік, який не залежить від одного майданчика.",
+        steps: [
+          { h: "Налаштуйте SEO для робіт", text: "Title з назвою, жанром і технікою та окремий description для кожної картини." },
+          { h: "Збирайте підписників", text: "Форма підписки в меню й щоденник майстерні дають людям причину повернутися, навіть якщо сьогодні вони не купили." },
+        ],
+      },
+    ],
+    facts: {
+      title: "Доставка картин за кордон",
+      rows: [
+        ["Підготовка", "до 5 робочих днів"],
+        ["Картини", "у міцному захисному пакуванні"],
+        ["Принти", "пласко або в тубусі, що не мнеться"],
+        ["Відстеження", "трек-номер для кожного відправлення"],
+        ["Мито й податки", "платить покупець, і на картці про це сказано до оплати"],
       ],
     },
-    {
-      title: "How to set up an online art store on Shopify",
-      parts: [
-        {
-          p: ["The order we followed for this store works for a painter, a photographer, a ceramicist or a small gallery. The longest part isn't development, it's the first step."],
-          ol: [
-            "**Photograph the works.** You need even daylight, accurate colour, a close-up of the texture, a shot at an angle and one in a room to show the scale. Balbyshev's pages have six photos on average.",
-            "**Arrange the catalogue by series.** People look for a mood and a subject, not the year a piece was made. Keep a separate collection for works available right now.",
-            "**Set the quantity to 1 for every original.** Shopify marks the work as sold by itself and won't let two people buy the same painting. For a limited print, enter the real edition size.",
-            "**Describe the medium, size and condition.** Add inches for buyers in the US, and say whether the work is framed, signed and ready to hang.",
-            "**Connect payments.** Shopify Payments works if your business is registered in a supported country such as Germany, Poland or the US. It isn't available in Ukraine, so you need another provider there. More in our guide to [running a Shopify store in Ukraine](/en/blog/shopify-store-in-ukraine).",
-            "**Work out shipping before launch.** It's easiest for the buyer when shipping is already in the price, and that's how it works here.",
-            "**Set up SEO and a newsletter.** A title with the name, genre and medium for every piece, a subscribe link in the menu and a studio diary worth coming back to.",
-          ],
-        },
-        {
-          h: "Shipping paintings abroad",
-          p: [
-            "People buy an expensive item from a stranger when they know what happens after they pay. So the terms sit right on the artwork page. Paintings travel in protective packaging, prints go flat or in a dent-resistant tube, and every parcel has tracking. Preparation takes up to 5 business days.",
-            "**Customs duties and taxes** get their own note: the buyer pays them under the rules of their country. It's better to say so before payment than to explain it when the parcel is already at customs.",
-          ],
-        },
-        {
-          h: "Can an artist run the store without a developer?",
-          p: [
-            "The most honest test is whether the store stays alive after handover. The first works were published in September 2023, and since the start of 2024 another **91 works** have appeared, the latest in December 2026. The artist adds paintings, changes prices and keeps the diary himself.",
-            "For that, the product page has to be the same for every work: fill in the fields, upload photos, publish. If you need a developer each time, the store stalls in its second month.",
-          ],
-        },
+    proof: {
+      title: "Чи впорається художник без розробника",
+      value: "91",
+      label: "нова робота в каталозі з початку 2024 року",
+      text: "Магазин живе після здачі: художник сам додає картини, змінює ціни й веде щоденник. Допомагає однакова картка для всіх робіт, де треба лише заповнити поля й завантажити фото.",
+    },
+  };
+  const howEn: CaseStepsData = {
+    title: "How to set up an online art store on Shopify",
+    lead: "The same order works for a photographer, a ceramicist or a small gallery. Preparing the works takes longer than development.",
+    stages: [
+      {
+        title: "Prepare the works",
+        result: "You end up with a folder of photos and descriptions to build the catalogue from.",
+        steps: [
+          { h: "Photograph every painting", text: "Even daylight, accurate colour, a close-up of the texture, a shot at an angle and one in a room. Balbyshev has six photos per work on average." },
+          { h: "Describe medium and condition", text: "Size in centimetres and inches, material, signature, frame. Say whether the painting is ready to hang." },
+          { h: "Arrange by series", text: "People look for a mood and a subject, not the year. Keep works available right now in a separate collection." },
+        ],
+      },
+      {
+        title: "Build the store",
+        result: "You end up with a store where a painting can be paid for from another country.",
+        steps: [
+          { h: "Set the quantity to 1", text: "Shopify marks an original as sold once it's paid for. For a limited print, enter the real edition size." },
+          { h: "Connect payments", text: "Shopify Payments works for businesses in the US, Germany or Poland, but not in Ukraine, where you need another provider.", link: { text: "How it works in Ukraine", href: "/en/blog/shopify-store-in-ukraine" } },
+          { h: "Work out shipping", text: "It's easiest for the buyer when shipping is already in the price. That's how this store works." },
+        ],
+      },
+      {
+        title: "Bring in buyers",
+        result: "You end up with traffic that doesn't depend on a single platform.",
+        steps: [
+          { h: "Set up SEO for each work", text: "A title with the name, genre and medium, and a separate description for every painting." },
+          { h: "Collect subscribers", text: "A subscribe link in the menu and a studio diary give people a reason to come back, even if they didn't buy today." },
+        ],
+      },
+    ],
+    facts: {
+      title: "Shipping paintings abroad",
+      rows: [
+        ["Preparation", "up to 5 business days"],
+        ["Paintings", "in sturdy protective packaging"],
+        ["Prints", "flat or in a dent-resistant tube"],
+        ["Tracking", "a tracking number for every shipment"],
+        ["Duties and taxes", "paid by the buyer, and the artwork page says so before payment"],
       ],
-    }
-  );
+    },
+    proof: {
+      title: "Can an artist run it without a developer?",
+      value: "91",
+      label: "new works in the catalogue since the start of 2024",
+      text: "The store stays alive after handover: the artist adds paintings, changes prices and keeps the diary himself. It helps that every work uses the same page, where you only fill in the fields and upload photos.",
+    },
+  };
+  const how = { _uid: "bal-how", component: "case_steps", ...(en ? howEn : howUk) };
 
   const next = text(
     "next",
