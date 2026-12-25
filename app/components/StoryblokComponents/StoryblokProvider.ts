@@ -20,6 +20,7 @@ import TestimonialCard from "./Testimonials/TestimonialCard";
 import Contact from "./Contact/Contact";
 import PrivacyPolicy from "./PrivacyPolicy/PrivacyPolicy";
 import CaseGallery from "./ProjectPage/CaseGallery";
+import CaseText from "./ProjectPage/CaseText";
 import ProjectPage from "./ProjectPage/ProjectPage";
 import ProjectsGrid from "./Projects/ProjectsGrid";
 import ServicePage from "./ServicePage/ServicePage";
@@ -64,6 +65,7 @@ const components = {
 	"privacy-policy": PrivacyPolicy,
 	project: ProjectPage,
 	case_gallery: CaseGallery,
+	case_text: CaseText,
 	projects_grid: ProjectsGrid,
 	project_headline: ProjectHeadline,
 	project_challenge_and_instruments: ProjectChallengeInstruments,

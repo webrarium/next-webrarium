@@ -1,4 +1,5 @@
 import { tmInject, TM_FAQ_EXTRA } from "./cases/tobimozhna";
+import { balbyshevInject, BALBYSHEV_FAQ_EXTRA } from "./cases/balbyshev";
 // Structured "challenges & tools" for each case. Shown instead of the free-text Storyblok block.
 type Pair = { uk: string; en: string };
 export type CaseChallenge = { title: Pair; text: Pair };
@@ -12,6 +13,8 @@ export type CaseExtras = {
   hide?: string[];
   /** extra blocks inserted after the first block of the given component */
   inject?: (locale: "uk" | "en") => { after: string; blocks: any[] }[];
+  /** date of the last edit made in code (ISO), for dateModified */
+  updated?: string;
   /** extra FAQ items appended to the case FAQ (also used for FAQPage schema) */
   faqExtra?: { q: Pair; a: Pair }[];
 }
@@ -33,6 +36,9 @@ export const CASES: Record<string, CaseExtras> = {
     toolsNote: { uk: "І мізки PPC-фахівця, SEO-друга та маркетинг-менеджера.", en: "Plus the brains of a PPC specialist, an SEO friend and a marketing manager." },
   },
   "creating-a-personal-online-store-for-an-artist": {
+    inject: balbyshevInject,
+    faqExtra: BALBYSHEV_FAQ_EXTRA,
+    updated: "2026-12-25",
     challenges: [
       c("Сильна вітрина", "Роботи мали виглядати онлайн не гірше, ніж на виставці в галереї.",
         "A strong showcase", "The work had to look online as good as it does on a gallery wall."),

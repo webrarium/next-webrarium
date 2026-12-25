@@ -160,7 +160,7 @@ function caseLd(story: any, slug: string, locale: string) {
       mainEntityOfPage: { "@type": "WebPage", "@id": url },
       inLanguage: en ? "en" : "uk",
       datePublished: story.first_published_at || story.published_at || undefined,
-      dateModified: story.published_at || story.first_published_at || undefined,
+      dateModified: extra?.updated || story.published_at || story.first_published_at || undefined,
       author: org,
       publisher: org,
       articleSection: en ? "Case studies" : "Кейси",
