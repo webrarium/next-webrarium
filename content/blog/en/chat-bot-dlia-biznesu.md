@@ -55,7 +55,7 @@ The main rule: **where your customers already write**, not where it's easiest fo
 
 **Instagram** is for stores, salons, cafés and anyone who sells through Direct. Use only Meta's official API and keep the 24-hour rule in mind; details in our article on the [Instagram chatbot](/en/blog/instagram-chatbot).
 
-**The website** is for B2B and services where customers study the offer first. A widget answers questions and collects requests while the person is still on the page.
+**The website** is for B2B and services where customers study the offer first. A widget answers questions and collects requests while the person is still on the page. We compare the ones you can install yourself in the article on [website live chat](/en/blog/website-live-chat-widget).
 
 One bot can run **in several channels at once** and send every request into one CRM, so nothing gets lost between messengers.
 

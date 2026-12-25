@@ -35,6 +35,7 @@
 - [AI assistant and knowledge base for teams](https://webrarium.com/en/blog/ai-assistant-knowledge-base): RAG, preparing documents, testing accuracy
 - [How to appear in ChatGPT and Google AI answers](https://webrarium.com/en/blog/ai-search-optimization-geo): GEO without myths
 - [AI news, December 2026](https://webrarium.com/en/blog/ai-news-december-2026): what matters for a small business
+- [Website live chat](https://webrarium.com/en/blog/website-live-chat-widget): tawk.to, Crisp, Tidio and SendPulse compared, and when a bot is needed
 - [AI agent vs chatbot](https://webrarium.com/en/blog/ai-agent-vs-chatbot): the difference in real scenarios
 - [Claude vs ChatGPT vs Gemini](https://webrarium.com/en/blog/claude-vs-chatgpt-vs-gemini-for-business): choosing a model for business
 

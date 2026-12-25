@@ -96,9 +96,9 @@ export const AI_SUBS: Sub[] = [
     slug: "website-chatbot",
     parent: "ai-automation",
     h1: p("Чат-бот для сайту", "Website Chatbot Development"),
-    metaTitle: p("Чат-бот для сайту з AI: консультант 24/7 | Webrarium", "AI Website Chatbot: a 24/7 Assistant | Webrarium"),
+    metaTitle: p("Чат-бот для сайту: AI онлайн-консультант 24/7 | Webrarium", "AI Website Chatbot: a 24/7 Assistant | Webrarium"),
     metaDescription: p(
-      "AI-чат-бот для сайту: відповідає з вашої бази знань, збирає заявки, записує на дзвінок і передає розмову менеджеру. Webflow, WordPress, Shopify.",
+      "Онлайн-консультант на сайт з AI: відповідає з вашої бази знань, збирає заявки, записує на дзвінок і передає розмову менеджеру. Webflow, WordPress, Shopify.",
       "AI chatbot for your website: answers from your knowledge base, captures leads, books calls and hands over to a manager. Webflow, WordPress, Shopify, Next.js."
     ),
     subtitle: p(
@@ -149,6 +149,8 @@ export const AI_SUBS: Sub[] = [
     faq: [
       q("Чим AI-бот кращий за звичайний онлайн-чат?", "Онлайн-чат працює, лише коли менеджер на місці. AI-бот відповідає миттєво й цілодобово, а менеджер отримує вже кваліфіковану заявку.",
         "How is an AI bot better than live chat?", "Live chat only works when a manager is online. An AI bot replies instantly around the clock, and the manager receives an already qualified lead."),
+      q("Чи можна поставити онлайн-консультанта на сайт без програміста?", "Так, якщо вистачає звичайного чату: tawk.to чи Crisp ставляться коротким кодом за вечір, і відповідаєте ви самі. Ми потрібні, коли бот має знати ваші ціни, відповідати без вас і класти заявки в CRM. Готові віджети порівняли в статті про онлайн-чат для сайту.",
+        "Can I add a live chat to my site without a developer?", "Yes, if a plain chat is enough: tawk.to or Crisp go in with a short piece of code in one evening, and you answer yourself. You need us when the bot has to know your prices, reply without you and put leads in the CRM. We compare ready-made widgets in the article on website live chat."),
       q("Чи сповільнить бот сайт?", "Ні. Віджет завантажується після основного контенту й не впливає на Core Web Vitals.",
         "Will the bot slow down my site?", "No. The widget loads after the main content and doesn't affect Core Web Vitals."),
       q("Звідки бот бере відповіді?", "З бази знань: сторінок сайту, документів, прайсів і FAQ. Ми структуруємо їх і налаштовуємо пошук, щоб відповідь спиралася на ваші дані.",
@@ -159,7 +161,7 @@ export const AI_SUBS: Sub[] = [
         "How much does a website chatbot cost?", "From $600 for the build. The total depends on the size of the knowledge base, CRM and calendar integrations, and the number of conversations, which sets the monthly AI bill. The chatbot cost calculator gives a rough figure; we give an exact one after reviewing the task."),
     ],
     pins: ["claude", "chatgpt", "webflow", "wordpress", "shopify"],
-    articles: ["chat-bot-dlia-biznesu", "ai-agent-vs-chatbot", "skilky-koshtuie-chat-bot"],
+    articles: ["onlain-chat-dlia-saitu", "chat-bot-dlia-biznesu", "ai-agent-vs-chatbot", "skilky-koshtuie-chat-bot"],
     calc: "chatbot",
   },
   {

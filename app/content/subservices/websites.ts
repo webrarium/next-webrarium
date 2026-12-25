@@ -219,6 +219,8 @@ export const WEBSITE_SUBS: Sub[] = [
         "How much is Webflow hosting?", "Webflow has several site plans depending on CMS and traffic. We pick the plan for your project; you pay Webflow directly from your account."),
       q("Чи можна перенести сайт з Tilda?", "Так, переносимо дизайн і контент, зберігаємо URL або налаштовуємо 301-редиректи, щоб не втратити позиції в Google.",
         "Can you migrate from Tilda?", "Yes, we move design and content, keep URLs or set up 301 redirects so you don't lose Google rankings."),
+      q("Чи робите перенесення з Webflow на WordPress під ключ?", "Так. Переносимо сторінки, записи CMS, зображення й метадані, відтворюємо дизайн у темі WordPress і налаштовуємо 301-редиректи, щоб зберегти позиції в Google. Спершу перевіряємо, чи перенесення справді потрібне: іноді вистачає іншого тарифу чи кількох правок у Webflow.",
+        "Do you move sites from Webflow to WordPress?", "Yes. We move pages, CMS entries, images and metadata, rebuild the design as a WordPress theme and set up 301 redirects to keep your Google rankings. First we check whether you need the move at all: sometimes a different plan or a few changes in Webflow are enough."),
       q("Webflow чи WordPress?", "Webflow простіший у підтримці й безпечніший, бо не потребує плагінів і оновлень. WordPress вигідніший для великих контентних сайтів і складних магазинів.",
         "Webflow or WordPress?", "Webflow is easier to maintain and more secure since it needs no plugins or updates. WordPress suits large content sites and complex stores."),
     ],
