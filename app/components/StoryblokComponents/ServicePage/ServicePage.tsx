@@ -59,7 +59,7 @@ export default function ServicePage({ blok }: { blok: any }) {
                 ))}
               </ul>
             ) : null}
-            <div className={style.hero_ctas}>
+            <div className={style.hero_ctas} data-main-cta>
               <a href="#contact" className={style.cta_primary}>
                 {en ? "Discuss your project" : "Обговорити проєкт"}
               </a>
@@ -97,7 +97,6 @@ export default function ServicePage({ blok }: { blok: any }) {
                 <a href="https://wa.me/380674614067" target="_blank" rel="noopener" className={style.banner_link}>
                   {en ? "Message on WhatsApp" : "Написати в WhatsApp"}
                 </a>
-                <p className={style.banner_slogan}>{en ? "Automate the boring. Grow the rest!" : "Автоматизуйте нудне. Розвивайте решту!"}</p>
               </div>
               {toc.length > 2 && (
                 <nav className={style.toc} aria-label={en ? "Contents" : "Зміст"}>

@@ -18,7 +18,7 @@ export default function ProjectCta({ locale }: { locale: string }) {
                 : "Розкажіть, що треба зробити. За 30 хвилин розберемо ваш процес, запропонуємо рішення й чесно оцінимо терміни та бюджет."}
             </p>
           </div>
-          <div className={styles.cta_actions}>
+          <div className={styles.cta_actions} data-main-cta>
             <a href="#contact" className={styles.cta_btn}>
               {en ? "Discuss your project →" : "Обговорити проєкт →"}
             </a>

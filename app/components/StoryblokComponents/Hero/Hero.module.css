@@ -22,7 +22,7 @@
   text-wrap: balance;
 }
 .hero_wrp .subtitle {
-  font-size: clamp(1.05rem, 1.5vw, 1.4rem);
+  font-size: var(--fs-l);
   line-height: 1.5;
   max-width: 46ch;
   margin-top: 1.5rem;
@@ -44,7 +44,7 @@
   color: #10200d;
   font: inherit;
   font-weight: 700;
-  font-size: 1.15rem;
+  font-size: var(--fs-l);
   padding: 1.15rem 2.25rem;
   cursor: pointer;
   transition: background 0.2s, transform 0.2s;
@@ -55,7 +55,7 @@
 }
 .cta_btns_wrp .cta_note {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: var(--fs-s);
   color: rgba(255, 255, 255, 0.75);
 }
 .cta_note a {
@@ -93,7 +93,7 @@
   line-height: 1.1;
 }
 .proof span {
-  font-size: 0.95rem;
+  font-size: var(--fs-s);
   line-height: 1.4;
   color: rgba(255, 255, 255, 0.75);
 }
@@ -113,7 +113,7 @@
     padding-top: 2.5rem;
   }
   .hero_cta {
-    font-size: 1.05rem;
+    font-size: var(--fs-m);
     padding: 1.05rem 1.5rem;
   }
   .edge {

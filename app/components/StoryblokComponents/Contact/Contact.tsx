@@ -97,9 +97,9 @@ const Contact = ({ blok }: { blok: any }) => {
     }
   }
   return (
-    <section {...storyblokEditable(blok)} id="contact">
+    <section {...storyblokEditable(blok)} id="contact" data-main-cta>
       <div className="container">
-        <h2 className={styles.form_title}>{blok.title}</h2>
+        <h2 className={styles.form_title}>{String(blok.title || "").replace(/!+$/, "")}</h2>
         <div className={styles.form_wrp}>
           <div className={styles.form_left}>
             <form

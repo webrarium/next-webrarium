@@ -250,7 +250,6 @@ export default async function ArticlePage({ params }: { params: { locale: string
             <a href="https://wa.me/380674614067" target="_blank" rel="noopener" className={styles.banner_link}>
               {t.sideWhatsapp}
             </a>
-            <p className={styles.banner_slogan}>{t.slogan}</p>
           </div>
           {a.headings.length > 2 && (
             <nav className={`${styles.toc} ${styles.toc_side}`} aria-label={t.toc}>

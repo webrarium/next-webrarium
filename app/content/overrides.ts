@@ -488,7 +488,6 @@ export const OVERRIDES: Overrides = {
   home: {
     // first screen: what we do, for whom, the price of the first step and proof
     hero: {
-      slogan: { uk: "Автоматизуйте нудне. Розвивайте решту!", en: "Automate the boring. Grow the rest!" },
       title: { uk: "Автоматизуємо заявки, ТТН і звіти для малого бізнесу", en: "We automate leads, shipping and reports for small businesses" },
       subtitle: {
         uk: "Підключаємо CRM, Нову пошту, Telegram та AI, щоб команда не копіювала дані вручну. Сценарій від $250.",
@@ -512,13 +511,13 @@ export const OVERRIDES: Overrides = {
         ],
       },
     },
-    // process: the four steps spell out the slogan
+    // process: four steps
     work_tl_card: {
       title: [
         { uk: "Знаходимо нудне", en: "Spot the boring" },
         { uk: "Проєктуємо процес", en: "Map the flow" },
         { uk: "Автоматизуємо", en: "Automate" },
-        { uk: "Розвивайте решту!", en: "Grow the rest!" },
+        { uk: "Підтримуємо", en: "Support" },
       ],
       description: [
         {
@@ -534,7 +533,7 @@ export const OVERRIDES: Overrides = {
           en: "We build the integrations, bots, AI assistants and, if needed, the website or store",
         },
         {
-          uk: "Підтримуємо й допрацьовуємо систему, а ви займаєтесь тим, що справді рухає бізнес",
+          uk: "Стежимо, щоб усе працювало, і допрацьовуємо систему, а ви займаєтесь тим, що справді рухає бізнес",
           en: "We keep the system running and improving while you focus on what actually grows the business",
         },
       ],
@@ -545,10 +544,13 @@ export const OVERRIDES: Overrides = {
         en: "We build automations, AI assistants and websites that take routine off your team",
       },
       subtitle: {
-        uk: "Технології — не мета. Мета — зекономлені години й зростання.",
-        en: "Technology isn't the goal. Hours saved and growth are.",
+        uk: "У магазині «Тобі Можна» нове замовлення в Shopify саме стає накладною Нової пошти й друкується.",
+        en: "At the Tobi Mozhna store, a new Shopify order becomes a Nova Poshta shipping label and prints itself.",
       },
     },
+    partners: { title: { uk: "З ким ми працюємо", en: "Who we work with" } },
+    testimonials: { title: { uk: "Що кажуть клієнти", en: "What clients say" } },
+    clutch: { title: { uk: "Відзнаки Clutch", en: "Clutch awards" } },
   },
 };
 

@@ -1,4 +1,4 @@
-.updated { margin-top: 0.75rem; font-size: 0.95rem !important; opacity: 0.6 !important; }
+.updated { margin-top: 0.75rem; font-size: var(--fs-s) !important; opacity: 0.6 !important; }
 
 .feed { max-width: 960px; }
 .item {
@@ -12,14 +12,14 @@
 .item:target h2 { color: #8fbf87; }
 .side { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
 @media (min-width: 760px) { .side { flex-direction: column; align-items: flex-start; } }
-.date { color: inherit; text-decoration: none; font-size: 0.95rem; opacity: 0.8; }
+.date { color: inherit; text-decoration: none; font-size: var(--fs-s); opacity: 0.8; }
 .date:hover { color: #8fbf87; opacity: 1; }
-.tag { padding: 0.25rem 0.7rem; border-radius: 50vw; border: 1px solid rgba(143, 191, 135, 0.45); color: #8fbf87; font-size: 0.8rem; }
-.item h2 { margin: 0 0 0.75rem; font-size: clamp(20px, 2vw, 26px); line-height: 1.25; }
+.tag { padding: 0.25rem 0.7rem; border-radius: 50vw; border: 1px solid rgba(143, 191, 135, 0.45); color: #8fbf87; font-size: var(--fs-xs); }
+.item h2 { margin: 0 0 0.75rem; font-size: var(--fs-h3); line-height: 1.25; }
 .item p { margin: 0; line-height: 1.65; }
 .why { margin: 1rem 0; padding: 0.85rem 1.1rem; border-left: 3px solid #507a49; background: rgba(80, 122, 73, 0.12); border-radius: 0 var(--border-radius) var(--border-radius) 0; }
-.why strong { display: block; margin-bottom: 0.25rem; color: #8fbf87; font-size: 0.9rem; }
-.item .src, .item .note { font-size: 0.9rem; opacity: 0.75; }
+.why strong { display: block; margin-bottom: 0.25rem; color: #8fbf87; font-size: var(--fs-s); }
+.item .src, .item .note { font-size: var(--fs-s); opacity: 0.75; }
 .src a { color: #8fbf87; text-decoration: underline; text-underline-offset: 3px; }
 .added { display: inline-block; margin-left: 1rem; }
 .item .note { margin-top: 0.35rem; }
@@ -27,28 +27,28 @@
 /* latest news on the blog index */
 .strip { margin: 0 0 2.5rem; padding: 1.25rem 1.5rem; border: 1px solid rgba(143, 191, 135, 0.35); border-radius: var(--border-radius); background: rgba(80, 122, 73, 0.1); }
 .strip_head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 1rem; margin-bottom: 0.5rem; }
-.strip_head h2 { margin: 0; font-size: 1.25rem; }
+.strip_head h2 { margin: 0; font-size: var(--fs-l); }
 .strip_head a { color: #8fbf87; }
 .strip ul { list-style: none; margin: 0; padding: 0; }
 .strip li a { display: grid; gap: 0.15rem; padding: 0.7rem 0; color: inherit; text-decoration: none; border-top: 1px solid rgba(var(--foreground-rgb), 0.12); }
 .strip li a:hover { color: #8fbf87; }
-.strip time { font-size: 0.85rem; opacity: 0.65; }
+.strip time { font-size: var(--fs-xs); opacity: 0.65; }
 @media (min-width: 760px) { .strip li a { grid-template-columns: 170px minmax(0, 1fr); align-items: baseline; } }
 
 /* date line and source list of an article */
-.dates { margin: 0 0 0.75rem; font-size: 0.95rem; opacity: 0.7; }
+.dates { margin: 0 0 0.75rem; font-size: var(--fs-s); opacity: 0.7; }
 .sources { margin: 2.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid rgba(var(--foreground-rgb), 0.15); }
-.sources h2 { margin: 0 0 0.75rem; font-size: 1.25rem; }
+.sources h2 { margin: 0 0 0.75rem; font-size: var(--fs-l); }
 .sources ul { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.35rem; }
 .sources a { color: #8fbf87; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 
 /* story page and follow links */
-.based { margin: 0 0 1rem; font-size: 0.95rem; }
+.based { margin: 0 0 1rem; font-size: var(--fs-s); }
 .based a, .more a { color: #8fbf87; text-decoration: underline; text-underline-offset: 3px; }
 .item .more { margin-top: 0.6rem; }
 .item h2 a { color: inherit; text-decoration: none; }
 .item h2 a:hover { color: #8fbf87; }
-.follow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1rem; font-size: 0.95rem !important; opacity: 1 !important; }
+.follow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1rem; font-size: var(--fs-s) !important; opacity: 1 !important; }
 .follow a { padding: 0.35rem 0.9rem; border: 1px solid rgba(143, 191, 135, 0.55); border-radius: 50vw; color: #8fbf87; text-decoration: none; }
 .follow a:hover { background: #507a49; border-color: #507a49; color: #fff; }
 .why p { margin: 0; line-height: 1.65; }

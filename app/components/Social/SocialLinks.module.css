@@ -1,5 +1,5 @@
 .wrp { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
-.label { font-size: 0.95rem; opacity: 0.75; }
+.label { font-size: var(--fs-s); opacity: 0.75; }
 .list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .btn {
   /* reset inherited link styles (e.g. contact block adds padding and font size to links) */
