@@ -1,19 +1,21 @@
 .scene {
   position: relative;
   margin: 0;
-  padding-top: 58px;
+  padding-top: 48px;
   width: 100%;
 }
-/* Pupa peeks over the edge of the panel and keeps an eye on it */
+/* Pupa peeks from behind the panel: centred, her uneven lower edge is hidden by it */
 .pupa {
   position: absolute;
   top: 0;
-  right: 48px;
-  width: 108px;
+  left: 50%;
+  margin-left: -50px;
+  width: 100px;
   height: auto;
 }
 .panel {
   position: relative;
+  z-index: 1;
   padding: 1.75rem;
   border: 1px solid var(--hairline);
   border-radius: 20px;
@@ -132,7 +134,6 @@
 @media (max-width: 700px) {
   .panel { padding: 1.1rem; }
   .steps li { gap: 0 0.8rem; padding-bottom: 1.25rem; }
-  .pupa { right: 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .icon,

@@ -19,7 +19,7 @@ export default function Scenario({ en }: { en: boolean }) {
   const steps = en ? STEPS.en : STEPS.uk;
   return (
     <figure className={styles.scene}>
-      <Image className={styles.pupa} src="/pupa.webp" width={100} height={54} sizes="120px" alt="" priority />
+      <Image className={styles.pupa} src="/pupa.webp" width={100} height={54} sizes="100px" alt="" priority />
       <div className={styles.panel}>
         <ol className={styles.steps}>
           {steps.map((s, i) => (
