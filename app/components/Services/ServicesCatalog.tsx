@@ -26,13 +26,12 @@ export default function ServicesCatalog({ locale }: { locale: string }) {
       <section className={styles.list_section}>
         <div className="container">
           <div className={styles.list}>
-            {SERVICES_CATALOG.map((g, n) => {
+            {SERVICES_CATALOG.map((g) => {
               const card = SERVICE_CARDS[g.slug];
               const page = `${pre}/services/${g.slug}`;
               return (
                 <article key={g.slug} id={g.slug} className={styles.group}>
                   <div className={styles.main}>
-                    <span className={styles.num}>{String(n + 1).padStart(2, "0")}</span>
                     <h2 className={styles.title}>
                       <Link href={page}>{L(card.title)}</Link>
                     </h2>
