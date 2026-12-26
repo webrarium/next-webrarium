@@ -1,0 +1,141 @@
+.scene {
+  position: relative;
+  margin: 0;
+  padding-top: 58px;
+  width: 100%;
+}
+/* Pupa peeks over the edge of the panel and keeps an eye on it */
+.pupa {
+  position: absolute;
+  top: 0;
+  right: 48px;
+  width: 108px;
+  height: auto;
+}
+.panel {
+  position: relative;
+  padding: 1.75rem;
+  border: 1px solid var(--hairline);
+  border-radius: 20px;
+  background: #0c110b;
+}
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.steps li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 0 1rem;
+  align-items: center;
+  padding-bottom: 1.75rem;
+}
+.steps .last {
+  padding-bottom: 0;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: start;
+}
+/* the wire to the next step */
+.steps li:not(.last)::before,
+.steps li:not(.last)::after {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 44px;
+  bottom: 0;
+  width: 2px;
+  background: rgba(143, 191, 135, 0.18);
+}
+.steps li:not(.last)::after {
+  background: var(--accent);
+  transform-origin: top;
+  animation: wire 0.45s linear both;
+  animation-delay: calc(0.9s + var(--i) * 0.75s);
+}
+.icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #1b2818;
+  color: var(--accent);
+  animation: on 0.35s var(--ease-out) both;
+  animation-delay: calc(0.55s + var(--i) * 0.75s);
+}
+.icon i {
+  width: 22px;
+  height: 22px;
+  background: currentColor;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+}
+.what,
+.bubble {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  line-height: 1.35;
+}
+.what b,
+.bubble b {
+  font-size: var(--fs-m);
+}
+.what span {
+  font-size: var(--fs-s);
+  color: rgba(255, 255, 255, 0.65);
+}
+.steps time {
+  font-size: var(--fs-xs);
+  color: rgba(255, 255, 255, 0.5);
+  font-variant-numeric: tabular-nums;
+}
+/* the one bright element of the screen */
+.last .icon {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.bubble {
+  padding: 0.95rem 1.1rem;
+  border-radius: 4px 16px 16px 16px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  animation: arrive 0.4s var(--ease-out) both;
+  animation-delay: 2.85s;
+}
+.bubble > span {
+  font-size: var(--fs-s);
+}
+.bubble time {
+  float: right;
+  margin: 0.15rem 0 0 0.75rem;
+  color: rgba(16, 32, 13, 0.7);
+}
+.scene figcaption {
+  margin-top: 0.85rem;
+  font-size: var(--fs-xs);
+  color: rgba(255, 255, 255, 0.55);
+}
+@keyframes wire {
+  from { transform: scaleY(0); }
+}
+@keyframes on {
+  from { background: #141a13; color: rgba(255, 255, 255, 0.35); }
+}
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(8px); }
+}
+@media (max-width: 700px) {
+  .panel { padding: 1.1rem; }
+  .steps li { gap: 0 0.8rem; padding-bottom: 1.25rem; }
+  .pupa { right: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .icon,
+  .bubble,
+  .steps li:not(.last)::after { animation: none; }
+}
