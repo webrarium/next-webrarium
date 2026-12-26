@@ -87,8 +87,8 @@ export const SERVICES_CATALOG: CatalogGroup[] = [
 export const SERVICES_PAGE = {
   h1: { uk: "Послуги", en: "Services" },
   lead: {
-    uk: "Автоматизуйте нудне. Розвивайте решту! Шість напрямів і понад тридцять конкретних послуг: від Telegram-бота до інтернет-магазину під ключ. Оберіть, що потрібно, або напишіть, і ми підкажемо, з чого почати.",
-    en: "Automate the boring. Grow the rest! Six directions and over thirty specific services, from a Telegram bot to a turnkey online store. Pick what you need, or message us and we'll suggest where to start.",
+    uk: "Шість напрямів і понад тридцять конкретних послуг: від Telegram-бота до інтернет-магазину під ключ. Оберіть, що потрібно, або напишіть, і ми підкажемо, з чого почати.",
+    en: "Six directions and over thirty specific services, from a Telegram bot to a turnkey online store. Pick what you need, or message us and we'll suggest where to start.",
   },
   metaTitle: {
     uk: "Послуги Webrarium: AI-автоматизація, чат-боти, сайти",
