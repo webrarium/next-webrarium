@@ -438,6 +438,6 @@ export const AI_SUBS: Sub[] = [
         "Why not just ChatGPT Team?", "ChatGPT Team doesn't know your systems. A custom assistant works with your CRM, sheets and permissions and lives in your work messenger."),
     ],
     pins: ["claude", "chatgpt", "telegram", "googlesheets"],
-    articles: ["ai-asystent-baza-znan", "mcp-shcho-tse", "claude-chatgpt-gemini-dlia-biznesu"],
+    articles: ["ai-asystent-baza-znan", "mcp-shcho-tse", "bezkoshtovni-ai-servisy", "claude-chatgpt-gemini-dlia-biznesu"],
   },
 ];
