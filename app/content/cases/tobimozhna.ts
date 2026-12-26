@@ -105,6 +105,43 @@ export function tmInject(l: L) {
     } as any,
   });
 
+  const invoices = {
+    _uid: id("i"),
+    component: "case_text",
+    title: en ? "Partner invoices straight from Shopify stock" : "Накладні для магазинів-партнерів зі складу Shopify",
+    parts: en
+      ? [
+          {
+            p: [
+              "Tobi Mozhna jewellery isn't sold only on the website: the brand also hands some pieces to partner shops on consignment. Every handover needs a document with products, prices and company details. It used to be filled in by hand in Excel, while stock in Shopify was changed separately.",
+              "We built a web app that makes it **one action**. Pick the pieces, press a button, and the stock is written off while the document is ready to download.",
+            ],
+            cards: [
+              { h: "The list can be dictated", text: "\"Ring, seventeen and a half, two pieces\" said in Ukrainian becomes a line in the invoice. You can also paste a list from a messenger or Excel. If a size or plating is missing, the app asks instead of guessing." },
+              { h: "The document in three formats", text: "XLSX, PDF and CSV in the form the brand is used to. The partner's discount is calculated automatically, and every shop has its own card with details." },
+              { h: "Stock always adds up", text: "You can't hand over more than there is in stock. Pressing the button twice won't write off a piece twice, and a cancelled invoice returns the jewellery to Shopify." },
+              { h: "On a computer or a phone", text: "The app can be added to the home screen, so an invoice can be made right at the partner's display." },
+            ],
+          },
+          { p: ["The brand created its first real invoices the same day we started. If your store also hands goods to partners or keeps such documents by hand, see our [business process automation](/en/services/business-automation)."] },
+        ]
+      : [
+          {
+            p: [
+              "Прикраси «Тобі Можна» продаються не лише на сайті: частину бренд передає магазинам-партнерам на комісію. На кожну передачу потрібен акт із товарами, цінами й реквізитами. Раніше його заповнювали в Excel, а залишки в Shopify змінювали окремо.",
+              "Ми зробили вебдодаток, де це **одна дія**. Обрали прикраси, натиснули кнопку, і товар списано зі складу, а документ готовий до завантаження.",
+            ],
+            cards: [
+              { h: "Список можна надиктувати", text: "«Каблучка, сімнадцять з половиною, дві штуки» стає рядком у накладній. Можна й вставити список із месенджера чи Excel. Якщо бракує розміру або покриття, додаток перепитає, а не вгадає." },
+              { h: "Документ у трьох форматах", text: "XLSX, PDF і CSV за формою, до якої бренд звик. Знижка партнера рахується сама, а реквізити кожного магазину збережені в його картці." },
+              { h: "Залишки завжди сходяться", text: "Не можна передати більше, ніж є на складі. Повторне натискання не спише товар двічі, а скасована накладна повертає прикраси в Shopify." },
+              { h: "З комп'ютера чи телефона", text: "Додаток можна додати на головний екран, тож накладну легко оформити просто біля вітрини партнера." },
+            ],
+          },
+          { p: ["Перші справжні накладні бренд створив того ж дня, коли ми почали роботу. Якщо ваш магазин теж передає товар партнерам або веде такі документи вручну, подивіться нашу [автоматизацію бізнес-процесів](/services/business-automation)."] },
+        ],
+  };
+
   const seo = {
     _uid: id("s"),
     component: "service_need",
@@ -125,11 +162,25 @@ export function tmInject(l: L) {
   return [
     { after: "project_headline", blocks: [shopify] },
     { after: "project_challenge_and_instruments", blocks: [gallery] },
-    { after: "project_results", blocks: [ops, seo] },
+    { after: "project_results", blocks: [ops, invoices, seo] },
   ];
 }
 
 export const TM_FAQ_EXTRA = [
+  {
+    q: { uk: "Чи можна робити накладні прямо з Shopify?", en: "Can invoices be made straight from Shopify stock?" },
+    a: {
+      uk: "Стандартно Shopify не створює актів прийому-передачі для партнерів, тому для Тобі Можна ми зробили окремий додаток. Товари обирають із каталогу магазину, а він створює документ і одразу зменшує залишки.",
+      en: "Shopify doesn't create consignment handover documents for partners by default, so we built a separate app for Tobi Mozhna. Products are picked from the store's catalogue, and the app creates the document and reduces the stock at once.",
+    },
+  },
+  {
+    q: { uk: "Як вести облік товару, переданого магазинам на комісію?", en: "How do you keep track of goods handed to shops on consignment?" },
+    a: {
+      uk: "Кожна передача має номер, дату, партнера й перелік товарів, а історія зберігається в одному місці. Якщо накладну скасувати, прикраси повертаються на склад Shopify.",
+      en: "Every handover has a number, date, partner and list of products, and the history is kept in one place. If an invoice is cancelled, the jewellery goes back to Shopify stock.",
+    },
+  },
   {
     q: { uk: "Чи можна підключити Нову пошту й Monobank до Shopify?", en: "Can Nova Poshta and Monobank be connected to Shopify?" },
     a: {
