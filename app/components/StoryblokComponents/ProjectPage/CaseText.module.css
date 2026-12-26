@@ -13,7 +13,12 @@
 .text th, .text td { border: 1px solid rgba(255, 255, 255, 0.2); padding: 0.65rem 0.8rem; text-align: left; vertical-align: top; }
 .text th { background: rgba(80, 122, 73, 0.25); }
 .text td:first-child { font-weight: 600; }
+.text .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.text .card { padding: 1.3rem 1.4rem; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: calc(var(--border-radius) * 1.2); }
+.text .card h3 { margin: 0 0 0.5rem; font-size: 1.2rem; line-height: 1.3; }
+.text .card p { margin: 0; font-size: 0.98rem; line-height: 1.55; opacity: 0.85; }
 @media (max-width: 700px) {
+  .text .cards { grid-template-columns: 1fr; }
   .text thead { display: none; }
   .text table, .text tbody, .text tr, .text td { display: block; }
   .text tr { border: 1px solid rgba(255, 255, 255, 0.2); border-radius: var(--border-radius); padding: 0.9rem 1rem; margin-bottom: 0.9rem; }

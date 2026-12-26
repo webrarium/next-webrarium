@@ -63,6 +63,7 @@ export const CASES: Record<string, CaseExtras> = {
     tools: [],
   },
   "development-of-an-online-store-for-a-jewelry-brand": {
+    updated: "2026-12-26",
     cover: {
       src: "/cases/tobimozhna/cover.webp",
       w: 1476,

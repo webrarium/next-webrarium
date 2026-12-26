@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import styles from "./CaseText.module.css";
 
-export type CaseTextPart = { h?: string; p?: string[]; ol?: string[]; ul?: string[]; table?: { head: string[]; rows: string[][] } };
+export type CaseTextPart = { h?: string; p?: string[]; ol?: string[]; ul?: string[]; table?: { head: string[]; rows: string[][] }; cards?: { h: string; text: string }[] };
 
 /** **bold** and [links](/path) inside a plain string */
 export function inline(s: string): ReactNode[] {
@@ -32,6 +32,16 @@ export default function CaseText({ blok }: { blok: { title: string; parts: CaseT
               {s.p?.map((x, k) => <p key={k}>{inline(x)}</p>)}
               {s.ol && <ol>{s.ol.map((x, k) => <li key={k}>{inline(x)}</li>)}</ol>}
               {s.ul && <ul>{s.ul.map((x, k) => <li key={k}>{inline(x)}</li>)}</ul>}
+              {s.cards && (
+                <div className={styles.cards}>
+                  {s.cards.map((x) => (
+                    <div key={x.h} className={styles.card}>
+                      <h3>{x.h}</h3>
+                      <p>{inline(x.text)}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
               {s.table && (
                 <table>
                   <thead>
