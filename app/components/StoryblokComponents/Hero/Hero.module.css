@@ -1,40 +1,31 @@
 .hero_section {
-  padding: clamp(3rem, 6vw, 6rem) 0 clamp(2rem, 4vw, 4rem);
+  padding: clamp(1.5rem, 3vw, 3rem) 0 clamp(2rem, 4vw, 3.5rem);
 }
-.hero_wrp {
-  display: flex;
-  flex-direction: column;
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
   align-items: center;
-  text-align: center;
-}
-.hero_wrp > p {
-  margin: 0;
-}
-.hero_wrp .slogan {
-  color: #8fbf87;
-  font-size: clamp(1rem, 1.3vw, 1.25rem);
-  margin-bottom: 1.25rem;
 }
 .hero_title {
-  font-size: clamp(34px, 5.2vw, 76px);
+  font-size: clamp(34px, 4.5vw, 66px);
   line-height: 1.06;
-  max-width: 17ch;
   text-wrap: balance;
 }
-.hero_wrp .subtitle {
+.text .subtitle {
   font-size: var(--fs-l);
   line-height: 1.5;
-  max-width: 46ch;
-  margin-top: 1.5rem;
+  max-width: 40ch;
+  margin: 1.5rem 0 0;
   opacity: 0.88;
   text-wrap: pretty;
 }
 .cta_btns_wrp {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.9rem;
-  margin-top: 2.25rem;
+  margin-top: 2rem;
 }
 .hero_cta {
   appearance: none;
@@ -47,11 +38,13 @@
   font-size: var(--fs-l);
   padding: 1.15rem 2.25rem;
   cursor: pointer;
-  transition: background 0.2s, transform 0.2s;
+  transition: background 0.2s, transform 0.12s;
 }
 .hero_cta:hover {
-  background: #a9d3a1;
-  transform: translateY(-2px);
+  background: var(--accent-hover);
+}
+.hero_cta:active {
+  transform: scale(0.98);
 }
 .cta_btns_wrp .cta_note {
   margin: 0;
@@ -63,24 +56,15 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.edge {
-  margin-top: 5.5rem;
-}
-.pupa {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  margin-left: -50px;
-  width: 100px;
-  height: auto;
-}
 .proof {
   list-style: none;
   width: 100%;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1rem 2rem;
-  padding-top: 2rem;
+  margin: clamp(2.5rem, 4.5vw, 4rem) 0 0;
+  padding: 2rem 0 0;
+  border-top: 1px solid var(--hairline);
   text-align: left;
 }
 .proof a {
@@ -103,6 +87,10 @@
   text-underline-offset: 3px;
 }
 @media (max-width: 900px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
   .proof {
     grid-template-columns: 1fr 1fr;
     gap: 1.5rem 1.25rem;
@@ -110,13 +98,10 @@
 }
 @media (max-width: 700px) {
   .hero_section {
-    padding-top: 2.5rem;
+    padding-top: 1.75rem;
   }
   .hero_cta {
     font-size: var(--fs-m);
     padding: 1.05rem 1.5rem;
-  }
-  .edge {
-    margin-top: 4.5rem;
   }
 }
