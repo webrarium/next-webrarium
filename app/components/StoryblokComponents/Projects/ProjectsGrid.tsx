@@ -139,19 +139,24 @@ function ProjectCard({
       ) : null}
       <div className={styles.pc_content}>
         {metric ? <p className={styles.metric}>{locale === "en" ? metric.en : metric.uk}</p> : null}
-        <h3>{blok.content?.title}</h3>
+        <h3>
+          <Link href={projectLink} className={styles.cover_link}>
+            {blok.content?.title}
+          </Link>
+        </h3>
         <div className={styles.description}>{blok.content?.description}</div>
         <div className={styles.pc_btns_wrp}>
-          <Link href={projectLink} className={styles.case_btn}>
-            {btntxt}
-          </Link>
+          <span className={styles.go} aria-hidden>
+            {btntxt} →
+          </span>
           {projectSiteLink?.url && projectSiteLink.url !== "" ? (
             <Link
               href={projectSiteLink.url}
-              className={styles.case_btn}
+              className={styles.site}
               target="_blank"
+              rel="noopener"
             >
-              {btn2txt}
+              {btn2txt} ↗
             </Link>
           ) : null}
         </div>

@@ -31,7 +31,7 @@
   border: none;
   color: rgb(var(--foreground-rgb));
   font-family: inherit;
-  font-size: 1.1rem;
+  font-size: var(--fs-l);
   font-weight: 500;
   text-align: left;
   cursor: pointer;
@@ -43,7 +43,7 @@
 }
 
 .faq_icon {
-  font-size: 1.5rem;
+  font-size: var(--fs-xl);
   font-weight: 300;
   flex-shrink: 0;
   color: var(--main-color);
@@ -69,12 +69,12 @@
 .faq_answer p {
   color: rgba(var(--foreground-rgb), 0.75);
   line-height: 1.7;
-  font-size: 0.95rem;
+  font-size: var(--fs-s);
 }
 
 @media (max-width: 768px) {
   .faq_question {
-    font-size: 1rem;
+    font-size: var(--fs-m);
     padding: 1.25rem 0;
   }
 }

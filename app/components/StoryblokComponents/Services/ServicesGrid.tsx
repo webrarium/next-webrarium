@@ -37,8 +37,8 @@ export default function ServicesGrid({ blok }: { blok: any }) {
       <div className="container">
         {resolvedBlok.title ? <h2>{resolvedBlok.title}</h2> : null}
         <div className={styles.service_grid}>
-          {resolvedBlok.services_list.map((service: any, i: number) => (
-            <ServiceCard blok={service} key={service.id} index={i} />
+          {resolvedBlok.services_list.map((service: any) => (
+            <ServiceCard blok={service} key={service.id} />
           ))}
         </div>
       </div>
@@ -46,7 +46,7 @@ export default function ServicesGrid({ blok }: { blok: any }) {
   );
 }
 
-function ServiceCard({ blok, index }: { blok: any; index: number }) {
+function ServiceCard({ blok }: { blok: any }) {
   const { locale } = useParams();
   const en = locale === "en";
   const slug = String(blok.full_slug || "").split("/").filter(Boolean).pop() || "";
@@ -56,7 +56,6 @@ function ServiceCard({ blok, index }: { blok: any; index: number }) {
   return (
     <Link href={`/${blok.full_slug}`} className={styles.service_link}>
       <div className={styles.service_card}>
-        <span className={styles.num}>{String(index + 1).padStart(2, "0")}</span>
         <h3>{card ? (en ? card.title.en : card.title.uk) : blok.content.title}</h3>
         <div className={styles.description}>
           {card ? <p>{en ? card.text.en : card.text.uk}</p> : render(blok.content.description)}

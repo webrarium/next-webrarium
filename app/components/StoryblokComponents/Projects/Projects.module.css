@@ -20,10 +20,10 @@
   height: 100%;
   object-fit: cover;
   z-index: -1;
-  transition: all 0.5s ease;
+  transition: transform 0.5s var(--ease-out);
 }
 .project_card:hover .bg {
-  transform: scale(1.1);
+  transform: scale(1.03);
 }
 .pc_content {
   /* the picture stays visible on top, texts sit on the dark bottom part */
@@ -49,11 +49,39 @@
   background: #8fbf87;
   color: #10200d;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: var(--fs-s);
+}
+/* the whole card opens the case; the live site is a separate quiet link */
+.cover_link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.cover_link:focus-visible {
+  outline: none;
+}
+.project_card:has(.cover_link:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.go {
+  color: var(--accent);
+  font-weight: 700;
+}
+.site {
+  position: relative;
+  z-index: 1;
+  color: rgba(255, 255, 255, 0.8);
+}
+.site:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .pc_btns_wrp {
   display: flex;
-  gap: 1rem;
+  gap: 0.75rem 1.5rem;
   flex-wrap: wrap;
   margin-top: auto;
   padding-top: 0.5rem;
@@ -103,11 +131,8 @@
     padding-top: 10rem;
     background: linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, 0.88) 11rem, #000 100%);
   }
-  .pc_btns_wrp {
-    gap: 0.6rem;
-  }
   .case_btn {
     padding: 0.75rem 0.9rem;
-    font-size: 0.9rem;
+    font-size: var(--fs-s);
   }
 }

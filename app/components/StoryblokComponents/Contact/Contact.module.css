@@ -68,7 +68,7 @@
   color: #10200d;
   font: inherit;
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: var(--fs-m);
   transition: background 0.2s ease, transform 0.2s ease;
   cursor: pointer;
 }
@@ -81,7 +81,7 @@
   cursor: progress;
 }
 .note {
-  font-size: 0.9rem;
+  font-size: var(--fs-s);
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.75);
 }
@@ -105,7 +105,7 @@
   gap: 2rem;
 }
 .form_right_div a {
-  font-size: 1.5rem;
+  font-size: var(--fs-xl);
   padding-top: 10px;
   display: inline-flex;
   font-weight: 700;

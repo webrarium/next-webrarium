@@ -27,6 +27,6 @@
     position: static;
     transform: none;
     gap: 10px;
-    font-size: 0.85rem;
+    font-size: var(--fs-xs);
   }
 }

@@ -13,10 +13,9 @@ export default function Hero({ blok }: { blok: any }) {
     <section {...storyblokEditable(blok)} className={styles.hero_section}>
       <div className="container">
         <div className={styles.hero_wrp}>
-          <p className={styles.slogan}>{blok.slogan}</p>
           <h1 className={styles.hero_title}>{blok.title}</h1>
           <p className={styles.subtitle}>{blok.subtitle}</p>
-          <div className={styles.cta_btns_wrp} data-hero-cta>
+          <div className={styles.cta_btns_wrp} data-main-cta>
             <button type="button" className={styles.hero_cta} onClick={openCal}>
               {blok.hero_cta_txt}
             </button>

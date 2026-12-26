@@ -21,9 +21,8 @@ export default function Cta({ blok }: { blok: any }) {
                 ? "Tell us what slows your business down. In 30 minutes we'll go through your process, suggest a solution and give an honest estimate of time and budget."
                 : "Розкажіть, що гальмує ваш бізнес. За 30 хвилин розберемо процес, запропонуємо рішення й чесно оцінимо терміни та бюджет."}
             </p>
-            <p className={styles.cta_slogan}>{en ? "Automate the boring. Grow the rest!" : "Автоматизуйте нудне. Розвивайте решту!"}</p>
           </div>
-          <div className={styles.cta_actions}>
+          <div className={styles.cta_actions} data-main-cta>
             <a href="#contact" className={styles.cta_primary}>
               {en ? "Discuss your project →" : "Обговорити проєкт →"}
             </a>

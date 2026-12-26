@@ -65,7 +65,7 @@ export default function ProjectPage({ blok }: { blok: any }) {
               </div>
               <h1 className={styles.title}>{stripEmoji(blok.title)}</h1>
               {blok.subtitle && <p className={styles.subtitle}>{stripEmoji(blok.subtitle)}</p>}
-              <div className={styles.hero_ctas}>
+              <div className={styles.hero_ctas} data-main-cta>
                 <a href="#contact" className={styles.cta_primary}>
                   {en ? "Discuss a project" : "Обговорити проєкт"}
                 </a>

@@ -6,7 +6,7 @@
 }
 .partner_logo_card {
   /* background: rgb(var(--foreground-rgb)); */
-  border: 1px solid rgb(var(--foreground-rgb));
+  border: 1px solid var(--hairline);
 
   padding: var(--card-padding);
   border-radius: var(--border-radius);
@@ -17,7 +17,7 @@
 .partner_logo {
   max-width: 100%;
   filter: invert(0);
-  transition: all 0.1s ease;
+  transition: opacity 0.1s;
   height: 100%;
   object-fit: contain;
   opacity: 1;
@@ -26,7 +26,7 @@
   max-width: 0;
   opacity: 0;
   overflow: hidden;
-  transition: all 0.1s ease;
+  transition: opacity 0.1s;
 }
 .partner_logo_card:hover img {
   max-width: 0%;

@@ -9,7 +9,7 @@
   color: #fff;
   font: inherit;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: var(--fs-s);
   cursor: pointer;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
   transition: transform 0.2s, background 0.2s;

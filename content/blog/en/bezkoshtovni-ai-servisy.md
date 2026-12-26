@@ -137,11 +137,16 @@ For a start with n8n, see [our guide](/en/blog/what-is-n8n). If you are choosing
 
 ## How not to pay for "free"
 
-1. **Check whether a card is required.** If it is, look for "auto-renew" or "unless cancelled" in the terms.
-2. **Set a reminder** a week before the period ends, not on the last day.
-3. **Cancel renewal early**, but first read whether access lasts until the end of the term.
-4. **Use the official website only.** Beware of lookalike pages promising "free ChatGPT Plus".
-5. **Do not buy shared accounts.** They can be blocked along with your files.
+1. **Check whether a card is required**  
+   If it is, look for "auto-renew" or "unless cancelled" in the terms.
+2. **Set a reminder**  
+   A week before the period ends, not on the last day.
+3. **Cancel renewal early**  
+   First read whether access lasts until the end of the term.
+4. **Use the official website only**  
+   Beware of lookalike pages promising "free ChatGPT Plus".
+5. **Do not buy shared accounts**  
+   They can be blocked along with your files.
 
 > Tip: keep client databases, passwords and contracts with personal data out of free tools. First check in the settings whether your chats are used to train models.
 

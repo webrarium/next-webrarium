@@ -59,6 +59,22 @@
 	--background-start-rgb: 0, 0, 0;
 	--background-end-rgb: 0, 0, 0;
 	--main-color: #507a49;
+	/* one accent, one button, one hairline */
+	--accent: #8fbf87;
+	--accent-ink: #10200d;
+	--accent-hover: #a9d3a1;
+	--btn-radius: 50px;
+	--hairline: rgba(143, 191, 135, 0.28);
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	/* type scale: use these instead of new font sizes */
+	--fs-xs: 0.85rem;
+	--fs-s: 0.95rem;
+	--fs-m: 1.05rem;
+	--fs-l: 1.2rem;
+	--fs-xl: 1.45rem;
+	--fs-h3: clamp(20px, 1.8vw, 26px);
+	--fs-h2: clamp(25px, 2.7vw, 38px);
+	--fs-h1: clamp(32px, 4vw, 56px);
 }
 
 /* @media (prefers-color-scheme: dark) {
@@ -108,7 +124,7 @@ a {
 }
 
 section {
-	padding: 7vw 0;
+	padding: clamp(3.5rem, 4.6vw, 4.5rem) 0;
 	overflow: hidden;
 }
 .container {
@@ -136,7 +152,7 @@ section {
 	position: relative;
 	padding-top: 0.5rem;
 	margin-bottom: 1.25rem;
-	font-size: 0.95rem;
+	font-size: var(--fs-s);
 	line-height: 1.4;
 	text-transform: lowercase;
 }
@@ -157,12 +173,12 @@ h1 {
 }
 h2 {
 	font-size: 2.5rem;
-	font-size: clamp(22px, 3vw, 40px);
-	margin-bottom: 3rem;
+	font-size: var(--fs-h2);
+	margin-bottom: 2.25rem;
 }
 h3 {
 	font-size: 1.75rem;
-	font-size: clamp(18px, 2vw, 32px);
+	font-size: var(--fs-h3);
 }
 p:not(:last-child) {
 	margin-bottom: 1rem;
@@ -188,14 +204,21 @@ iframe {
 		--card-padding: 1rem;
 	}
 	section {
-		padding: 20vw 0;
+		padding: 3.1rem 0;
 	}
 	h2 {
-		margin-bottom: 2rem;
+		margin-bottom: 1.5rem;
 	}
 }
 
 /* off-canvas mobile menu must not create horizontal scroll (clip keeps sticky header working) */
 body {
 	overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html,
+	body {
+		scroll-behavior: auto;
+	}
 }

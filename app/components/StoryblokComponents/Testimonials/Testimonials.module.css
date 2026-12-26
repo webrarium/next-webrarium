@@ -3,7 +3,7 @@
   gap: var(--spacing);
 }
 .testimonial_card {
-  border: 1px solid rgb(var(--foreground-rgb));
+  border: 1px solid var(--hairline);
   border-radius: var(--border-radius);
   padding: var(--card-padding);
   break-inside: avoid-column;
@@ -24,7 +24,7 @@
 }
 .name {
   margin-bottom: 5px;
-  font-size: 1.1rem;
+  font-size: var(--fs-l);
 }
 .description {
   opacity: 0.75;
