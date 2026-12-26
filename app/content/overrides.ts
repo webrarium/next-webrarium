@@ -500,13 +500,13 @@ export const OVERRIDES: Overrides = {
         uk: [
           { value: "4 700+", text: "звернень за 6 місяців для клінік «100% Життя»", href: "/projects/website-development-for-the-100-life-clinic-network" },
           { value: "$1,20", text: "за пацієнта з реклами в тому ж проєкті", href: "/projects/website-development-for-the-100-life-clinic-network" },
-          { value: "×4", text: "дохід художника Балбишева від картин за перший квартал", href: "/projects/creating-a-personal-online-store-for-an-artist" },
+          { value: "×4", text: "до продажів на сайті проєкту за перший квартал", href: "/projects/creating-a-personal-online-store-for-an-artist" },
           { value: "2 160", text: "пацієнтів у власній CRM клініки Нік Медікал", href: "/projects/nic-medical" },
         ],
         en: [
           { value: "4,700+", text: "contacts in 6 months for the 100% LIFE clinics", href: "/en/projects/website-development-for-the-100-life-clinic-network" },
           { value: "$1.20", text: "per patient from ads in the same project", href: "/en/projects/website-development-for-the-100-life-clinic-network" },
-          { value: "4x", text: "art revenue for Oleksandr Balbyshev in the first quarter", href: "/en/projects/creating-a-personal-online-store-for-an-artist" },
+          { value: "4x", text: "sales on the project's website in the first quarter", href: "/en/projects/creating-a-personal-online-store-for-an-artist" },
           { value: "2,160", text: "patients in the Nic Medical clinic's own CRM", href: "/en/projects/nic-medical" },
         ],
       },
