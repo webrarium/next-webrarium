@@ -138,7 +138,7 @@ export const CASE_METRICS: Record<string, Pair> = {
   "nic-medical": { uk: "2 160 пацієнтів у власній CRM", en: "2,160 patients in the clinic's own CRM" },
   "website-development-for-the-100-life-clinic-network": { uk: "$1,20 за пацієнта з реклами", en: "$1.20 per patient from ads" },
   "146-registrations-from-the-advertising-campaign-for-the-ucu-business-school": { uk: "146 реєстрацій за 21 день", en: "146 sign-ups in 21 days" },
-  "creating-a-personal-online-store-for-an-artist": { uk: "×4 дохід від картин за квартал", en: "4x art revenue in one quarter" },
+  "creating-a-personal-online-store-for-an-artist": { uk: "×4 до продажів за квартал", en: "4x sales in one quarter" },
   "development-of-an-online-store-for-a-jewelry-brand": { uk: "ТТН створюються автоматично", en: "Shipping labels created automatically" },
 };
 
